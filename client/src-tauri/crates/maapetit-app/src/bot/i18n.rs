@@ -67,12 +67,12 @@ impl Lang {
 
     pub fn menu_header(self) -> &'static str {
         self.pick(
-            "MaaPetit 指令：",
-            "MaaPetit 指令：",
-            "MaaPetit commands:",
-            "MaaPetit コマンド：",
-            "MaaPetit 명령:",
-            "Lệnh MaaPetit:",
+            "DeskHelper 指令：",
+            "DeskHelper 指令：",
+            "DeskHelper commands:",
+            "DeskHelper コマンド：",
+            "DeskHelper 명령:",
+            "Lệnh DeskHelper:",
         )
     }
 
@@ -214,12 +214,12 @@ impl Lang {
 
     pub fn status_header(self) -> &'static str {
         self.pick(
-            "MaaPetit 状态：",
-            "MaaPetit 狀態：",
-            "MaaPetit status:",
-            "MaaPetit ステータス：",
-            "MaaPetit 상태:",
-            "Trạng thái MaaPetit:",
+            "DeskHelper 状态：",
+            "DeskHelper 狀態：",
+            "DeskHelper status:",
+            "DeskHelper ステータス：",
+            "DeskHelper 상태:",
+            "Trạng thái DeskHelper:",
         )
     }
 
@@ -240,12 +240,12 @@ impl Lang {
 
     pub fn no_instances(self) -> &'static str {
         self.pick(
-            "MaaPetit 配置里没有实例",
-            "MaaPetit 設定裡沒有執行個體",
-            "No instances in the MaaPetit configuration",
-            "MaaPetit の設定に自動フローがありません",
-            "MaaPetit 설정에 인스턴스가 없습니다",
-            "Không có luồng tự động nào trong cấu hình MaaPetit",
+            "DeskHelper 配置里没有实例",
+            "DeskHelper 設定裡沒有執行個體",
+            "No instances in the DeskHelper configuration",
+            "DeskHelper の設定に自動フローがありません",
+            "DeskHelper 설정에 인스턴스가 없습니다",
+            "Không có luồng tự động nào trong cấu hình DeskHelper",
         )
     }
 
@@ -307,22 +307,22 @@ impl Lang {
     pub fn start_permission(self, name: &str) -> String {
         match self {
             Self::ZhCn => {
-                format!("⚠️ 启动失败：{name} 需要管理员权限，请以管理员身份运行 MaaPetit 后再试。")
+                format!("⚠️ 启动失败：{name} 需要管理员权限，请以管理员身份运行 DeskHelper 后再试。")
             }
             Self::ZhTw => {
-                format!("⚠️ 啟動失敗：{name} 需要管理員權限，請以管理員身分執行 MaaPetit 後再試。")
+                format!("⚠️ 啟動失敗：{name} 需要管理員權限，請以管理員身分執行 DeskHelper 後再試。")
             }
             Self::En => format!(
-                "⚠️ Start failed: {name} requires administrator privileges. Run MaaPetit as administrator and try again."
+                "⚠️ Start failed: {name} requires administrator privileges. Run DeskHelper as administrator and try again."
             ),
             Self::Ja => format!(
-                "⚠️ 起動に失敗しました：{name} には管理者権限が必要です。MaaPetit を管理者として実行してから再試行してください。"
+                "⚠️ 起動に失敗しました：{name} には管理者権限が必要です。DeskHelper を管理者として実行してから再試行してください。"
             ),
             Self::Ko => format!(
-                "⚠️ 시작 실패: {name}에는 관리자 권한이 필요합니다. MaaPetit을 관리자 권한으로 실행한 후 다시 시도하세요."
+                "⚠️ 시작 실패: {name}에는 관리자 권한이 필요합니다. DeskHelper을 관리자 권한으로 실행한 후 다시 시도하세요."
             ),
             Self::Vi => format!(
-                "⚠️ Không thể bắt đầu: {name} cần quyền quản trị. Hãy chạy MaaPetit bằng quyền quản trị rồi thử lại."
+                "⚠️ Không thể bắt đầu: {name} cần quyền quản trị. Hãy chạy DeskHelper bằng quyền quản trị rồi thử lại."
             ),
         }
     }
@@ -395,12 +395,12 @@ impl Lang {
 
     pub fn control_disabled(self) -> &'static str {
         match self {
-            Self::ZhCn => "远程启停控制未开启\n请在 MaaPetit 设置 → 通知设置 中开启「允许 Bot 远程启停」后再试。",
-            Self::ZhTw => "遠端啟停控制未開啟\n請在 MaaPetit 設定 → 通知設定 中開啟「允許 Bot 遠端啟停」後再試。",
-            Self::En => "Remote start/stop control is off\nEnable \"Allow Bot remote start/stop\" in MaaPetit Settings → Notifications and try again.",
-            Self::Ja => "リモート開始/停止制御は無効です\nMaaPetit の設定 → 通知設定 で「Bot のリモート開始/停止を許可」を有効にしてから再試行してください。",
-            Self::Ko => "원격 시작/중지 제어가 꺼져 있습니다\nMaaPetit 설정 → 알림 설정에서 「Bot 원격 시작/중지 허용」을 켠 후 다시 시도하세요.",
-            Self::Vi => "Điều khiển bắt đầu/dừng từ xa đang tắt\nHãy bật \"Cho phép Bot bắt đầu/dừng từ xa\" trong MaaPetit Cài đặt → Thông báo rồi thử lại.",
+            Self::ZhCn => "远程启停控制未开启\n请在 DeskHelper 设置 → 通知设置 中开启「允许 Bot 远程启停」后再试。",
+            Self::ZhTw => "遠端啟停控制未開啟\n請在 DeskHelper 設定 → 通知設定 中開啟「允許 Bot 遠端啟停」後再試。",
+            Self::En => "Remote start/stop control is off\nEnable \"Allow Bot remote start/stop\" in DeskHelper Settings → Notifications and try again.",
+            Self::Ja => "リモート開始/停止制御は無効です\nDeskHelper の設定 → 通知設定 で「Bot のリモート開始/停止を許可」を有効にしてから再試行してください。",
+            Self::Ko => "원격 시작/중지 제어가 꺼져 있습니다\nDeskHelper 설정 → 알림 설정에서 「Bot 원격 시작/중지 허용」을 켠 후 다시 시도하세요.",
+            Self::Vi => "Điều khiển bắt đầu/dừng từ xa đang tắt\nHãy bật \"Cho phép Bot bắt đầu/dừng từ xa\" trong DeskHelper Cài đặt → Thông báo rồi thử lại.",
         }
     }
 
@@ -493,23 +493,23 @@ impl Lang {
 
     pub fn start_failed_unavailable(self) -> &'static str {
         self.pick(
-            "⚠️ 启动失败：桌面端尚未就绪，请确认 MaaPetit 正常运行。",
-            "⚠️ 啟動失敗：桌面端尚未就緒，請確認 MaaPetit 正常執行。",
-            "⚠️ Start failed: the desktop app is not ready. Make sure MaaPetit is running normally.",
-            "⚠️ 起動に失敗しました：デスクトップ側の準備ができていません。MaaPetit が正常に動作しているか確認してください。",
-            "⚠️ 시작 실패: 데스크톱 앱이 준비되지 않았습니다. MaaPetit이 정상 실행 중인지 확인하세요.",
-            "⚠️ Không thể bắt đầu: ứng dụng máy tính chưa sẵn sàng. Hãy kiểm tra MaaPetit đang chạy bình thường.",
+            "⚠️ 启动失败：桌面端尚未就绪，请确认 DeskHelper 正常运行。",
+            "⚠️ 啟動失敗：桌面端尚未就緒，請確認 DeskHelper 正常執行。",
+            "⚠️ Start failed: the desktop app is not ready. Make sure DeskHelper is running normally.",
+            "⚠️ 起動に失敗しました：デスクトップ側の準備ができていません。DeskHelper が正常に動作しているか確認してください。",
+            "⚠️ 시작 실패: 데스크톱 앱이 준비되지 않았습니다. DeskHelper이 정상 실행 중인지 확인하세요.",
+            "⚠️ Không thể bắt đầu: ứng dụng máy tính chưa sẵn sàng. Hãy kiểm tra DeskHelper đang chạy bình thường.",
         )
     }
 
     pub fn start_failed_generic(self, name: &str) -> String {
         match self {
-            Self::ZhCn => format!("❌ 启动失败：{name}，请查看 MaaPetit 日志。"),
-            Self::ZhTw => format!("❌ 啟動失敗：{name}，請查看 MaaPetit 日誌。"),
-            Self::En => format!("❌ Start failed: {name}. Check the MaaPetit logs."),
-            Self::Ja => format!("❌ 起動に失敗しました：{name}。MaaPetit のログを確認してください。"),
-            Self::Ko => format!("❌ 시작 실패: {name}. MaaPetit 로그를 확인하세요."),
-            Self::Vi => format!("❌ Không thể bắt đầu: {name}. Hãy xem nhật ký MaaPetit."),
+            Self::ZhCn => format!("❌ 启动失败：{name}，请查看 DeskHelper 日志。"),
+            Self::ZhTw => format!("❌ 啟動失敗：{name}，請查看 DeskHelper 日誌。"),
+            Self::En => format!("❌ Start failed: {name}. Check the DeskHelper logs."),
+            Self::Ja => format!("❌ 起動に失敗しました：{name}。DeskHelper のログを確認してください。"),
+            Self::Ko => format!("❌ 시작 실패: {name}. DeskHelper 로그를 확인하세요."),
+            Self::Vi => format!("❌ Không thể bắt đầu: {name}. Hãy xem nhật ký DeskHelper."),
         }
     }
 
@@ -548,12 +548,12 @@ impl Lang {
 
     pub fn start_timeout(self, name: &str) -> String {
         match self {
-            Self::ZhCn => format!("⏱️ 启动请求超时：{name} 未收到桌面端结果，请确认 MaaPetit 界面正常运行后重试。"),
-            Self::ZhTw => format!("⏱️ 啟動請求逾時：{name} 未收到桌面端結果，請確認 MaaPetit 介面正常執行後重試。"),
-            Self::En => format!("⏱️ Start request timed out: no desktop result for {name}. Make sure the MaaPetit UI is running normally, then retry."),
-            Self::Ja => format!("⏱️ 起動リクエストがタイムアウトしました：{name} の結果がデスクトップ側から届きません。MaaPetit の画面が正常に動作しているか確認して再試行してください。"),
-            Self::Ko => format!("⏱️ 시작 요청 시간 초과: {name}의 데스크톱 결과를 받지 못했습니다. MaaPetit 화면이 정상 실행 중인지 확인한 후 다시 시도하세요."),
-            Self::Vi => format!("⏱️ Yêu cầu bắt đầu quá hạn: chưa nhận được kết quả từ máy tính cho {name}. Hãy kiểm tra giao diện MaaPetit đang chạy bình thường rồi thử lại."),
+            Self::ZhCn => format!("⏱️ 启动请求超时：{name} 未收到桌面端结果，请确认 DeskHelper 界面正常运行后重试。"),
+            Self::ZhTw => format!("⏱️ 啟動請求逾時：{name} 未收到桌面端結果，請確認 DeskHelper 介面正常執行後重試。"),
+            Self::En => format!("⏱️ Start request timed out: no desktop result for {name}. Make sure the DeskHelper UI is running normally, then retry."),
+            Self::Ja => format!("⏱️ 起動リクエストがタイムアウトしました：{name} の結果がデスクトップ側から届きません。DeskHelper の画面が正常に動作しているか確認して再試行してください。"),
+            Self::Ko => format!("⏱️ 시작 요청 시간 초과: {name}의 데스크톱 결과를 받지 못했습니다. DeskHelper 화면이 정상 실행 중인지 확인한 후 다시 시도하세요."),
+            Self::Vi => format!("⏱️ Yêu cầu bắt đầu quá hạn: chưa nhận được kết quả từ máy tính cho {name}. Hãy kiểm tra giao diện DeskHelper đang chạy bình thường rồi thử lại."),
         }
     }
 
@@ -570,12 +570,12 @@ impl Lang {
 
     pub fn start_timeout_running(self, name: &str) -> String {
         match self {
-            Self::ZhCn => format!("⏱️ 启动请求超时，但检测到自动流已在运行：{name}。请检查 MaaPetit 界面状态。"),
-            Self::ZhTw => format!("⏱️ 啟動請求逾時，但偵測到自動流已在執行：{name}。請檢查 MaaPetit 介面狀態。"),
-            Self::En => format!("⏱️ Start request timed out, but auto-flow {name} is already running. Check the MaaPetit UI state."),
-            Self::Ja => format!("⏱️ 起動リクエストはタイムアウトしましたが、自動フロー {name} はすでに実行中です。MaaPetit の画面状態を確認してください。"),
-            Self::Ko => format!("⏱️ 시작 요청 시간 초과: 자동 흐름 {name}이(가) 이미 실행 중입니다. MaaPetit 화면 상태를 확인하세요."),
-            Self::Vi => format!("⏱️ Yêu cầu bắt đầu quá hạn, nhưng luồng tự động {name} đang chạy. Hãy kiểm tra trạng thái giao diện MaaPetit."),
+            Self::ZhCn => format!("⏱️ 启动请求超时，但检测到自动流已在运行：{name}。请检查 DeskHelper 界面状态。"),
+            Self::ZhTw => format!("⏱️ 啟動請求逾時，但偵測到自動流已在執行：{name}。請檢查 DeskHelper 介面狀態。"),
+            Self::En => format!("⏱️ Start request timed out, but auto-flow {name} is already running. Check the DeskHelper UI state."),
+            Self::Ja => format!("⏱️ 起動リクエストはタイムアウトしましたが、自動フロー {name} はすでに実行中です。DeskHelper の画面状態を確認してください。"),
+            Self::Ko => format!("⏱️ 시작 요청 시간 초과: 자동 흐름 {name}이(가) 이미 실행 중입니다. DeskHelper 화면 상태를 확인하세요."),
+            Self::Vi => format!("⏱️ Yêu cầu bắt đầu quá hạn, nhưng luồng tự động {name} đang chạy. Hãy kiểm tra trạng thái giao diện DeskHelper."),
         }
     }
 
@@ -716,7 +716,7 @@ mod tests {
         assert!(Lang::Ja.unknown_command().contains("/メニュー"));
         assert!(Lang::ZhTw.stop_sent("甲").contains("已傳送停止"));
         assert!(Lang::Ko.menu_header().contains("명령"));
-        assert!(Lang::Vi.start_failed_unavailable().contains("MaaPetit"));
+        assert!(Lang::Vi.start_failed_unavailable().contains("DeskHelper"));
         assert!(Lang::ZhCn.start_result("甲", "failed", Some("permission")).contains("管理员权限"));
         assert!(Lang::En.start_result("甲", "cancelled", None).contains("cancelled"));
         assert!(Lang::Ja.start_result("甲", "failed", Some("preflight")).contains("起動前チェック"));

@@ -436,7 +436,7 @@ impl MaaState {
         use std::hash::{DefaultHasher, Hash, Hasher};
         let mut key = DefaultHasher::new();
         id.hash(&mut key);
-        format!("MaaPetitVideo-{}-{:016x}", std::process::id(), key.finish())
+        format!("DeskHelperVideo-{}-{:016x}", std::process::id(), key.finish())
     }
 
     /// Sample the controller cache without a new capture or a lock over native work.

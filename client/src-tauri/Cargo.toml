@@ -70,7 +70,7 @@ winsafe = "0.0.28"
 zip = "7.2.0"
 
 [workspace.package]
-version = "2.7.1-maapetit.36"
+version = "2.7.1"
 
 [package]
 name = "mxu"
@@ -150,8 +150,8 @@ reqwest = { workspace = true, features = ["json"] }
 opt-level = 2
 
 [profile.release]
-# 保留行号级调试信息供崩溃回溯，避免完整 DWARF/PDB 符号显著拖慢发布编译与链接
-debug = "line-tables-only"
+# 发布二进制不保留符号与调试路径，避免本机构建路径进入产物。
+strip = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 gdk = "0.18"

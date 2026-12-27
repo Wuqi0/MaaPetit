@@ -182,7 +182,7 @@ def download(artifact: dict[str, str]) -> Path:
     for attempt in range(3):
         try:
             print(f"Downloading {artifact['name']}", flush=True)
-            request = urllib.request.Request(artifact["url"], headers={"User-Agent": "MaaPetit-build"})
+            request = urllib.request.Request(artifact["url"], headers={"User-Agent": "DeskHelper-build"})
             with urllib.request.urlopen(request, timeout=180) as response, temporary.open("wb") as out:
                 shutil.copyfileobj(response, out)
             if sha256(temporary) != artifact["sha256"]:
@@ -648,7 +648,8 @@ def resolve_installer_project(stage_dir: Path, project: str | None = None) -> st
         ord(c) < 32 or ord(c) == 127 or c in {'"', "'", "`", "\\"} for c in candidate
     ):
         raise ValueError(f"Invalid installer project name: {candidate!r}")
-    return candidate.strip() if isinstance(candidate, str) and candidate.strip() else "MaaPetit"
+    name = candidate.strip() if isinstance(candidate, str) and candidate.strip() else "DeskHelper"
+    return "DeskHelper" if name == "MaaPetit" else name
 
 
 class InstallerIncludes(NamedTuple):
@@ -771,7 +772,7 @@ def installer_from_input(input_path: Path, output: Path | None = None) -> Path:
         else:
             raise ValueError("Installer --input must be a portable ZIP or runtime directory")
         version = read_json(stage / "interface.json")["version"]
-        return build_installer(stage, version, output or ROOT / "artifacts" / f"MaaPetit-v{version}-win-x86_64-setup.exe")
+        return build_installer(stage, version, output or ROOT / "artifacts" / f"DeskHelper-v{version}-win-x86_64-setup.exe")
 
 
 def package(executable: Path, *, client_cache: Path | None = None, save_cache: Path | None = None,
@@ -818,19 +819,19 @@ def package(executable: Path, *, client_cache: Path | None = None, save_cache: P
             (p.relative_to(stage_resolved).as_posix() for p in release_files),
         )
         out = ROOT / "artifacts"
-        binary_zip = out / f"MaaPetit-v{version}-win-x86_64.zip"
-        source_zip = out / f"MaaPetit-v{version}-source.zip"
+        binary_zip = out / f"DeskHelper-v{version}-win-x86_64.zip"
+        source_zip = out / f"DeskHelper-v{version}-source.zip"
         write_zip(binary_zip, release_files, stage)
         write_zip(source_zip, files, ROOT)
         packages = [binary_zip, source_zip]
-        installer_exe = out / f"MaaPetit-v{version}-win-x86_64-setup.exe"
+        installer_exe = out / f"DeskHelper-v{version}-win-x86_64-setup.exe"
         if compiler is not None:
             packages.append(build_installer(stage, version, installer_exe, makensis_path=compiler))
         else:
             print("Installer skipped (--installer skip or NSIS unavailable); portable and source archives are unchanged.", flush=True)
             # Do not accidentally upload a stale installer from a prior package run.
             installer_exe.unlink(missing_ok=True)
-        checksum_path = out / f"MaaPetit-v{version}-SHA256SUMS.txt"
+        checksum_path = out / f"DeskHelper-v{version}-SHA256SUMS.txt"
         checksum_path.write_text("".join(f"{sha256(path)}  {path.name}\n" for path in packages), encoding="utf-8")
         print(f"Release package: {binary_zip}\nCorresponding source: {source_zip}\nChecksums: {checksum_path}", flush=True)
     finally:

@@ -1,4 +1,4 @@
-# MaaPetit Rust workspace
+# DeskHelper Rust workspace
 
 桌面入口 `mxu` 和无头入口 `maapetit-daemon` 负责组装服务。两者都可以启动
 `maapetit-web`，退出时先关闭监听，再清理自动化实例、鼠标守护和遥测。

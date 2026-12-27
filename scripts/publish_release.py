@@ -102,7 +102,7 @@ def previous_baselines(version: str) -> list[dict[str, Any]]:
         return []
     previous = max(versions, key=lambda item: item[0])[1]
     tag = previous["tag_name"]
-    prefix = f"MaaPetit-{tag}"
+    prefix = f"DeskHelper-{tag}"
     assets = {asset["name"]: asset for asset in previous["assets"]}
     manifest_name = f"{prefix}-update.json"
     name = manifest_name if manifest_name in assets else f"{prefix}-win-x86_64.zip"
@@ -135,9 +135,9 @@ def previous_baselines(version: str) -> list[dict[str, Any]]:
 
 
 def add_incremental_packages(version: str, packages: dict[str, str]):
-    runtime = ROOT / "artifacts" / f"MaaPetit-v{version}-win-x86_64.zip"
+    runtime = ROOT / "artifacts" / f"DeskHelper-v{version}-win-x86_64.zip"
     extra = build_updates(runtime, version, previous_baselines(version), ROOT / "artifacts")
-    sums = ROOT / "artifacts" / f"MaaPetit-v{version}-SHA256SUMS.txt"
+    sums = ROOT / "artifacts" / f"DeskHelper-v{version}-SHA256SUMS.txt"
     for path in extra:
         packages[path.name] = digest(path)
     sums.write_text("".join(f"{checksum}  {name}\n" for name, checksum in sorted(packages.items())
@@ -146,7 +146,7 @@ def add_incremental_packages(version: str, packages: dict[str, str]):
 
 
 def verify_packages(version: str) -> dict[str, str]:
-    prefix = f"MaaPetit-v{version}"
+    prefix = f"DeskHelper-v{version}"
     names = [f"{prefix}-win-x86_64.zip", f"{prefix}-source.zip"]
     sums = ROOT / "artifacts" / f"{prefix}-SHA256SUMS.txt"
     entries: dict[str, str] = {}
@@ -253,16 +253,17 @@ def render_download_section(
     doc_ref = urllib.parse.quote(sha or tag, safe="/")
     macos_guide = f"{repo}/blob/{doc_ref}/docs/zh-cn/manual/macos.md"
     dl_base = f"{repo}/releases/download/{urllib.parse.quote(tag, safe='')}/"
-    prefix = f"MaaPetit-v{version}"
+    win_prefix = f"DeskHelper-v{version}"
+    legacy_prefix = f"MaaPetit-v{version}"
 
     def dl_url(filename: str) -> str:
         return dl_base + urllib.parse.quote(filename, safe="")
 
-    installer = f"{prefix}-win-x86_64-setup.exe"
-    win_zip = f"{prefix}-win-x86_64.zip"
-    mac_dmg = f"{prefix}-macos-aarch64.dmg"
-    mac_zip = f"{prefix}-macos-aarch64.zip"
-    linux_tar = f"{prefix}-linux-x86_64.tar.gz"
+    installer = f"{win_prefix}-win-x86_64-setup.exe"
+    win_zip = f"{win_prefix}-win-x86_64.zip"
+    mac_dmg = f"{legacy_prefix}-macos-aarch64.dmg"
+    mac_zip = f"{legacy_prefix}-macos-aarch64.zip"
+    linux_tar = f"{legacy_prefix}-linux-x86_64.tar.gz"
 
     if assets is None:
         # Backward compatibility for callers that do not pass an explicit asset list:
@@ -920,7 +921,7 @@ def publish_release():
     packages = verify_packages(version)
     add_incremental_packages(version, packages)
     upload_assets = dict(packages)
-    card_path = ROOT / "artifacts" / f"MaaPetit-v{version}-release-card.png"
+    card_path = ROOT / "artifacts" / f"DeskHelper-v{version}-release-card.png"
     if card_path.is_file():
         upload_assets[card_path.name] = digest(card_path)
     body = release_notes(version, tag, sha, assets=upload_assets)
@@ -929,7 +930,7 @@ def publish_release():
         release = api("releases", "POST", {
             "tag_name": tag,
             "target_commitish": sha,
-            "name": f"MaaPetit {tag}",
+            "name": f"DeskHelper {tag}",
             "body": body,
             "draft": True,
             "prerelease": True,

@@ -1,4 +1,4 @@
-//! MaaPetit 核心业务命令与运行时服务模块（无 Tauri 依赖）
+//! DeskHelper 核心业务命令与运行时服务模块（无 Tauri 依赖）
 
 pub(crate) mod library_path;
 pub(crate) mod types;

@@ -38,7 +38,7 @@ mod tests {
     #[test]
     fn official_asset_check_separates_github_releases_from_direct_downloads() {
         let github = format!(
-            "https://github.com/{}/releases/download/v1.0.0/MaaPetit-v1.0.0-win-x86_64.zip",
+            "https://github.com/{}/releases/download/v1.0.0/DeskHelper-v1.0.0-win-x86_64.zip",
             update_mirrors::CONFIG.repository
         );
         assert!(is_official_asset(&github));

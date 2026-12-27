@@ -1,4 +1,4 @@
-//! Verified file-level MaaPetit patches with mirrored backups and rollback.
+//! Verified file-level DeskHelper patches with mirrored backups and rollback.
 
 use serde::Deserialize;
 use sha2::{Digest, Sha256};

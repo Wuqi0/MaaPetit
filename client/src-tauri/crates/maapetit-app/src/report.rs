@@ -277,7 +277,7 @@ impl RunReport {
             }
         }
         lines.blank();
-        lines.push(text.get("MaaPetit 敬上", "Regards, MaaPetit").into());
+        lines.push(text.get("DeskHelper 敬上", "Regards, DeskHelper").into());
         title
     }
 
@@ -1098,7 +1098,7 @@ mod tests {
                 "🟣 **紫品质 4**｜虹鳟 ×2、太阳鱼 ×1、彩石鳑鲏 ×1\n",
                 "✨ 炫彩 0\n",
                 "⏹️ 停止原因 · 已达到 3 分钟\n\n",
-                "MaaPetit 敬上",
+                "DeskHelper 敬上",
             )
         );
         let progress_report = RunReport::new(
@@ -1138,7 +1138,7 @@ mod tests {
                 "✓ 成功 1/1：#1\n",
                 "渔获 11 · 216.4 条/时\n",
                 "紫品质 4\n\n",
-                "MaaPetit 敬上",
+                "DeskHelper 敬上",
             )
         );
         assert_eq!(
@@ -1149,7 +1149,7 @@ mod tests {
                 "✅ 成功 1/1：#1\n",
                 "🐟 **渔获 11** · 216.4 条/时\n",
                 "✨ 紫品质 **4**\n\n",
-                "MaaPetit 敬上",
+                "DeskHelper 敬上",
             )
         );
 
@@ -1278,16 +1278,16 @@ mod tests {
                 PLAIN_DIVIDER,
                 "Check configuration and run state locally",
                 "",
-                "Regards, MaaPetit",
+                "Regards, DeskHelper",
             ]
         );
         let (_, compact, compact_qq) =
             RunReport::new(ReportOutcome::Rejected, Trigger::Schedule, start, start)
                 .render_delivery(&Utc, Some("en-US"), false, true, None, true);
-        assert_eq!(compact, "23:55\n\nRegards, MaaPetit");
+        assert_eq!(compact, "23:55\n\nRegards, DeskHelper");
         assert_eq!(
             compact_qq.unwrap(),
-            "**⚠️ Start failed** · Scheduled\n\n> 12-16 23:55\n\nRegards, MaaPetit"
+            "**⚠️ Start failed** · Scheduled\n\n> 12-16 23:55\n\nRegards, DeskHelper"
         );
     }
 }

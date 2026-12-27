@@ -441,14 +441,14 @@ describe('mandatory auto-update and idle install controller', () => {
 
   it('treats an incremental archive falling back to an exe via store update as an external installer', async () => {
     fixture.busy = true;
-    fixture.state.downloadSavePath = 'cache/MaaPetit-v0.2.2-from-v0.2.1.patch.zip';
+    fixture.state.downloadSavePath = 'cache/DeskHelper-v0.2.2-from-v0.2.1.patch.zip';
     fixture.state.updateInfo = {
       ...fixture.state.updateInfo,
       updateType: 'incremental',
     };
     fixture.install.mockImplementationOnce(async () => {
       // Simulate real Zustand immutable update from updateService fallback
-      fixture.state.setDownloadSavePath('cache/MaaPetit-v0.2.2-win-x86_64-setup.exe');
+      fixture.state.setDownloadSavePath('cache/DeskHelper-v0.2.2-win-x86_64-setup.exe');
       return true;
     });
 
@@ -470,9 +470,9 @@ describe('mandatory auto-update and idle install controller', () => {
 
   it('treats an incremental archive falling back to an exe via onInstalledPath as an external installer', async () => {
     fixture.busy = true;
-    fixture.state.downloadSavePath = 'cache/MaaPetit-v0.2.2-from-v0.2.1.patch.zip';
+    fixture.state.downloadSavePath = 'cache/DeskHelper-v0.2.2-from-v0.2.1.patch.zip';
     fixture.install.mockImplementationOnce(async (opts: { onInstalledPath?: (p: string) => void }) => {
-      opts.onInstalledPath?.('cache/MaaPetit-v0.2.2-win-x86_64-setup.exe');
+      opts.onInstalledPath?.('cache/DeskHelper-v0.2.2-win-x86_64-setup.exe');
       return true;
     });
 
@@ -489,9 +489,9 @@ describe('mandatory auto-update and idle install controller', () => {
   });
 
   it('keeps archive install restarting with requireVersionCheck=false when no exe fallback occurs', async () => {
-    fixture.state.downloadSavePath = 'cache/MaaPetit-v0.2.2-win-x86_64.zip';
+    fixture.state.downloadSavePath = 'cache/DeskHelper-v0.2.2-win-x86_64.zip';
     fixture.install.mockImplementationOnce(async (opts: { onInstalledPath?: (p: string) => void }) => {
-      opts.onInstalledPath?.('cache/MaaPetit-v0.2.2-win-x86_64.zip');
+      opts.onInstalledPath?.('cache/DeskHelper-v0.2.2-win-x86_64.zip');
       return true;
     });
 
@@ -506,7 +506,7 @@ describe('mandatory auto-update and idle install controller', () => {
 
   it('treats direct exe install as an external installer without restarting', async () => {
     fixture.busy = true;
-    fixture.state.downloadSavePath = 'cache/MaaPetit-v0.2.2-win-x86_64-setup.exe';
+    fixture.state.downloadSavePath = 'cache/DeskHelper-v0.2.2-win-x86_64-setup.exe';
 
     await expect(applyUpdateAndRestart()).resolves.toBe(true);
 

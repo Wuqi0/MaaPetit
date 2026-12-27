@@ -1,4 +1,4 @@
-//! Resolve saved MaaPetit options in project, resource, controller and task order.
+//! Resolve saved DeskHelper options in project, resource, controller and task order.
 use maapetit_maa::TaskConfig;
 use serde_json::{json, Value};
 use std::collections::HashMap;

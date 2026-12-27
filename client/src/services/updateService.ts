@@ -8,6 +8,7 @@ import type { ProxySettings, UpdateChannel } from '@/types/config';
 import { getApiBase } from '@/utils/backendApi';
 import { flushFileLogs, loggers } from '@/utils/logger';
 import { detectPlatform, getCacheDir, isTauri, joinPath } from '@/utils/paths';
+import { toDisplayName } from '@/utils/displayName';
 import { invoke } from '@tauri-apps/api/core';
 import { dirname } from '@tauri-apps/api/path';
 import { exists } from '@tauri-apps/plugin-fs';
@@ -247,8 +248,8 @@ async function buildUserAgent(): Promise<string> {
     platformInfo = 'X11; Linux x86_64';
   }
 
-  // 格式: MXU/版本号 (平台信息) Tauri/2.0
-  return `MXU/${version} (${platformInfo}; ${arch}) Tauri/2.0`;
+  // 格式: DeskHelper/版本号 (平台信息) Tauri/2.0
+  return `DeskHelper/${version} (${platformInfo}; ${arch}) Tauri/2.0`;
 }
 
 export interface CheckUpdateOptions {
@@ -269,7 +270,7 @@ export async function checkUpdate(options: CheckUpdateOptions): Promise<UpdateIn
     return null;
   }
 
-  const { resourceId, currentVersion, channel = 'stable', userAgent = 'MaaPetit' } = options;
+  const { resourceId, currentVersion, channel = 'stable', userAgent = 'DeskHelper' } = options;
 
   if (!resourceId) {
     log.warn('未配置 mirrorchyan_rid，跳过更新检查');
@@ -536,7 +537,7 @@ function getArchForDownload(arch: string): string {
 }
 
 /**
- * 构建直接下载链接候选（优先匹配 MaaPetit-v{version}-{os}-{arch}.{ext}，兼容旧格式）
+ * 构建直接下载链接候选（优先匹配 DeskHelper-v{version}-{os}-{arch}.{ext}，兼容旧格式）
  */
 function buildDirectDownloadCandidates(
   owner: string,
@@ -606,7 +607,7 @@ async function tryDirectDownloadUrls(
 
 /**
  * 根据 OS 和架构匹配合适的 GitHub Asset
- * 优先匹配 OS + 架构，多个匹配时优先选择名字带 mxu 的，否则选体积最大的
+ * 优先匹配 OS + 架构，多个匹配时优先选择名字带 deskhelper 的，否则选体积最大的
  */
 export async function matchGitHubAsset(assets: GitHubAsset[]): Promise<GitHubAsset | null> {
   const osAliases = getOSAliases();
@@ -646,14 +647,14 @@ export async function matchGitHubAsset(assets: GitHubAsset[]): Promise<GitHubAss
   const ranked = archives.length ? archives : candidates;
   if (ranked.length === 1) return ranked[0];
 
-  // 多个匹配时，优先选择名字带 "mxu" 的
-  const mxuCandidate = ranked.find((asset) => asset.name.toLowerCase().includes('-mxu'));
-  if (mxuCandidate) {
-    log.info(`多个匹配，选择带 mxu 的文件: ${mxuCandidate.name}`);
-    return mxuCandidate;
+  // 多个匹配时，优先选择名字带 "deskhelper" 的
+  const deskHelperCandidate = ranked.find((asset) => asset.name.toLowerCase().includes('deskhelper'));
+  if (deskHelperCandidate) {
+    log.info(`多个匹配，选择带 deskhelper 的文件: ${deskHelperCandidate.name}`);
+    return deskHelperCandidate;
   }
 
-  // 没有 mxu 的，选择体积最大的
+  // 没有 deskhelper 的，选择体积最大的
   const largest = ranked.reduce((max, asset) => (asset.size > max.size ? asset : max));
   log.info(`多个匹配，选择体积最大的文件: ${largest.name} (${largest.size} bytes)`);
   return largest;
@@ -940,8 +941,8 @@ async function checkGitHubUpdate(
     const hasUpdate = compareVersions(release.tag_name, currentVersion) > 0;
     const version = release.tag_name.replace(/^v/i, '');
     const baseVersion = currentVersion.replace(/^v/i, '');
-    const patch = hasUpdate && asset.name === `MaaPetit-v${version}-win-x86_64.zip`
-      ? release.assets.find((item) => item.name === `MaaPetit-v${version}-from-v${baseVersion}.patch.zip`
+  const patch = hasUpdate && asset.name === `DeskHelper-v${version}-win-x86_64.zip`
+    ? release.assets.find((item) => item.name === `DeskHelper-v${version}-from-v${baseVersion}.patch.zip`
         && (asset.size === 0 || (item.size > 0 && item.size < asset.size)))
       : undefined;
     const selected = patch || asset;
@@ -1276,7 +1277,7 @@ async function installUpdatePackage(options: InstallUpdateOptions): Promise<Inst
             githubUrl: state.projectInterface.github,
             targetVersion: newVersion,
             proxyUrl: state.proxySettings?.url,
-            projectName: state.projectInterface.name,
+            projectName: toDisplayName(state.projectInterface.name),
           }) || undefined;
         } catch {
           log.warn('完整更新包查询失败');

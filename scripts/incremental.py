@@ -67,7 +67,7 @@ def archive_files(path: Path) -> dict[str, str]:
                     digest.update(chunk)
                 files[name] = digest.hexdigest()
     if "interface.json" not in files or not ({"DeskHelper.exe", "MaaPetit.exe"} & files.keys()):
-        raise ValueError("Archive is not a MaaPetit Windows runtime")
+        raise ValueError("Archive is not a DeskHelper Windows runtime")
     return dict(sorted(files.items()))
 
 
@@ -101,7 +101,7 @@ def build_updates(runtime: Path, version: str, baselines: list[dict[str, Any]], 
                 "added": added, "modified": modified, "deleted": deleted,
                 "base_files": before, "target_files": after,
             }
-            path = output / f"MaaPetit-v{version}-from-v{baseline['version']}.patch.zip"
+            path = output / f"DeskHelper-v{version}-from-v{baseline['version']}.patch.zip"
             with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as patch:
                 patch.writestr("changes.json", json.dumps(changes, ensure_ascii=False, separators=(",", ":")))
                 for name in sorted(added + modified):
@@ -114,7 +114,7 @@ def build_updates(runtime: Path, version: str, baselines: list[dict[str, Any]], 
             print(f"Incremental {baseline['version']} -> {version}: {path.stat().st_size / 1024**2:.2f} MiB "
                   f"({len(added)} added, {len(modified)} modified, {len(deleted)} deleted)", flush=True)
             patches.append(path)
-    manifest = output / f"MaaPetit-v{version}-update.json"
+    manifest = output / f"DeskHelper-v{version}-update.json"
     manifest.write_text(json.dumps({"schema_version": 1, **current, "baselines": baselines},
                                    ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     return [manifest, *patches]

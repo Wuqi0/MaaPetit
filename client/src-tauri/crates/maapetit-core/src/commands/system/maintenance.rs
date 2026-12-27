@@ -34,8 +34,8 @@ const MAINTENANCE_FLAGS: &[&str] = &[
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "MaaPetit",
-    about = "MaaPetit maintenance CLI (uninstall cleanup & credential management)"
+    name = "DeskHelper",
+    about = "DeskHelper maintenance CLI (uninstall cleanup & credential management)"
 )]
 struct MaintenanceCli {
     /// Clean up autostart Run keys, scheduled tasks, and optionally credentials for an installation directory
@@ -341,7 +341,7 @@ mod preview_tests {
             "--delete-schtasks-elevated",
         ] {
             let result = MaintenanceCli::try_parse_from([
-                "MaaPetit",
+                "DeskHelper",
                 "--preview-credential-cleanup",
                 switch,
             ]);

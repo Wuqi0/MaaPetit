@@ -24,7 +24,7 @@ pub(super) fn sync_version(target: &std::path::Path, version: &str) -> Result<()
             RegistryValue, HKEY,
         };
         let key = match HKEY::CURRENT_USER.RegOpenKeyEx(
-            Some(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\MaaPetit"),
+            Some(r"Software\Microsoft\Windows\CurrentVersion\Uninstall\DeskHelper"),
             REG_OPTION::NoValue,
             KEY::QUERY_VALUE | KEY::SET_VALUE | KEY::WOW64_64KEY,
         ) {

@@ -42,7 +42,7 @@ fn select(
             if &version <= current || (!beta && !version.pre.is_empty()) {
                 return None;
             }
-            let name = format!("MaaPetit-{}-win-x86_64.zip", release.tag_name);
+            let name = format!("DeskHelper-{}-win-x86_64.zip", release.tag_name);
             let package = release.assets.into_iter().find(|asset| {
                 portable
                     && asset.name == name
@@ -78,7 +78,7 @@ pub async fn check(state: &AppConfigState) -> Result<Option<Offer>, String> {
     let mut client = reqwest::Client::builder()
         .timeout(Duration::from_secs(25))
         .redirect(reqwest::redirect::Policy::none())
-        .user_agent("MaaPetit");
+        .user_agent("DeskHelper");
     if let Some(proxy) = state.update_proxy()? {
         client = client.proxy(reqwest::Proxy::all(proxy).map_err(|_| "Invalid proxy")?);
     }
@@ -190,7 +190,7 @@ mod tests {
     fn published_version_requires_the_exact_platform_asset_and_digest() {
         let current = Version::new(1, 0, 0);
         let releases = |sha: &str| {
-            serde_json::from_value(serde_json::json!([{"tag_name":"v2.0.0","name":"test","prerelease":false,"assets":[{"name":"MaaPetit-v2.0.0-win-x86_64.zip","size":5,"digest":sha,"browser_download_url":format!("https://github.com/{}/releases/download/v2.0.0/MaaPetit-v2.0.0-win-x86_64.zip",update_mirrors::CONFIG.repository)}]}])).unwrap()
+            serde_json::from_value(serde_json::json!([{"tag_name":"v2.0.0","name":"test","prerelease":false,"assets":[{"name":"DeskHelper-v2.0.0-win-x86_64.zip","size":5,"digest":sha,"browser_download_url":format!("https://github.com/{}/releases/download/v2.0.0/DeskHelper-v2.0.0-win-x86_64.zip",update_mirrors::CONFIG.repository)}]}])).unwrap()
         };
         let sha = format!("sha256:{}", "a".repeat(64));
         assert!(select(releases(&sha), &current, false, true)

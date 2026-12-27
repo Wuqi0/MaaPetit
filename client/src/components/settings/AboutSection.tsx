@@ -14,6 +14,7 @@ import { ManualWelcomeDialog } from '@/components/WelcomeDialog';
 import { getInterfaceLangKey } from '@/i18n';
 import { isTauri, loggers } from '@/utils';
 import { buildDocsUrl } from '@/utils/docsLinks';
+import { toDisplayName } from '@/utils/displayName';
 import {
   resolveContent,
   loadIconAsDataUrl,
@@ -59,8 +60,9 @@ export function AboutSection() {
   const langKey = getInterfaceLangKey(language);
   const translations = interfaceTranslations[langKey];
 
-  const projectName =
-    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'MXU';
+  const projectName = toDisplayName(
+    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'DeskHelper',
+  );
   const officialRepositoryUrl = 'https://github.com/architect9331/MaaPetit';
   const repositoryUrl = projectInterface?.github || officialRepositoryUrl;
   const docsCenterUrl = buildDocsUrl('', language);

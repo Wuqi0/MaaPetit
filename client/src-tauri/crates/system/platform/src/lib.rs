@@ -36,7 +36,7 @@ pub fn build_user_agent() -> String {
         .get()
         .map(AsRef::as_ref)
         .unwrap_or("Headless");
-    format!("MXU/{} ({}; {}) {}", version, os, arch, runtime)
+    format!("DeskHelper/{} ({}; {}) {}", version, os, arch, runtime)
 }
 
 

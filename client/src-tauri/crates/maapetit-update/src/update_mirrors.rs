@@ -234,7 +234,7 @@ pub fn release_asset(url: &str) -> Option<(String, String)> {
     let tail = parsed.path().strip_prefix(&prefix)?;
     let (tag, filename) = tail.split_once('/')?;
     if !tag.starts_with('v')
-        || !filename.starts_with("MaaPetit-")
+        || !filename.starts_with("DeskHelper-")
         || !is_safe_release_segment(tag)
         || !is_safe_release_segment(filename)
     {
@@ -278,7 +278,7 @@ pub fn sha256sums_url(owner: &str, repo: &str, tag: &str) -> Option<String> {
         return None;
     }
     Some(format!(
-        "https://github.com/{owner}/{repo}/releases/download/{tag}/MaaPetit-{tag}-SHA256SUMS.txt"
+        "https://github.com/{owner}/{repo}/releases/download/{tag}/DeskHelper-{tag}-SHA256SUMS.txt"
     ))
 }
 
@@ -290,7 +290,7 @@ fn is_safe_release_segment(value: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b"-._".contains(&b))
 }
 
-/// Build a synthetic `GitHubRelease` from a published `MaaPetit-{tag}-SHA256SUMS.txt` file
+/// Build a synthetic `GitHubRelease` from a published `DeskHelper-{tag}-SHA256SUMS.txt` file
 /// so updates continue working with full SHA-256 verification even when `api.github.com`
 /// is rate-limited (HTTP 403) or unavailable.
 pub fn parse_sha256sums_release(
@@ -314,7 +314,7 @@ pub fn parse_sha256sums_release(
         let filename = rest.trim().trim_start_matches('*');
         if hash.len() != 64
             || !hash.bytes().all(|b| b.is_ascii_hexdigit())
-            || !filename.starts_with("MaaPetit-")
+            || !filename.starts_with("DeskHelper-")
             || !is_safe_release_segment(filename)
             || filename.ends_with("-SHA256SUMS.txt")
         {
@@ -334,7 +334,7 @@ pub fn parse_sha256sums_release(
     }
     Some(GitHubRelease {
         tag_name: tag.to_string(),
-        name: format!("MaaPetit {tag}"),
+        name: format!("DeskHelper {tag}"),
         body: None,
         prerelease: tag.contains('-'),
         draft: false,
@@ -349,9 +349,9 @@ mod tests {
     #[test]
     fn parses_sha256sums_into_verified_release_assets() {
         let sample = "\
-b45533e931f80f633a7b4e07b6b6cec1407781bf854df9098782414f63a68224  MaaPetit-v0.1.16-from-v0.1.15.patch.zip
-4ff7eb6150637a2c3b73986f9d5159cb99800bca5b5efd03a18ad1d15e1f1f0a  MaaPetit-v0.1.16-win-x86_64.zip
-badhash  MaaPetit-v0.1.16-bad.zip
+b45533e931f80f633a7b4e07b6b6cec1407781bf854df9098782414f63a68224  DeskHelper-v0.1.16-from-v0.1.15.patch.zip
+4ff7eb6150637a2c3b73986f9d5159cb99800bca5b5efd03a18ad1d15e1f1f0a  DeskHelper-v0.1.16-win-x86_64.zip
+badhash  DeskHelper-v0.1.16-bad.zip
 4ff7eb6150637a2c3b73986f9d5159cb99800bca5b5efd03a18ad1d15e1f1f0a  ../evil.zip
 ";
         let release = parse_sha256sums_release("architect9331", "MaaPetit", "v0.1.16", sample)
@@ -361,11 +361,11 @@ badhash  MaaPetit-v0.1.16-bad.zip
         assert_eq!(release.assets.len(), 2);
         assert_eq!(
             release.assets[0].name,
-            "MaaPetit-v0.1.16-from-v0.1.15.patch.zip"
+            "DeskHelper-v0.1.16-from-v0.1.15.patch.zip"
         );
         assert_eq!(
             release.assets[1].browser_download_url,
-            "https://github.com/architect9331/MaaPetit/releases/download/v0.1.16/MaaPetit-v0.1.16-win-x86_64.zip"
+            "https://github.com/architect9331/MaaPetit/releases/download/v0.1.16/DeskHelper-v0.1.16-win-x86_64.zip"
         );
         assert_eq!(
             release.assets[1].digest.as_deref(),
@@ -375,7 +375,7 @@ badhash  MaaPetit-v0.1.16-bad.zip
 
     #[test]
     fn marks_beta_tag_as_prerelease() {
-        let sample = "4ff7eb6150637a2c3b73986f9d5159cb99800bca5b5efd03a18ad1d15e1f1f0a  MaaPetit-v0.1.17-beta.1-win-x86_64.zip\n";
+        let sample = "4ff7eb6150637a2c3b73986f9d5159cb99800bca5b5efd03a18ad1d15e1f1f0a  DeskHelper-v0.1.17-beta.1-win-x86_64.zip\n";
         let release =
             parse_sha256sums_release("architect9331", "MaaPetit", "v0.1.17-beta.1", sample)
                 .expect("should parse beta tag");
@@ -398,7 +398,7 @@ badhash  MaaPetit-v0.1.16-bad.zip
         ];
         let api_url = "https://api.github.com/repos/architect9331/MaaPetit/releases?per_page=20";
         let asset_url = format!(
-            "https://github.com/{}/releases/download/v1.0.0/MaaPetit-v1.0.0-win-x86_64.zip",
+            "https://github.com/{}/releases/download/v1.0.0/DeskHelper-v1.0.0-win-x86_64.zip",
             CONFIG.repository
         );
 
@@ -430,14 +430,14 @@ badhash  MaaPetit-v0.1.16-bad.zip
     #[test]
     fn official_integrity_cannot_be_overwritten_by_mirror_and_upgrades_mirror() {
         let official_url_a = format!(
-            "https://github.com/{}/releases/download/v1.2.3/MaaPetit-v1.2.3-win-x86_64.zip",
+            "https://github.com/{}/releases/download/v1.2.3/DeskHelper-v1.2.3-win-x86_64.zip",
             CONFIG.repository
         );
         let official_url_b = format!(
-            "https://github.com/{}/releases/download/v1.2.4/MaaPetit-v1.2.4-win-x86_64.zip",
+            "https://github.com/{}/releases/download/v1.2.4/DeskHelper-v1.2.4-win-x86_64.zip",
             CONFIG.repository
         );
-        let attacker_url = "https://attacker.example/MaaPetit-v1.2.4-win-x86_64.zip".to_string();
+        let attacker_url = "https://attacker.example/DeskHelper-v1.2.4-win-x86_64.zip".to_string();
         let official_hash = "a".repeat(64);
         let mirror_hash = "b".repeat(64);
         let upgraded_hash = "c".repeat(64);
@@ -449,7 +449,7 @@ badhash  MaaPetit-v0.1.16-bad.zip
             prerelease: false,
             draft: false,
             assets: vec![GitHubAsset {
-                name: "MaaPetit-v1.2.3-win-x86_64.zip".to_string(),
+                name: "DeskHelper-v1.2.3-win-x86_64.zip".to_string(),
                 browser_download_url: url.to_string(),
                 size,
                 digest: Some(format!("sha256:{hash}")),
@@ -522,13 +522,13 @@ badhash  MaaPetit-v0.1.16-bad.zip
             draft: false,
             assets: vec![
                 GitHubAsset {
-                    name: "MaaPetit-v1.2.4-win-x86_64.zip".to_string(),
+                    name: "DeskHelper-v1.2.4-win-x86_64.zip".to_string(),
                     browser_download_url: official_url_b.clone(),
                     size: 100,
                     digest: None,
                 },
                 GitHubAsset {
-                    name: "MaaPetit-v1.2.4-evil.zip".to_string(),
+                    name: "DeskHelper-v1.2.4-evil.zip".to_string(),
                     browser_download_url: attacker_url,
                     size: 100,
                     digest: None,
@@ -543,11 +543,11 @@ badhash  MaaPetit-v0.1.16-bad.zip
     #[test]
     fn official_sha256sums_upgrade_preserves_size_on_match_and_clears_on_mismatch() {
         let matching_url = format!(
-            "https://github.com/{}/releases/download/v2.0.0/MaaPetit-v2.0.0-win-x86_64.zip",
+            "https://github.com/{}/releases/download/v2.0.0/DeskHelper-v2.0.0-win-x86_64.zip",
             CONFIG.repository
         );
         let mismatch_url = format!(
-            "https://github.com/{}/releases/download/v2.0.1/MaaPetit-v2.0.1-win-x86_64.zip",
+            "https://github.com/{}/releases/download/v2.0.1/DeskHelper-v2.0.1-win-x86_64.zip",
             CONFIG.repository
         );
         let real_hash = "d".repeat(64);
@@ -560,7 +560,7 @@ badhash  MaaPetit-v0.1.16-bad.zip
             prerelease: false,
             draft: false,
             assets: vec![GitHubAsset {
-                name: "MaaPetit-v2.0.0-win-x86_64.zip".to_string(),
+                name: "DeskHelper-v2.0.0-win-x86_64.zip".to_string(),
                 browser_download_url: url.to_string(),
                 size,
                 digest: Some(format!("sha256:{hash}")),

@@ -174,7 +174,7 @@ export function useAppStartup(
           dsn: sentryCfg.dsn,
           enabled: config.settings.helpImproveSoftware ?? true,
           routeTelemetryEnabled: false,
-          release: `MXU@${mxuVersion}+${appName}@${appVersion}`,
+      release: `DeskHelper@${mxuVersion}+${appName}@${appVersion}`,
           environment: sentryCfg.environment ?? channel,
           tracing: sentryCfg.tracing ?? true,
           tracesSampleRate: sentryCfg.traces_sample_rate ?? 1.0,

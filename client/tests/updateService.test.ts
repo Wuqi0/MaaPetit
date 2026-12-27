@@ -50,9 +50,9 @@ afterEach(() => vi.unstubAllGlobals());
 describe('runtime package selection', () => {
   it.each([0, 100])('prefers the runtime archive even when setup comes first and size=%s', async size => {
     const asset = (name: string, bytes = size) => ({ name, size: bytes, browser_download_url: 'https://example.invalid/' + name });
-    const assets = [asset('MaaPetit-v0.2.2-win-x86_64-setup.exe', size * 2), asset('MaaPetit-v0.2.2-source.zip'),
-      asset('MaaPetit-v0.2.2-from-v0.2.1.patch.zip'), asset('MaaPetit-v0.2.2-win-x86_64.zip')];
-    expect((await matchGitHubAsset(assets))?.name).toBe('MaaPetit-v0.2.2-win-x86_64.zip');
+    const assets = [asset('DeskHelper-v0.2.2-win-x86_64-setup.exe', size * 2), asset('DeskHelper-v0.2.2-source.zip'),
+      asset('DeskHelper-v0.2.2-from-v0.2.1.patch.zip'), asset('DeskHelper-v0.2.2-win-x86_64.zip')];
+    expect((await matchGitHubAsset(assets))?.name).toBe('DeskHelper-v0.2.2-win-x86_64.zip');
     expect((await matchGitHubAsset([assets[0]]))?.name).toContain('-setup.exe');
   });
 });
@@ -202,8 +202,8 @@ describe('installUpdate concurrency', () => {
   });
 
   it('reports the fallback exe path via store and onInstalledPath when incremental patch falls back to an exe installer', async () => {
-    const patchPath = 'C:\\MaaPetit\\cache\\MaaPetit-v0.2.3-from-v0.2.2.patch.zip';
-    const exePath = 'C:\\MaaPetit\\cache\\MaaPetit-v0.2.3-win-x86_64-setup.exe';
+    const patchPath = 'C:\\MaaPetit\\cache\\DeskHelper-v0.2.3-from-v0.2.2.patch.zip';
+    const exePath = 'C:\\MaaPetit\\cache\\DeskHelper-v0.2.3-win-x86_64-setup.exe';
     storeState.downloadSavePath = patchPath;
     storeState.updateInfo = {
       hasUpdate: true,
@@ -224,7 +224,7 @@ describe('installUpdate concurrency', () => {
     downloadWithProxyMock.mockResolvedValueOnce({
       session_id: 1,
       actual_save_path: exePath,
-      detected_filename: 'MaaPetit-v0.2.3-win-x86_64-setup.exe',
+      detected_filename: 'DeskHelper-v0.2.3-win-x86_64-setup.exe',
     });
     const onInstalledPath = vi.fn();
 
@@ -234,8 +234,8 @@ describe('installUpdate concurrency', () => {
       newVersion: 'v0.2.3',
       updateType: 'incremental',
       fullPackage: {
-        url: 'https://example.invalid/MaaPetit-v0.2.3-win-x86_64-setup.exe',
-        filename: 'MaaPetit-v0.2.3-win-x86_64-setup.exe',
+        url: 'https://example.invalid/DeskHelper-v0.2.3-win-x86_64-setup.exe',
+        filename: 'DeskHelper-v0.2.3-win-x86_64-setup.exe',
         size: 1024,
       },
       onInstalledPath,
@@ -249,8 +249,8 @@ describe('installUpdate concurrency', () => {
   });
 
   it('reports the fallback zip path when incremental patch falls back to a full zip archive', async () => {
-    const patchPath = 'C:\\MaaPetit\\cache\\MaaPetit-v0.2.3-from-v0.2.2.patch.zip';
-    const fullZipPath = 'C:\\MaaPetit\\cache\\MaaPetit-v0.2.3-win-x86_64.zip';
+    const patchPath = 'C:\\MaaPetit\\cache\\DeskHelper-v0.2.3-from-v0.2.2.patch.zip';
+    const fullZipPath = 'C:\\MaaPetit\\cache\\DeskHelper-v0.2.3-win-x86_64.zip';
     storeState.downloadSavePath = patchPath;
     let extractCount = 0;
     invokeMock.mockImplementation(async (cmd: string) => {
@@ -272,7 +272,7 @@ describe('installUpdate concurrency', () => {
     downloadWithProxyMock.mockResolvedValueOnce({
       session_id: 2,
       actual_save_path: fullZipPath,
-      detected_filename: 'MaaPetit-v0.2.3-win-x86_64.zip',
+      detected_filename: 'DeskHelper-v0.2.3-win-x86_64.zip',
     });
     const onInstalledPath = vi.fn();
 
@@ -282,8 +282,8 @@ describe('installUpdate concurrency', () => {
       newVersion: 'v0.2.3',
       updateType: 'incremental',
       fullPackage: {
-        url: 'https://example.invalid/MaaPetit-v0.2.3-win-x86_64.zip',
-        filename: 'MaaPetit-v0.2.3-win-x86_64.zip',
+        url: 'https://example.invalid/DeskHelper-v0.2.3-win-x86_64.zip',
+        filename: 'DeskHelper-v0.2.3-win-x86_64.zip',
         size: 2048,
       },
       onInstalledPath,
@@ -383,9 +383,9 @@ describe('release download section stripping', () => {
           draft: false,
           body: onlyTable,
           assets: [{
-            name: 'MaaPetit-v0.3.0-beta.4-win-x86_64.zip',
+            name: 'DeskHelper-v0.3.0-beta.4-win-x86_64.zip',
             size: 1024,
-            browser_download_url: 'https://example.invalid/MaaPetit-v0.3.0-beta.4-win-x86_64.zip',
+            browser_download_url: 'https://example.invalid/DeskHelper-v0.3.0-beta.4-win-x86_64.zip',
           }],
         }];
       }

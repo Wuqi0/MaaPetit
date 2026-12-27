@@ -29,10 +29,10 @@ fn field<'a>(v: &'a Value, k: &str) -> Result<&'a str> {
         .ok_or(Fault::Invalid)
 }
 fn metadata() -> Value {
-    json!({"channel_version":concat!("3.0.0-beta-1/MaaPetit-",env!("CARGO_PKG_VERSION")),
- "bot_agent":concat!("MaaPetit/",env!("CARGO_PKG_VERSION"))})
+    json!({"channel_version":concat!("3.0.0-beta-1/DeskHelper-",env!("CARGO_PKG_VERSION")),
+ "bot_agent":concat!("DeskHelper/",env!("CARGO_PKG_VERSION"))})
 }
-// The iLink application header is stable across MaaPetit releases.
+// The iLink application header is stable across DeskHelper releases.
 const APP_ID: &str = "bot";
 
 fn request(path: &str, get: bool) -> Result<reqwest::RequestBuilder> {
@@ -463,7 +463,7 @@ impl Session {
                 self.bot = field(v, "ilink_bot_id")?.into();
                 self.token = field(v, "bot_token")?.into();
                 self.qr.clear();
-                self.challenge = format!("MaaPetit-{}", &random()?[..12]);
+                self.challenge = format!("DeskHelper-{}", &random()?[..12]);
                 Ok(json!({"stage":"context","challenge":self.challenge}))
             }
             "expired" => Err(Fault::Expired),
@@ -1354,7 +1354,7 @@ mod tests {
         assert!(metadata()["bot_agent"]
             .as_str()
             .unwrap()
-            .starts_with("MaaPetit/"));
+            .starts_with("DeskHelper/"));
     }
 
     #[test]

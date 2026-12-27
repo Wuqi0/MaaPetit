@@ -6,6 +6,7 @@ import type { DownloadStatus, InstallStatus, UpdateInfo } from '@/stores/types';
 import { normalizeAutoUpdateInterval, type UpdateChannel } from '@/types/config';
 import { detectPlatform, isTauri } from '@/utils/paths';
 import { loggers } from '@/utils/logger';
+import { toDisplayName } from '@/utils/displayName';
 import {
   dailyWindowReserved,
   explorationEnabled,
@@ -247,10 +248,10 @@ export async function checkForSilentUpdate(force = false, onFailure?: () => void
       resourceId: project.mirrorchyan_rid || '',
       currentVersion: project.version,
       channel,
-      userAgent: 'MaaPetit',
+      userAgent: 'DeskHelper',
       githubUrl: project.github,
       proxyUrl: state.proxySettings?.url,
-      projectName: project.name,
+      projectName: toDisplayName(project.name),
     });
     const current = useAppStore.getState();
     if (
