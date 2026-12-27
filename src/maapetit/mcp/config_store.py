@@ -80,7 +80,7 @@ def running():
             # tasklist can use the Windows code page even in Python's UTF-8 mode.
             # Only the ASCII image name is needed, so keep the output as bytes.
             res = subprocess.run(
-                ["tasklist", "/FI", "IMAGENAME eq MaaPetit.exe", "/NH"],
+                ["tasklist", "/FI", "IMAGENAME eq DeskHelper.exe", "/NH"],
                 capture_output=True, timeout=10,
                 creationflags=subprocess.CREATE_NO_WINDOW,
             )
@@ -88,7 +88,18 @@ def running():
             return True
         if res.returncode != 0 or not res.stdout:
             return True
-        return b"maapetit.exe" in res.stdout.lower()
+        if b"deskhelper.exe" in res.stdout.lower():
+            return True
+        # Keep detecting a still-running legacy client during the rename.
+        try:
+            legacy = subprocess.run(
+                ["tasklist", "/FI", "IMAGENAME eq MaaPetit.exe", "/NH"],
+                capture_output=True, timeout=10,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+            )
+        except (OSError, subprocess.SubprocessError):
+            return True
+        return legacy.returncode != 0 or not legacy.stdout or b"maapetit.exe" in legacy.stdout.lower()
     if sys.platform.startswith("linux"):
         return _linux_running()
     if sys.platform == "darwin":

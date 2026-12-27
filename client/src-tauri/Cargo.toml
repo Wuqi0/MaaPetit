@@ -75,8 +75,8 @@ version = "2.7.1-maapetit.36"
 [package]
 name = "mxu"
 version.workspace = true
-description = "MaaPetit desktop client for Petit Planet automation, based on MXU"
-authors = ["MaaPetit contributors"]
+description = "DeskHelper desktop client for Petit Planet automation"
+authors = ["DeskHelper contributors"]
 edition = "2021"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
@@ -123,7 +123,7 @@ tauri = { version = "2.11.4", features = ["image-png", "image-ico", "tray-icon",
 tauri-plugin-opener = "2"
 tauri-plugin-fs = "2"
 tauri-plugin-dialog = "2"
-# 禁用默认的 cookies 特性，避免插件初始化时在 %LOCALAPPDATA%\org.maapetit.desktop\.cookies
+# 禁用默认的 cookies 特性，避免插件初始化时在 %LOCALAPPDATA%\org.deskhelper.app\.cookies
 # 执行磁盘读写而在受限环境（如 Win11 26H2 管理员保护/目录权限异常）下触发 os error 5 启动崩溃；
 # 客户端前端仅用该插件请求无状态的更新与远端资源接口，不依赖持久化 Cookie。
 tauri-plugin-http = { version = "2", default-features = false, features = [

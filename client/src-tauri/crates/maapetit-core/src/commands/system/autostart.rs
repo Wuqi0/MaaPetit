@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// 自启动计划任务名最大字符数（含 `MXU-` 前缀），远低于 Windows 任务目录路径上限并防止滥用。
+/// 自启动计划任务名最大字符数（含 `DH-` 前缀），远低于 Windows 任务目录路径上限并防止滥用。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) const MAX_AUTOSTART_TASK_NAME_CHARS: usize = 128;
 
@@ -40,13 +40,13 @@ pub(super) fn validate_autostart_task_name(name: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// 统一生成并校验自启动计划任务名：空或纯空格后缀回退 `"MXU"`，否则 `"MXU-<trimmed>"`。
+/// 统一生成并校验自启动计划任务名：空或纯空格后缀回退 `"DH"`，否则 `"DH-<trimmed>"`。
 ///
-/// 在 trim 前先拦截空字节、控制字符与超长后缀，避免 `"\n"` / `"\0"` 等输入静默回退为 `"MXU"`。
+/// 在 trim 前先拦截空字节、控制字符与超长后缀，避免 `"\n"` / `"\0"` 等输入静默回退为 `"DH"`。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) fn autostart_task_name(suffix: Option<&str>) -> Result<String, String> {
     let candidate = match suffix {
-        None => "MXU".to_string(),
+        None => "DH".to_string(),
         Some(raw) => {
             if raw.chars().any(char::is_control) {
                 return Err("自启动任务名后缀不能包含空字节或控制字符".to_string());
@@ -58,9 +58,16 @@ pub(super) fn autostart_task_name(suffix: Option<&str>) -> Result<String, String
             }
             let trimmed = raw.trim();
             if trimmed.is_empty() {
-                "MXU".to_string()
+                "DH".to_string()
             } else {
-                format!("MXU-{trimmed}")
+                // Keep the public MaaFramework project name intact while exposing the
+                // local product name in Windows task names.
+                let visible = if trimmed.eq_ignore_ascii_case("MaaPetit") {
+                    "DeskHelper"
+                } else {
+                    trimmed
+                };
+                format!("DH-{visible}")
             }
         }
     };
@@ -100,11 +107,11 @@ fn schtasks_executable() -> PathBuf {
     PathBuf::from("schtasks.exe")
 }
 
-/// 判断注册表 Run 值名或计划任务名是否属于 MXU 命名空间（`MXU` 或 `MXU-*`，大小写不敏感）。
+/// 判断注册表 Run 值名或计划任务名是否属于本应用命名空间（`DH`/`DH-*`，兼容旧 `MXU`/`MXU-*`）。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) fn is_mxu_autostart_name(name: &str) -> bool {
     let lower = name.trim().to_ascii_lowercase();
-    lower == "mxu" || lower.starts_with("mxu-")
+    lower == "dh" || lower.starts_with("dh-") || lower == "mxu" || lower.starts_with("mxu-")
 }
 
 /// 规范化 Windows 路径（剥离外层双引号、`\\?\` 前缀、统一 `\` 分隔符、去冗余尾部 `\`、转小写）。
@@ -142,7 +149,7 @@ pub(super) fn normalize_windows_path(raw: &str) -> String {
     out.to_ascii_lowercase()
 }
 
-/// 从命令行字符串（如 `"C:\Program Files\MaaPetit\MaaPetit.exe" --autostart`）中提取可执行文件路径。
+/// 从命令行字符串（如 `"C:\Program Files\DeskHelper\DeskHelper.exe" --autostart`）中提取可执行文件路径。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) fn extract_executable_from_command(cmd: &str) -> String {
     let trimmed = cmd.trim();
@@ -175,7 +182,7 @@ pub(super) fn extract_executable_from_command(cmd: &str) -> String {
         .to_string()
 }
 
-/// 严格按目录边界判断候选路径是否归属于 `install_dir`（防止 `C:\MaaPetit` 误匹配 `C:\MaaPetit2`）。
+/// 严格按目录边界判断候选路径是否归属于 `install_dir`（防止 `C:\DeskHelper` 误匹配 `C:\DeskHelper2`）。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) fn path_belongs_to_install_dir(candidate_path: &str, install_dir: &str) -> bool {
     let cand = normalize_windows_path(candidate_path);
@@ -291,7 +298,7 @@ pub(super) struct TaskMigrationSnapshot {
     pub(super) target_exe_missing_on_disk: bool,
 }
 
-/// 判断是否应将旧版 `MXU` 任务迁移至 `MXU-<project>`（防便携版劫持健康主安装）。
+/// 判断是否应将旧版 `MXU` 任务迁移至 `DH-<project>`（防便携版劫持健康主安装）。
 #[cfg_attr(not(windows), allow(dead_code))]
 pub(super) fn should_migrate_legacy_mxu_task(
     target_name: &str,
@@ -331,7 +338,7 @@ pub(super) fn should_refresh_target_task(target: Option<&TaskMigrationSnapshot>)
     target.points_to_current_exe && !(target.has_interactive && target.has_delay_30s)
 }
 
-/// 自动迁移旧版注册表自启动与旧版 `MXU` 计划任务到 `MXU-<project>`。
+/// 自动迁移旧版注册表自启动与旧版 `MXU` 计划任务到 `DH-<project>`。
 ///
 /// 整体计划任务操作均在管理员权限下执行，且严格校验目标路径归属，防止便携版劫持主安装自启任务。
 #[cfg(windows)]
@@ -367,30 +374,36 @@ pub fn migrate_legacy_autostart(project_name: Option<&str>) {
         let _ = cleanup_hkcu_run_keys_for_install_dir(&current_dir_str);
     }
 
-    let legacy_snapshot = inspect_schtask_snapshot("MXU", &current_exe, current_dir);
     let target_snapshot = if target_name == "MXU" {
-        legacy_snapshot.clone()
+        inspect_schtask_snapshot("MXU", &current_exe, current_dir)
     } else {
         inspect_schtask_snapshot(&target_name, &current_exe, current_dir)
     };
 
-    if should_migrate_legacy_mxu_task(
-        &target_name,
-        legacy_snapshot.as_ref(),
-        target_snapshot.as_ref(),
-    ) {
-        match create_schtask_autostart(project_name) {
-            Ok(()) => {
-                let _ = std::process::Command::new(schtasks_executable())
-                    .args(["/delete", "/tn", "MXU", "/f"])
-                    .creation_flags(CREATE_NO_WINDOW)
-                    .output();
+    let mut legacy_names = vec!["MXU".to_string()];
+    if let Some(name) = project_name.map(str::trim).filter(|name| !name.is_empty()) {
+        legacy_names.push(format!("MXU-{name}"));
+    }
+    for legacy_name in legacy_names {
+        let legacy_snapshot = inspect_schtask_snapshot(&legacy_name, &current_exe, current_dir);
+        if should_migrate_legacy_mxu_task(
+            &target_name,
+            legacy_snapshot.as_ref(),
+            target_snapshot.as_ref(),
+        ) {
+            match create_schtask_autostart(project_name) {
+                Ok(()) => {
+                    let _ = std::process::Command::new(schtasks_executable())
+                        .args(["/delete", "/tn", &legacy_name, "/f"])
+                        .creation_flags(CREATE_NO_WINDOW)
+                        .output();
+                }
+                Err(err) => {
+                    warn!("迁移旧版计划任务 {} 至 {} 失败: {}", legacy_name, target_name, err);
+                }
             }
-            Err(err) => {
-                warn!("迁移旧版 MXU 计划任务至 {} 失败: {}", target_name, err);
-            }
+            return;
         }
-        return;
     }
 
     if should_refresh_target_task(target_snapshot.as_ref()) {

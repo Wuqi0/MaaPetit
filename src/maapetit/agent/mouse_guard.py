@@ -25,8 +25,8 @@ from typing import Literal
 import uuid
 
 
-_CAPABILITY_MARKER = b"MAAPETIT_MOUSE_GUARD_NATIVE_V1\0"
-_SHM_MAGIC = 0x4D50_4D47  # "MPMG"
+_CAPABILITY_MARKER = b"DESKHELPER_MOUSE_GUARD_NATIVE_V1\0"
+_SHM_MAGIC = 0x4448_4D47  # "DHMG"
 _SHM_VERSION = 1
 
 _CMD_DISARM = 0
@@ -474,7 +474,7 @@ class _NativeMouseGuard:
                 return None
             _, k32 = pair
 
-            channel_name = os.environ.get("MAAPETIT_MOUSE_GUARD_CHANNEL", "").strip()
+            channel_name = os.environ.get("DESKHELPER_MOUSE_GUARD_CHANNEL", "").strip()
             active = (
                 self._open_existing(k32, channel_name)
                 if channel_name
@@ -524,11 +524,11 @@ class _NativeMouseGuard:
     def _spawn_standalone(self, k32: ctypes.WinDLL) -> _ActiveGuardChannel | None:
         from maapetit.paths import app_root
 
-        exe_path = app_root() / "MaaPetit.exe"
+        exe_path = app_root() / "DeskHelper.exe"
         if not exe_path.is_file() or not _exe_supports_mouse_guard(exe_path):
             return None
 
-        prefix = f"Local\\MaaPetitMG_{os.getpid()}_{uuid.uuid4().hex[:12]}"
+        prefix = f"Local\\DeskHelperMG_{os.getpid()}_{uuid.uuid4().hex[:12]}"
         h_map = k32.CreateFileMappingW(
             _INVALID_HANDLE_VALUE,
             None,

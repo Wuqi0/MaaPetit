@@ -1,4 +1,4 @@
-//! `maapetitd` — 无 Tauri 依赖的 MaaPetit 无头守护进程入口。
+//! `deskhelperd` — 无 Tauri 依赖的 DeskHelper 无头守护进程入口。
 //!
 //! 职责：
 //! - 解析命令行参数与本地配置文件，决议运行目录和 HTTP/WS 服务器设置；
@@ -49,9 +49,9 @@ impl From<LogLevel> for log::LevelFilter {
     }
 }
 
-/// `maapetitd` 命令行参数定义。
+/// `deskhelperd` 命令行参数定义。
 #[derive(Parser, Debug)]
-#[command(name = "maapetitd", version, about = "MaaPetit headless daemon")]
+#[command(name = "deskhelperd", version, about = "DeskHelper headless daemon")]
 struct Cli {
     /// Project base directory containing `interface.json`
     #[arg(long, value_name = "PATH")]
@@ -228,7 +228,7 @@ async fn serve_until_shutdown(
         tokio::select! {
             ()=restart=>server.stop().await.map(|()|true).map_err(|e|e.to_string()),
             ()=clock=>Err("Scheduler exited unexpectedly".into()),
-            result=server.serve_terminal(|code|eprintln!("MaaPetit pairing code (10 min): {code}"))=>Err(format!("Web service terminated unexpectedly: {result:?}")),
+            result=server.serve_terminal(|code|eprintln!("DeskHelper pairing code (10 min): {code}"))=>Err(format!("Web service terminated unexpectedly: {result:?}")),
             ()=wait_for_shutdown_signal()=>server.stop().await.map(|()|false).map_err(|e|e.to_string()),
         }
     }
@@ -249,7 +249,7 @@ fn run(cli: &Cli, dirs: &RuntimeDirs) -> Result<(), String> {
     maapetit_platform::set_user_agent_runtime("Headless");
 
     log::info!(
-        "Starting maapetitd {} (base_dir={}, data_dir={})",
+        "Starting deskhelperd {} (base_dir={}, data_dir={})",
         env!("CARGO_PKG_VERSION"),
         dirs.base_dir.display(),
         dirs.data_dir.display()
@@ -314,7 +314,7 @@ fn run(cli: &Cli, dirs: &RuntimeDirs) -> Result<(), String> {
     if restart {
         let executable = dirs
             .base_dir
-            .join(format!("maapetitd{}", std::env::consts::EXE_SUFFIX));
+            .join(format!("deskhelperd{}", std::env::consts::EXE_SUFFIX));
         std::process::Command::new(executable)
             .args(std::env::args_os().skip(1))
             .spawn()
@@ -340,18 +340,18 @@ fn main() -> ExitCode {
     ) {
         Ok(dirs) => dirs,
         Err(err) => {
-            eprintln!("maapetitd: failed to resolve directories: {err}");
+            eprintln!("deskhelperd: failed to resolve directories: {err}");
             return ExitCode::FAILURE;
         }
     };
 
-    let log_path = dirs.data_dir.join("debug").join("maapetitd.log");
+    let log_path = dirs.data_dir.join("debug").join("deskhelperd.log");
     logger::init(&log_path, cli.log_level.into());
 
     let code = match run(&cli, &dirs) {
         Ok(()) => ExitCode::SUCCESS,
         Err(err) => {
-            log::error!("maapetitd exited with error: {err}");
+            log::error!("deskhelperd exited with error: {err}");
             ExitCode::FAILURE
         }
     };

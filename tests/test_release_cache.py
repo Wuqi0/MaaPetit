@@ -44,7 +44,7 @@ class ReleaseCacheTests(unittest.TestCase):
 
             release.save_client_cache(cache_dir, exe, licenses)
             cached_exe, cached_licenses = release.validate_client_cache(cache_dir)
-            self.assertEqual(cached_exe.with_name("maapetitd.exe").read_bytes(), b"MZ-daemon")
+            self.assertEqual(cached_exe.with_name("deskhelperd.exe").read_bytes(), b"MZ-daemon")
 
             self.assertEqual(cached_exe.read_bytes(), b"MZ-fake-desktop-client")
             self.assertTrue((cached_licenses / "index.json").is_file())
@@ -68,8 +68,8 @@ class ReleaseCacheTests(unittest.TestCase):
                 release.validate_client_cache(cache_dir)
 
             release.save_client_cache(cache_dir, exe, licenses)
-            (cache_dir / "mxu.exe").unlink()
-            with self.assertRaisesRegex(ValueError, "missing mxu.exe"):
+            (cache_dir / "DeskHelper.exe").unlink()
+            with self.assertRaisesRegex(ValueError, "missing DeskHelper.exe"):
                 release.validate_client_cache(cache_dir)
 
     def test_validate_client_cache_rejects_modified_compile_time_embedded_inputs(self):

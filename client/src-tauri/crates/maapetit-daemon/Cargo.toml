@@ -1,8 +1,8 @@
 [package]
 name = "maapetit-daemon"
 version.workspace = true
-description = "Tauri-free headless daemon binary for MaaPetit"
-authors = ["MaaPetit contributors"]
+description = "Tauri-free headless daemon binary for DeskHelper"
+authors = ["DeskHelper contributors"]
 edition = "2021"
 
 [[bin]]

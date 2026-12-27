@@ -26,6 +26,7 @@ import { useWindowPreferences } from '@/hooks/app/useWindowPreferences';
 import { useAppHotkeys } from '@/hooks/app/useAppHotkeys';
 import { useMinimapSync } from '@/hooks/app/useMinimapSync';
 import { useTrayCommands } from '@/hooks/app/useTrayCommands';
+import { APP_DISPLAY_NAME, toDisplayName } from '@/utils/displayName';
 
 const LazySettingsPage = lazy(async () => {
   const module = await import('@/components/SettingsPage');
@@ -120,7 +121,7 @@ function App() {
 
   // 计算显示标题（根据 ProjectInterface V2 协议）
   const getDisplayTitle = () => {
-    if (!projectInterface) return { title: 'MXU', subtitle: 'MaaFramework 下一代通用 GUI' };
+    if (!projectInterface) return { title: APP_DISPLAY_NAME, subtitle: 'MaaFramework 下一代通用 GUI' };
 
     const langKey = getInterfaceLangKey(language);
     const translations = interfaceTranslations[langKey];
@@ -140,7 +141,7 @@ function App() {
       ? resolveI18nText(projectInterface.description, translations)
       : 'MaaFramework 下一代通用 GUI';
 
-    return { title, subtitle };
+    return { title: toDisplayName(title), subtitle: toDisplayName(subtitle) };
   };
 
   // 加载中或错误状态（设置/统计页仍允许直达，与原分支行为等价）

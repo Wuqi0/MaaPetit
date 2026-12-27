@@ -120,7 +120,7 @@ class NativeMouseGuardStateMachineTests(unittest.TestCase):
         with (
             patch.object(mg.atexit, "register"),
             patch.object(mg, "_apis", return_value=(object(), k32)),
-            patch.dict(mg.os.environ, {"MAAPETIT_MOUSE_GUARD_CHANNEL": "Local\\TestMG"}),
+            patch.dict(mg.os.environ, {"DESKHELPER_MOUSE_GUARD_CHANNEL": "Local\\TestMG"}),
         ):
             guard = mg._NativeMouseGuard()
             self.assertIsInstance(guard._state, mg._UninitializedGuard)
@@ -141,7 +141,7 @@ class NativeMouseGuardStateMachineTests(unittest.TestCase):
         with (
             patch.object(mg.atexit, "register"),
             patch.object(mg, "_apis", return_value=(object(), k32)),
-            patch.dict(mg.os.environ, {"MAAPETIT_MOUSE_GUARD_CHANNEL": "Local\\TestMG"}),
+            patch.dict(mg.os.environ, {"DESKHELPER_MOUSE_GUARD_CHANNEL": "Local\\TestMG"}),
         ):
             guard = mg._NativeMouseGuard()
             self.assertEqual(guard.arm(), "unavailable")
@@ -166,7 +166,7 @@ class NativeMouseGuardStateMachineTests(unittest.TestCase):
         with (
             patch.object(mg.atexit, "register"),
             patch.object(mg, "_apis", return_value=(object(), k32)),
-            patch.dict(mg.os.environ, {"MAAPETIT_MOUSE_GUARD_CHANNEL": "Local\\TestMG"}),
+            patch.dict(mg.os.environ, {"DESKHELPER_MOUSE_GUARD_CHANNEL": "Local\\TestMG"}),
         ):
             guard = mg._NativeMouseGuard()
             self.assertEqual(guard.arm(lease_ms=300), "armed")
@@ -207,7 +207,7 @@ class NativeMouseGuardStateMachineTests(unittest.TestCase):
         with (
             patch.object(mg.atexit, "register"),
             patch.object(mg, "_apis", return_value=(object(), k32)),
-            patch.dict(mg.os.environ, {"MAAPETIT_MOUSE_GUARD_CHANNEL": "Local\\TestMG"}),
+            patch.dict(mg.os.environ, {"DESKHELPER_MOUSE_GUARD_CHANNEL": "Local\\TestMG"}),
         ):
             guard = mg._NativeMouseGuard()
             self.assertEqual(guard.arm(), "deferred_button_down")
@@ -220,7 +220,7 @@ class NativeMouseGuardStateMachineTests(unittest.TestCase):
     def test_standalone_spawn_sends_shutdown_on_close_and_handles_dead_process(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            exe = root / "MaaPetit.exe"
+            exe = root / "DeskHelper.exe"
             exe.write_bytes(b"header" + mg._CAPABILITY_MARKER + b"tail")
 
             # Case 1: healthy standalone channel shuts down cleanly on close.
@@ -240,7 +240,7 @@ class NativeMouseGuardStateMachineTests(unittest.TestCase):
             with (
                 patch.object(mg.atexit, "register"),
                 patch.object(mg, "_apis", return_value=(object(), k32_1)),
-                patch.dict(mg.os.environ, {"MAAPETIT_MOUSE_GUARD_CHANNEL": ""}),
+                patch.dict(mg.os.environ, {"DESKHELPER_MOUSE_GUARD_CHANNEL": ""}),
                 patch("maapetit.paths.app_root", return_value=root),
                 patch.object(mg.subprocess, "Popen", return_value=proc1),
             ):
@@ -266,7 +266,7 @@ class NativeMouseGuardStateMachineTests(unittest.TestCase):
             with (
                 patch.object(mg.atexit, "register"),
                 patch.object(mg, "_apis", return_value=(object(), k32_2)),
-                patch.dict(mg.os.environ, {"MAAPETIT_MOUSE_GUARD_CHANNEL": ""}),
+                patch.dict(mg.os.environ, {"DESKHELPER_MOUSE_GUARD_CHANNEL": ""}),
                 patch("maapetit.paths.app_root", return_value=root),
                 patch.object(mg.subprocess, "Popen", return_value=proc2),
             ):

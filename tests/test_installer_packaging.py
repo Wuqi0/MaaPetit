@@ -22,7 +22,7 @@ class InstallerPackagingTests(unittest.TestCase):
     def stage(self, root):
         stage = root / "stage"
         stage.mkdir()
-        for name, content in {"MaaPetit.exe": b"MZ-runtime", "interface.json": b'{"version":"0.2.2"}',
+        for name, content in {"DeskHelper.exe": b"MZ-runtime", "interface.json": b'{"version":"0.2.2"}',
                               "python/python.exe": b"runtime", "python/module.py": b"pass", "python/__pycache__/bad.pyc": b"bad",
                               "debug/old.log": b"bad", "cache/image.png": b"bad", "config/user.json": b"bad",
                               "logs/old.log": b"bad", "debug_exports/bundle.zip": b"bad", "screenshots/shot.png": b"bad",
@@ -37,7 +37,7 @@ class InstallerPackagingTests(unittest.TestCase):
         self.assertTrue(raw.startswith(b"\xef\xbb\xbfUnicode true"))
         text = raw.decode("utf-8-sig")
         for expected in ('!include "MUI2.nsh"', 'MUI_LANGUAGE "SimpChinese"', 'MUI_LANGUAGE "English"',
-                         'RequestExecutionLevel user', 'InstallDir "$LOCALAPPDATA\\Programs\\MaaPetit"',
+                         'RequestExecutionLevel user', 'InstallDir "$LOCALAPPDATA\\Programs\\DeskHelper"',
                          'Function .onVerifyInstDir', '"$TEMP"', '"$PROGRAMFILES64"', 'Process32FirstW',
                          'WriteRegStr HKCU', '"InstallLocation"', '"DisplayVersion"', 'Section /o "$(Desktop)"',
                          'IfSilent keep_data', 'MB_DEFBUTTON2', '"${UNINSTALL_FILES}"'):
@@ -110,11 +110,11 @@ class InstallerPackagingTests(unittest.TestCase):
                 definitions = dict(arg[2:].split("=", 1) for arg in command if arg.startswith("/D"))
                 install = Path(definitions["INSTALL_FILES"]).read_text(encoding="utf-8-sig")
                 uninstall = Path(definitions["UNINSTALL_FILES"]).read_text(encoding="utf-8-sig")
-                self.assertIn('File "/oname=MaaPetit.exe"', install)
+                self.assertIn('File "/oname=DeskHelper.exe"', install)
                 self.assertNotIn('$INSTDIR\\.', install)
                 self.assertTrue(install.startswith('SetOutPath "$INSTDIR"\nIfErrors upgrade_rollback_abort\nFile '))
                 root_block = install.split('SetOutPath "$INSTDIR\\ai"')[0]
-                self.assertIn('File "/oname=MaaPetit.exe"', root_block)
+                self.assertIn('File "/oname=DeskHelper.exe"', root_block)
                 self.assertIn('File "/oname=interface.json"', root_block)
                 self.assertEqual(install.count('SetOutPath "$INSTDIR"'), 1)
                 self.assertEqual(install.count('SetOutPath "$INSTDIR\\ai"'), 1)
@@ -126,7 +126,7 @@ class InstallerPackagingTests(unittest.TestCase):
                 self.assertNotIn('RMDir /r', uninstall)
                 stash = Path(definitions["STASH_MANAGED_ENTRIES"]).read_text(encoding="utf-8-sig")
                 restore = Path(definitions["RESTORE_MANAGED_ENTRIES"]).read_text(encoding="utf-8-sig")
-                expected_entries = ("ai", "python", "MaaPetit.exe", "interface.json")
+                expected_entries = ("ai", "python", "DeskHelper.exe", "interface.json")
                 self.assertEqual(
                     stash.strip(),
                     "\n".join(f'Push "{name}"\nCall StashManagedEntry' for name in expected_entries),
@@ -178,7 +178,7 @@ class InstallerPackagingTests(unittest.TestCase):
             with self.subTest(collision=label), tempfile.TemporaryDirectory() as temp:
                 root = Path(temp).resolve()
                 stage = self.stage(root)
-                fake_files = [stage / "MaaPetit.exe", stage / "interface.json"] + [stage / rel for rel in extra_rels]
+                fake_files = [stage / "DeskHelper.exe", stage / "interface.json"] + [stage / rel for rel in extra_rels]
                 output = root / "artifacts/setup.exe"
                 with mock.patch.object(release, "staged_release_files", return_value=fake_files):
                     with self.assertRaisesRegex(ValueError, "Case-insensitive collision"):
@@ -269,7 +269,7 @@ class InstallerPackagingTests(unittest.TestCase):
             root = Path(temp)
             stage = root / "stage"
             stage.mkdir()
-            (stage / "MaaPetit.exe").write_bytes(b"MZ-fixture")
+            (stage / "DeskHelper.exe").write_bytes(b"MZ-fixture")
             (stage / "interface.json").write_text('{"version":"0.2.2"}', encoding="utf-8")
             (stage / "python").mkdir()
             (stage / "python" / "python.exe").write_bytes(b"MZ-python-fixture")
@@ -794,7 +794,7 @@ class InstallerPackagingTests(unittest.TestCase):
             root = Path(temp).resolve()
             stage_v2 = root / "stage-v2"
             write_tree(stage_v2, {
-                "MaaPetit.exe": b"MZ-v2",
+                "DeskHelper.exe": b"MZ-v2",
                 "interface.json": b'{"version":"0.2.6-beta.9"}',
                 "python/keep.py": b"v2",
                 "resource/new.png": b"png-v2",
@@ -808,7 +808,7 @@ class InstallerPackagingTests(unittest.TestCase):
             write_tree(target_fresh, {"unrelated_note.txt": b"keep-fresh"})
             res = subprocess.run(f'"{v2_ok}" /S /D={target_fresh}', cwd=root, timeout=30)
             self.assertEqual(res.returncode, 0)
-            self.assertEqual((target_fresh / "MaaPetit.exe").read_bytes(), b"MZ-v2")
+            self.assertEqual((target_fresh / "DeskHelper.exe").read_bytes(), b"MZ-v2")
             self.assertEqual((target_fresh / "tasks/main.json").read_bytes(), b'{"v":2}')
             self.assertEqual((target_fresh / "unrelated_note.txt").read_bytes(), b"keep-fresh")
             self.assertEqual(list(target_fresh.glob(".maapetit-upgrade-old*")), [])
@@ -832,7 +832,8 @@ class InstallerPackagingTests(unittest.TestCase):
             self.assertEqual(res.returncode, 0)
             self.assertFalse((target_ok / "python/stale_deleted.py").exists())
             self.assertFalse((target_ok / "resource/old.png").exists())
-            self.assertEqual((target_ok / "MaaPetit.exe").read_bytes(), b"MZ-v2")
+            self.assertEqual((target_ok / "DeskHelper.exe").read_bytes(), b"MZ-v2")
+            self.assertFalse((target_ok / "MaaPetit.exe").exists())
             self.assertEqual((target_ok / "python/keep.py").read_bytes(), b"v2")
             self.assertEqual((target_ok / "resource/new.png").read_bytes(), b"png-v2")
             self.assertEqual((target_ok / "unrelated_note.txt").read_bytes(), b"keep-me")
@@ -879,7 +880,7 @@ class InstallerPackagingTests(unittest.TestCase):
             root = Path(temp)
             archive = root / "portable.zip"
             with zipfile.ZipFile(archive, 'w') as z:
-                z.writestr('MaaPetit/MaaPetit.exe', b'MZ')
+                z.writestr('MaaPetit/DeskHelper.exe', b'MZ')
                 z.writestr('MaaPetit/interface.json', '{"version":"0.2.2"}')
             with mock.patch.object(release, 'build_installer', return_value=root / 'setup.exe') as build:
                 release.installer_from_input(archive)

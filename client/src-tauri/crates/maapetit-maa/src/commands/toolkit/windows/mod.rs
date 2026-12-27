@@ -170,11 +170,13 @@ fn merge_window_candidates(
 }
 
 /// Exclude macOS built-in system/utility bundles (e.g. Finder folders named "星布谷地")
-/// and MaaPetit itself when scanning by title without an explicit class_regex.
+/// and DeskHelper (plus the legacy MaaPetit identifier) when scanning by title
+/// without an explicit class_regex.
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]
 fn is_ignored_macos_window_class(class_name: &str) -> bool {
     let lower = class_name.trim().to_ascii_lowercase();
-    lower.starts_with("com.apple.") || lower == "org.maapetit.desktop"
+    lower.starts_with("com.apple.")
+        || matches!(lower.as_str(), "org.deskhelper.app" | "org.maapetit.desktop")
 }
 
 fn discover_desktop_windows(
@@ -540,6 +542,7 @@ mod tests {
     fn macos_window_filter_excludes_apple_system_apps_and_self() {
         assert!(is_ignored_macos_window_class("com.apple.finder"));
         assert!(is_ignored_macos_window_class("com.apple.Safari"));
+        assert!(is_ignored_macos_window_class("org.deskhelper.app"));
         assert!(is_ignored_macos_window_class("org.maapetit.desktop"));
         assert!(!is_ignored_macos_window_class(
             "com.lo7ted.macgacha.game.petit-planet-cn"

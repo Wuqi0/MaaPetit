@@ -79,7 +79,7 @@ describe('devProjectFiles path whitelist & security boundaries', () => {
         link = `${name}/${path.basename(target)}`;
       }
       // A missing or broken link would also return null.
-      expect(realpathSync(path.join(tmpRoot, 'tasks', link))).toBe(realpathSync(target));
+      expect(realpathSync.native(path.join(tmpRoot, 'tasks', link))).toBe(realpathSync.native(target));
       expect(await resolveDevProjectFile(tmpRoot, `/tasks/${link}`)).toBeNull();
     }
     expect(await resolveDevProjectFile(tmpRoot, '/secret/config.json')).toBeNull();

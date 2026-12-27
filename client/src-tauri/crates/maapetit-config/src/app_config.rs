@@ -353,7 +353,7 @@ impl AppConfigState {
                 Err(LockBusy) => {
                     return Err(IoError::new(
                         WouldBlock,
-                        format!("Another MaaPetit host owns {}", directory.display()),
+                        format!("Another DeskHelper host owns {}", directory.display()),
                     ));
                 }
             }

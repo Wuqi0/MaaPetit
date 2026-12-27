@@ -484,7 +484,7 @@ unsafe extern "system" fn window_proc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM
 
 impl Window {
     fn new(game: HWND) -> Result<Self> {
-        const CLASS: windows::core::PCWSTR = w!("MaaPetitUidMask");
+        const CLASS: windows::core::PCWSTR = w!("DeskHelperUidMask");
         static REGISTERED: LazyLock<Result<()>> = LazyLock::new(|| {
             // SAFETY: class name, default procedure and stock brush live for the whole process.
             unsafe {

@@ -6,7 +6,7 @@
 //! - **Windows 跨权限无 UAC 唤醒**：以单内核对象 Named Pipe（`FILE_FLAG_FIRST_PIPE_INSTANCE` +
 //!   当前用户 SID DACL + Medium IL SACL）合一承担互斥锁与 IPC，普通权限双击图标可直接唤醒
 //!   管理员实例并经 `AllowSetForegroundWindow` 置顶，无需重复弹 UAC 且不受 UIPI 拦截；
-//! - **应用内重启交接**：支持 `--replace-pid` / `MAAPETIT_REPLACE_PID` 等待旧进程退出后再抢锁，
+//! - **应用内重启交接**：支持 `--replace-pid` / `DESKHELPER_REPLACE_PID` 等待旧进程退出后再抢锁，
 //!   避免 `restart_app` 与 `restart_as_admin` 发生自拦截或取消 UAC 后丢失锁。
 
 use std::path::Path;
@@ -17,7 +17,7 @@ use sha2::{Digest, Sha256};
 /// 应用内重启交接命令行参数名（隐藏内部参数）。
 pub const REPLACE_PID_ARG: &str = "--replace-pid";
 /// 应用内重启交接环境变量名（用于 `app_handle.restart()` 传递旧 PID）。
-pub const REPLACE_PID_ENV: &str = "MAAPETIT_REPLACE_PID";
+pub const REPLACE_PID_ENV: &str = "DESKHELPER_REPLACE_PID";
 
 const PAYLOAD_SHOW: u8 = b'S';
 const PAYLOAD_AUTOSTART: u8 = b'A';
@@ -235,7 +235,7 @@ pub fn wait_for_replaced_process(replace_pid: Option<u32>) {
     platform::wait_for_pid_exit(pid, REPLACE_WAIT_TIMEOUT_MS);
 }
 
-/// 在全局日志器尚未就绪的早退路径上留下可诊断记录（stderr + 独立诊断文件，避免与 `mxu-tauri.log` 竞争）。
+/// 在全局日志器尚未就绪的早退路径上留下可诊断记录（stderr + 独立诊断文件，避免与 `deskhelper-tauri.log` 竞争）。
 fn record_early_diagnostic(data_dir: &Path, message: &str) {
     eprintln!("[single_instance] {}", message);
     let logs_dir = data_dir.join("debug");
@@ -649,7 +649,7 @@ mod platform {
     }
 
     fn pipe_name_wide(dir_hash: &str) -> Vec<u16> {
-        encode_wide(format!(r"\\.\pipe\MaaPetit-SI-{dir_hash}"))
+        encode_wide(format!(r"\\.\pipe\DH-SI-{dir_hash}"))
     }
 
     fn current_user_sid_string() -> Option<String> {
@@ -1128,7 +1128,7 @@ mod platform {
         let worker_shutdown = Arc::clone(&shutdown_event);
 
         match std::thread::Builder::new()
-            .name("maapetit-single-instance".to_string())
+            .name("deskhelper-single-instance".to_string())
             .spawn(move || run_listener(pipe, io_event, worker_shutdown, dispatcher))
         {
             Ok(worker) => PlatformAcquire::Acquired(GuardInner {
@@ -1248,7 +1248,7 @@ mod platform {
     }
 
     fn sock_path_fits(base: &Path, dir_hash: &str) -> bool {
-        base.join(format!("mp-{dir_hash}.sock"))
+        base.join(format!("dh-{dir_hash}.sock"))
             .as_os_str()
             .len()
             <= MAX_SOCK_PATH_BYTES
@@ -1263,22 +1263,22 @@ mod platform {
             }
         }
 
-        let temp_candidate = std::env::temp_dir().join(format!("mp-{uid}"));
+        let temp_candidate = std::env::temp_dir().join(format!("dh-{uid}"));
         if sock_path_fits(&temp_candidate, dir_hash) {
             if let Ok(dir) = ensure_private_user_dir(&temp_candidate, uid) {
                 return Ok(dir);
             }
         }
 
-        let fallback = PathBuf::from(format!("/tmp/mp-{uid}"));
+        let fallback = PathBuf::from(format!("/tmp/dh-{uid}"));
         ensure_private_user_dir(&fallback, uid)
     }
 
     pub(super) fn lock_and_sock_paths(dir_hash: &str) -> Result<(PathBuf, PathBuf), String> {
         let base = runtime_dir(dir_hash)?;
         Ok((
-            base.join(format!("mp-{dir_hash}.lock")),
-            base.join(format!("mp-{dir_hash}.sock")),
+            base.join(format!("dh-{dir_hash}.lock")),
+            base.join(format!("dh-{dir_hash}.sock")),
         ))
     }
 
@@ -1561,7 +1561,7 @@ mod platform {
         };
 
         match std::thread::Builder::new()
-            .name("maapetit-single-instance".to_string())
+            .name("deskhelper-single-instance".to_string())
             .spawn(move || run_listener(listener, shutdown_read, dispatcher))
         {
             Ok(worker) => PlatformAcquire::Acquired(GuardInner {
@@ -1640,7 +1640,7 @@ mod tests {
     fn fresh_temp_dir(label: &str) -> PathBuf {
         let seq = TEST_DIR_SEQ.fetch_add(1, Ordering::Relaxed);
         let dir = std::env::temp_dir().join(format!(
-            "maapetit-si-test-{label}-{}-{seq}",
+            "deskhelper-si-test-{label}-{}-{seq}",
             std::process::id()
         ));
         let _ = std::fs::remove_dir_all(&dir);
@@ -1796,8 +1796,8 @@ mod tests {
     /// 覆盖 in-process 单测碰不到的 Win32 管道与 Unix socket 系统调用路径。
     #[test]
     fn cross_process_wake_and_handoff() {
-        const CHILD_MODE_ENV: &str = "MAAPETIT_SI_TEST_CHILD_MODE";
-        const CHILD_DIR_ENV: &str = "MAAPETIT_SI_TEST_CHILD_DIR";
+        const CHILD_MODE_ENV: &str = "DESKHELPER_SI_TEST_CHILD_MODE";
+        const CHILD_DIR_ENV: &str = "DESKHELPER_SI_TEST_CHILD_DIR";
 
         if let Ok(mode) = std::env::var(CHILD_MODE_ENV) {
             let dir = PathBuf::from(std::env::var(CHILD_DIR_ENV).expect("child dir env"));

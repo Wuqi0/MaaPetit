@@ -1,8 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "MaaPetit",
+  "productName": "DeskHelper",
+  "mainBinaryName": "DeskHelper",
   "version": "../package.json",
-  "identifier": "org.maapetit.desktop",
+  "identifier": "org.deskhelper.app",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -16,7 +17,7 @@
       {
         "label": "main",
         "create": false,
-        "title": "MaaPetit",
+        "title": "DeskHelper",
         "width": 1280,
         "height": 800,
         "minWidth": 850,

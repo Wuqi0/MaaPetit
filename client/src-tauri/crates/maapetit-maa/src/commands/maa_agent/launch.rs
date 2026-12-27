@@ -590,7 +590,7 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
 
         #[cfg(windows)]
         if let Some(guard_channel) = maapetit_platform::ensure_mouse_guard_channel() {
-            cmd.env("MAAPETIT_MOUSE_GUARD_CHANNEL", guard_channel);
+            cmd.env("DESKHELPER_MOUSE_GUARD_CHANNEL", guard_channel);
         }
 
         // PI v2.5.0: 仅允许注入 PI_* 环境变量，避免覆盖宿主进程关键环境。

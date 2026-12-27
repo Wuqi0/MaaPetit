@@ -276,7 +276,7 @@ async fn show_bell(
                     loaded.notify_one();
                 }
             })
-            .title("MaaPetit StarDash")
+            .title("DeskHelper StarDash")
             .visible(false)
             .focused(false)
             .focusable(false)
