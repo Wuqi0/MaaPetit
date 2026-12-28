@@ -1605,10 +1605,10 @@ export default {
     macosPermissionsRequired:
       '屏幕录制和辅助功能权限尚未齐全。点击“授予权限”打开对应设置，授权后重启 DeskHelper。',
     macosUnsupportedPlatform: 'macOS 原生窗口控制器仅可在 macOS 上使用。',
-    macosVersionRequired: 'macOS 原生窗口控制器需要 MaaFramework v5.10.0-beta.1 或更高版本。',
+    macosVersionRequired: 'macOS 原生窗口控制器需要核心组件 v5.10.0-beta.1 或更高版本。',
     macosSystemVersionRequired: 'macOS 原生窗口控制器需要 macOS 14.0 或更高版本。',
     macosSystemVersionDetectionFailed: '无法识别当前 macOS 系统版本，请查看日志了解详情。',
-    linuxVersionRequired: 'Linux 控制器需要 MaaFramework v5.13.0-beta.3 或更高版本。',
+    linuxVersionRequired: 'Linux 控制器需要核心组件 v5.13.0-beta.3 或更高版本。',
     gamepad: '游戏手柄',
     connecting: '连接中...',
     connected: '已连接',
@@ -1659,7 +1659,7 @@ export default {
 
   // MaaFramework
   maa: {
-    notInitialized: 'MaaFramework 未初始化',
+    notInitialized: '核心组件未初始化',
     initFailed: '初始化失败',
     version: '版本',
     needConnection: '请先连接设备',
@@ -1814,15 +1814,15 @@ export default {
     title: '调试',
     versions: '版本信息',
     interfaceVersion: '{{name}} 版本',
-    maafwVersion: 'maafw 版本',
+    maafwVersion: '核心组件版本',
     mxuVersion: 'DeskHelper 版本',
     environment: '运行环境',
-    envTauri: 'Tauri 桌面端',
+    envTauri: '桌面端',
     envBrowser: '浏览器',
     systemInfo: '系统信息',
     operatingSystem: '操作系统',
     architecture: '系统架构',
-    tauriVersion: 'Tauri 版本',
+    tauriVersion: '桌面容器版本',
     pathInfo: '路径信息',
     cwd: '当前工作目录',
     exeDir: '程序所在目录',
@@ -2426,10 +2426,10 @@ export default {
 
   // 版本警告
   versionWarning: {
-    title: 'MaaFramework 版本过低',
+    title: '核心组件版本过低',
     message:
       '当前 MaaFramework 版本 ({{current}}) 低于最低支持版本 ({{minimum}})，部分功能可能无法正常工作。',
-    suggestion: '请联系项目开发者更新 MaaFramework 版本。',
+    suggestion: '请联系项目开发者更新核心组件版本。',
     understand: '我已了解',
     downloadFullPackage: '下载完整运行包',
     dismiss: '忽略',
@@ -2458,7 +2458,7 @@ export default {
     downloadingFile: "正在下载 {{filename}}",
     downloadBlockedHint: "若下载受阻，可点击下方按钮手动重试或前往微软官方页面获取。",
     title: '缺少运行库或版本过旧',
-    description: 'MaaFramework 需要最新版本的 Microsoft Visual C++ 运行库才能正常工作。',
+    description: '核心组件需要最新版本的 Microsoft Visual C++ 运行库才能正常工作。',
     downloading: '正在下载运行库...',
     downloadFailed: '下载失败',
     waitingInstall: '正在等待安装完成，请在弹出的安装程序中完成安装...',
@@ -2497,12 +2497,12 @@ export default {
       '程序现在在临时目录里跑着呢，一关掉可能就没了。先把压缩包解压到一个文件夹里，再打开里面的程序吧。',
     patchTitle: '当前目录是增量更新包，无法直接运行',
     patchDescription:
-      '增量包（.patch.zip）只包含版本差异文件，缺少核心框架和 Python 运行环境，直接解压会出现无法连接游戏窗口等问题。请重新下载完整包并完整解压后再运行。',
-    incompleteTitle: '缺少核心框架或运行环境文件',
+      '增量包（.patch.zip）只包含版本差异文件，缺少核心组件和运行环境，直接解压会出现无法连接游戏窗口等问题。请重新下载完整包并完整解压后再运行。',
+    incompleteTitle: '缺少核心组件或运行环境文件',
     incompleteDescription:
-      '未在程序目录找到完整的核心框架（maafw）或内置 Python 运行环境，可能是只解压了一部分、单独拖出了主程序，或被安全软件误删隔离。请重新下载完整包解压到独立文件夹。',
+      '未在程序目录找到完整的核心组件或内置运行环境，可能是只解压了一部分、单独拖出了主程序，或被安全软件误删隔离。请重新下载完整包解压到独立文件夹。',
     linuxIncompleteDescription:
-      '未在程序目录找到 MaaFramework 动态库（maafw/libMaaFramework.so）。请重新下载并完整解压 Linux 发行包，或将 Linux 版 MaaFramework 动态库放入 maafw 目录后重试。',
+      '未在程序目录找到核心组件动态库。请重新下载并完整解压 Linux 发行包后重试。',
     packageGuideTitle: '请认准正确的文件名：',
     packageFullLine: '✅ 完整包：DeskHelper-vX.X.X-win-x86_64.zip（首次或重装请下这个）',
     packagePatchLine: '❌ 增量包：*-from-v*.patch.zip（仅供软件内自动更新，无需手动下载）',

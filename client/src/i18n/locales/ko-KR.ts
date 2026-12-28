@@ -1614,11 +1614,11 @@ export default {
     macosGrantPermissions: '권한 요청',
     macosUnsupportedPlatform: 'macOS 네이티브 창 컨트롤러는 macOS에서만 사용할 수 있습니다.',
     macosVersionRequired:
-      'macOS 네이티브 창 컨트롤러에는 MaaFramework v5.10.0-beta.1 이상이 필요합니다.',
+      'macOS 네이티브 창 컨트롤러에는 코어 런타임 v5.10.0-beta.1 이상이 필요합니다.',
     macosSystemVersionRequired: 'macOS 네이티브 창 컨트롤러에는 macOS 14.0 이상이 필요합니다.',
     macosSystemVersionDetectionFailed:
       '현재 macOS 버전을 확인할 수 없습니다. 자세한 내용은 로그를 확인하세요.',
-    linuxVersionRequired: 'Linux 컨트롤러에는 MaaFramework v5.13.0-beta.3 이상이 필요합니다.',
+    linuxVersionRequired: 'Linux 컨트롤러에는 코어 런타임 v5.13.0-beta.3 이상이 필요합니다.',
     gamepad: '게임패드',
     connecting: '연결 중...',
     connected: '연결됨',
@@ -1673,7 +1673,7 @@ export default {
 
   // MaaFramework
   maa: {
-    notInitialized: 'MaaFramework가 초기화되지 않았습니다',
+    notInitialized: '코어 런타임이 초기화되지 않았습니다',
     initFailed: '초기화에 실패했습니다',
     version: '버전',
     needConnection: '먼저 기기를 연결하세요',
@@ -1830,15 +1830,15 @@ export default {
     title: '디버그',
     versions: '버전 정보',
     interfaceVersion: '{{name}} 버전',
-    maafwVersion: 'maafw 버전',
+    maafwVersion: '코어 런타임 버전',
     mxuVersion: 'DeskHelper 버전',
     environment: '실행 환경',
-    envTauri: 'Tauri 데스크톱',
+    envTauri: '데스크톱 앱',
     envBrowser: '브라우저',
     systemInfo: '시스템 정보',
     operatingSystem: '운영 체제',
     architecture: '시스템 아키텍처',
-    tauriVersion: 'Tauri 버전',
+    tauriVersion: '데스크톱 셸 버전',
     pathInfo: '경로 정보',
     cwd: '현재 작업 디렉토리',
     exeDir: '실행 파일 디렉토리',
@@ -2443,10 +2443,10 @@ export default {
 
   // 버전 경고
   versionWarning: {
-    title: 'MaaFramework 버전이 너무 낮습니다',
+    title: '코어 런타임 버전이 너무 낮습니다',
     message:
       '현재 MaaFramework 버전 ({{current}})이 지원되는 최소 버전 ({{minimum}})보다 낮습니다. 일부 기능이 제대로 작동하지 않을 수 있습니다.',
-    suggestion: 'MaaFramework 버전을 업데이트하려면 프로젝트 개발자에게 문의하세요.',
+    suggestion: '코어 런타임 버전을 업데이트하려면 프로젝트 개발자에게 문의하세요.',
     understand: '확인했습니다',
     downloadFullPackage: '전체 패키지 다운로드',
     dismiss: '무시',
@@ -2476,7 +2476,7 @@ export default {
     downloadingFile: "{{filename}} 다운로드 중",
     downloadBlockedHint: "다운로드가 차단된 경우 아래 버튼으로 다시 시도하거나 Microsoft 공식 페이지에서 직접 받으세요.",
     title: '런타임 누락 또는 구버전',
-    description: 'MaaFramework가 제대로 작동하려면 최신 버전의 Microsoft Visual C++ 런타임이 필요합니다.',
+    description: '코어 런타임이 제대로 작동하려면 최신 버전의 Microsoft Visual C++ 런타임이 필요합니다.',
     downloading: '런타임 다운로드 중...',
     downloadFailed: '다운로드 실패',
     waitingInstall: '설치 완료를 기다리고 있습니다. 설치 프로그램에서 설치를 완료하세요...',
@@ -2517,12 +2517,12 @@ export default {
       '프로그램이 임시 폴더에서 실행 중입니다. 닫으면 사라질 수 있습니다. 먼저 압축 파일을 폴더에 풀고 거기서 프로그램을 실행하세요.',
     patchTitle: '증분 패치(.patch.zip)는 단독으로 실행할 수 없습니다',
     patchDescription:
-      '증분 패치에는 핵심 프레임워크와 Python 런타임이 포함되어 있지 않아 바로 압축을 풀면 게임 창에 연결할 수 없습니다. 전체 패키지를 다운로드해 압축을 풀어 실행하세요.',
-    incompleteTitle: '핵심 프레임워크 또는 런타임 파일이 누락되었습니다',
+      '증분 패치에는 핵심 구성 요소와 실행 환경이 포함되어 있지 않아 바로 압축을 풀면 게임 창에 연결할 수 없습니다. 전체 패키지를 다운로드해 압축을 풀어 실행하세요.',
+    incompleteTitle: '핵심 구성 요소 또는 런타임 파일이 누락되었습니다',
     incompleteDescription:
-      '프로그램 폴더에서 maafw 또는 내장 Python 런타임을 찾을 수 없습니다. 압축이 일부만 풀렸거나 실행 파일만 옮겼거나 백신에 격리되었을 수 있습니다. 전체 패키지를 다시 다운로드하세요.',
+      '프로그램 폴더에서 핵심 구성 요소 또는 내장 런타임을 찾을 수 없습니다. 압축이 일부만 풀렸거나 실행 파일만 옮겼거나 백신에 격리되었을 수 있습니다. 전체 패키지를 다시 다운로드하세요.',
     linuxIncompleteDescription:
-      '프로그램 디렉터리에서 MaaFramework 라이브러리(maafw/libMaaFramework.so)를 찾지 못했습니다. Linux 전체 배포 패키지를 다시 압축 해제하거나 Linux용 MaaFramework 라이브러리를 maafw 디렉터리에 배치한 뒤 다시 시도해 주세요.',
+      '프로그램 디렉터리에서 코어 런타임 라이브러리를 찾지 못했습니다. Linux 전체 배포 패키지를 다시 압축 해제한 뒤 다시 시도해 주세요.',
     packageGuideTitle: '올바른 파일 이름을 확인하세요:',
     packageFullLine: '✅ 전체 패키지: DeskHelper-vX.X.X-win-x86_64.zip',
     packagePatchLine: '❌ 증분 패치: *-from-v*.patch.zip (앱 내 자동 업데이트 전용)',

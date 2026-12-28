@@ -54,7 +54,7 @@ export function BadPathModal({ show, type }: BadPathModalProps) {
         ? t('badPath.tempTitle', '请先解压压缩包再运行')
         : type === 'patch'
           ? t('badPath.patchTitle', '当前目录是增量更新包，无法直接运行')
-          : t('badPath.incompleteTitle', '缺少核心框架或运行环境文件');
+          : t('badPath.incompleteTitle', '缺少核心组件或运行环境文件');
 
   const mainDescription =
     type === 'root'
@@ -70,16 +70,16 @@ export function BadPathModal({ show, type }: BadPathModalProps) {
         : type === 'patch'
           ? t(
               'badPath.patchDescription',
-              '增量包（.patch.zip）只包含版本差异文件，缺少核心框架和 Python 运行环境，直接解压会出现无法连接游戏窗口等问题。请重新下载完整包并完整解压后再运行。',
+              '增量包（.patch.zip）只包含版本差异文件，缺少核心组件和运行环境，直接解压会出现无法连接游戏窗口等问题。请重新下载完整包并完整解压后再运行。',
             )
           : type === 'incomplete' && isLinux
             ? t(
                 'badPath.linuxIncompleteDescription',
-                '未在程序目录找到 MaaFramework 动态库（maafw/libMaaFramework.so）。请重新下载并完整解压 Linux 发行包，或将 Linux 版 MaaFramework 动态库放入 maafw 目录后重试。',
+                '未在程序目录找到核心组件动态库。请重新下载并完整解压 Linux 发行包后重试。',
               )
             : t(
                 'badPath.incompleteDescription',
-                '未在程序目录找到完整的核心框架（maafw）或内置 Python 运行环境，可能是只解压了一部分、单独拖出了主程序，或被安全软件误删隔离。请重新下载完整包解压到独立文件夹。',
+                '未在程序目录找到完整的核心组件或内置运行环境，可能是只解压了一部分、单独拖出了主程序，或被安全软件误删隔离。请重新下载完整包解压到独立文件夹。',
               );
 
   return (

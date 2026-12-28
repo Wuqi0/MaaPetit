@@ -5,5 +5,7 @@ export const APP_DISPLAY_NAME = 'DeskHelper';
  * Keep this in the UI layer so interface.json remains loadable by MaaFramework.
  */
 export function toDisplayName(value: string): string {
-  return value.replace(/MaaPetit|MXU/g, APP_DISPLAY_NAME);
+  return value
+    .replace(/MaaPetit|MXU/g, APP_DISPLAY_NAME)
+    .replace(/MaaFramework/g, 'Core Runtime');
 }

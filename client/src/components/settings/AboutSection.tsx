@@ -324,26 +324,7 @@ export function AboutSection() {
 
       {/* 底部居中声明（固定贴底） */}
       <footer hidden={!show()} className="mt-auto pt-4 border-t border-border text-center text-xs text-text-muted">
-        Powered by{' '}
-        <a
-          href="https://maafw.xyz"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => handleOpenExternalLink(e, 'https://maafw.xyz')}
-          className="text-accent font-medium hover:underline"
-        >
-          MaaFramework
-        </a>
-        {' & '}
-        <a
-          href="https://github.com/MistEO/MXU"
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={(e) => handleOpenExternalLink(e, 'https://github.com/MistEO/MXU')}
-          className="text-accent font-medium hover:underline"
-        >
-          MXU
-        </a>
+        DeskHelper Desktop Assistant
       </footer>
 
       {showWelcomeDialog && projectInterface?.welcome && (

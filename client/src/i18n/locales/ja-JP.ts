@@ -1617,12 +1617,12 @@ export default {
     macosUnsupportedPlatform:
       'macOS ネイティブウィンドウコントローラーは macOS でのみ使用できます。',
     macosVersionRequired:
-      'macOS ネイティブウィンドウコントローラーには MaaFramework v5.10.0-beta.1 以降が必要です。',
+      'macOS ネイティブウィンドウコントローラーにはコアランタイム v5.10.0-beta.1 以降が必要です。',
     macosSystemVersionRequired:
       'macOS ネイティブウィンドウコントローラーには macOS 14.0 以降が必要です。',
     macosSystemVersionDetectionFailed:
       '現在の macOS バージョンを判定できませんでした。詳細はログを確認してください。',
-    linuxVersionRequired: 'Linux コントローラーには MaaFramework v5.13.0-beta.3 以降が必要です。',
+    linuxVersionRequired: 'Linux コントローラーにはコアランタイム v5.13.0-beta.3 以降が必要です。',
     gamepad: 'ゲームパッド',
     connecting: '接続中...',
     connected: '接続済み',
@@ -1678,7 +1678,7 @@ export default {
 
   // MaaFramework
   maa: {
-    notInitialized: 'MaaFramework が初期化されていません',
+    notInitialized: 'コアランタイムが初期化されていません',
     initFailed: '初期化に失敗しました',
     version: 'バージョン',
     needConnection: '先にデバイスを接続してください',
@@ -1836,15 +1836,15 @@ export default {
     title: 'デバッグ',
     versions: 'バージョン情報',
     interfaceVersion: '{{name}} バージョン',
-    maafwVersion: 'maafw バージョン',
+    maafwVersion: 'コアランタイムバージョン',
     mxuVersion: 'DeskHelper バージョン',
     environment: '実行環境',
-    envTauri: 'Tauri デスクトップ',
+    envTauri: 'デスクトップアプリ',
     envBrowser: 'ブラウザ',
     systemInfo: 'システム情報',
     operatingSystem: 'オペレーティングシステム',
     architecture: 'アーキテクチャ',
-    tauriVersion: 'Tauri バージョン',
+    tauriVersion: 'デスクトップシェルバージョン',
     pathInfo: 'パス情報',
     cwd: '現在の作業ディレクトリ',
     exeDir: '実行ファイルのディレクトリ',
@@ -2453,7 +2453,7 @@ export default {
 
   // バージョン警告
   versionWarning: {
-    title: 'MaaFramework バージョンが古すぎます',
+    title: 'コアランタイムのバージョンが古すぎます',
     message:
       '現在の MaaFramework バージョン ({{current}}) は、サポートされている最低バージョン ({{minimum}}) より低いです。一部の機能が正常に動作しない可能性があります。',
     suggestion:
@@ -2487,7 +2487,7 @@ export default {
     downloadingFile: "{{filename}} をダウンロード中",
     downloadBlockedHint: "ダウンロードに失敗した場合は、下のボタンから再試行するか Microsoft 公式サイトから入手してください。",
     title: 'ランタイム不足またはバージョン不足',
-    description: 'MaaFramework を正しく動作させるには、最新版の Microsoft Visual C++ ランタイムが必要です。',
+    description: 'コアランタイムを正しく動作させるには、最新版の Microsoft Visual C++ ランタイムが必要です。',
     downloading: 'ランタイムをダウンロード中...',
     downloadFailed: 'ダウンロード失敗',
     waitingInstall:
@@ -2529,12 +2529,12 @@ export default {
       'プログラムは一時フォルダから実行されています。閉じると消える可能性があります。まずアーカイブをフォルダに解凍してから、そこからプログラムを実行してください。',
     patchTitle: '差分パッチ（.patch.zip）は単独で起動できません',
     patchDescription:
-      '差分パッチにはコアフレームワークや Python ランタイムが含まれていないため、そのまま解凍するとゲームウィンドウに接続できません。フルパッケージをダウンロードして解凍してください。',
-    incompleteTitle: 'コアフレームワークまたはランタイムが見つかりません',
+      '差分パッチにはコアコンポーネントや実行環境が含まれていないため、そのまま解凍するとゲームウィンドウに接続できません。フルパッケージをダウンロードして解凍してください。',
+    incompleteTitle: 'コアコンポーネントまたは実行環境が見つかりません',
     incompleteDescription:
-      'maafw または同梱 Python ランタイムが不足しています。解凍不足、実行ファイルの単独移動、またはセキュリティソフトによる隔離の可能性があります。フルパッケージを再ダウンロードしてください。',
+      'コアコンポーネントまたは同梱の実行環境が不足しています。解凍不足、実行ファイルの単独移動、またはセキュリティソフトによる隔離の可能性があります。フルパッケージを再ダウンロードしてください。',
     linuxIncompleteDescription:
-      'アプリケーションディレクトリに MaaFramework ライブラリ（maafw/libMaaFramework.so）が見つかりません。Linux 版フルパッケージを再解凍するか、Linux 版 MaaFramework ライブラリを maafw ディレクトリに配置してから再試行してください。',
+      'アプリケーションディレクトリにコアランタイムライブラリが見つかりません。Linux 版フルパッケージを再解凍してから再試行してください。',
     packageGuideTitle: '正しいファイル名をご確認ください：',
     packageFullLine: '✅ フルパッケージ：DeskHelper-vX.X.X-win-x86_64.zip',
     packagePatchLine: '❌ 差分パッチ：*-from-v*.patch.zip（アプリ内自動更新専用）',

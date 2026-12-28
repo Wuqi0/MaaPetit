@@ -1495,11 +1495,11 @@ export default {
       'Cần quyền Ghi màn hình (Screen Recording) và Trợ năng (Accessibility). Nhấp Cấp quyền để mở cài đặt tương ứng, sau đó khởi động lại DeskHelper.',
     macosUnsupportedPlatform: 'Bộ điều khiển cửa sổ macOS gốc chỉ có trên macOS.',
     macosVersionRequired:
-      'Bộ điều khiển cửa sổ macOS gốc yêu cầu MaaFramework v5.10.0-beta.1 trở lên.',
+      'Bộ điều khiển cửa sổ macOS gốc yêu cầu Core Runtime v5.10.0-beta.1 trở lên.',
     macosSystemVersionRequired: 'Bộ điều khiển cửa sổ macOS gốc yêu cầu macOS 14.0 trở lên.',
     macosSystemVersionDetectionFailed:
       'Không thể phát hiện phiên bản macOS hiện tại. Hãy xem nhật ký để biết chi tiết.',
-    linuxVersionRequired: 'Bộ điều khiển Linux yêu cầu MaaFramework v5.13.0-beta.3 trở lên.',
+    linuxVersionRequired: 'Bộ điều khiển Linux yêu cầu Core Runtime v5.13.0-beta.3 trở lên.',
     gamepad: 'Tay cầm',
     connecting: 'Đang kết nối...',
     connected: 'Đã kết nối',
@@ -1553,7 +1553,7 @@ export default {
 
   // MaaFramework
   maa: {
-    notInitialized: 'MaaFramework chưa được khởi tạo',
+    notInitialized: 'Core runtime chưa được khởi tạo',
     initFailed: 'Khởi tạo thất bại',
     version: 'Phiên bản',
     needConnection: 'Vui lòng kết nối thiết bị trước',
@@ -1714,15 +1714,15 @@ export default {
     title: 'Gỡ lỗi',
     versions: 'Phiên bản',
     interfaceVersion: 'Phiên bản {{name}}',
-    maafwVersion: 'Phiên bản maafw',
+    maafwVersion: 'Phiên bản core runtime',
     mxuVersion: 'Phiên bản DeskHelper',
     environment: 'Môi trường',
-    envTauri: 'Tauri Desktop',
+    envTauri: 'Ứng dụng Desktop',
     envBrowser: 'Trình duyệt',
     systemInfo: 'Thông tin hệ thống',
     operatingSystem: 'Hệ điều hành',
     architecture: 'Kiến trúc',
-    tauriVersion: 'Phiên bản Tauri',
+    tauriVersion: 'Phiên bản Desktop Shell',
     pathInfo: 'Thông tin đường dẫn',
     cwd: 'Thư mục làm việc hiện tại',
     exeDir: 'Thư mục chương trình',
@@ -2328,10 +2328,10 @@ export default {
 
   // Version warning
   versionWarning: {
-    title: 'Phiên bản MaaFramework quá thấp',
+    title: 'Phiên bản Core Runtime quá thấp',
     message:
       'Phiên bản MaaFramework hiện tại ({{current}}) thấp hơn phiên bản tối thiểu được hỗ trợ ({{minimum}}). Một số tính năng có thể không hoạt động đúng.',
-    suggestion: 'Hãy liên hệ nhà phát triển dự án để cập nhật MaaFramework.',
+    suggestion: 'Hãy liên hệ nhà phát triển dự án để cập nhật Core Runtime.',
     understand: 'Tôi đã hiểu',
     downloadFullPackage: 'Tải gói đầy đủ',
     dismiss: 'Bỏ qua',
@@ -2361,7 +2361,7 @@ export default {
     downloadingFile: "Đang tải {{filename}}",
     downloadBlockedHint: "Nếu tải bị chặn, hãy nhấn Thử lại bên dưới hoặc tải trực tiếp từ trang chính thức của Microsoft.",
     title: 'Thiếu hoặc lỗi thời thư viện runtime',
-    description: 'MaaFramework cần Microsoft Visual C++ Runtime mới nhất để hoạt động đúng.',
+    description: 'Core Runtime cần Microsoft Visual C++ Runtime mới nhất để hoạt động đúng.',
     downloading: 'Đang tải runtime...',
     downloadFailed: 'Tải xuống thất bại',
     waitingInstall:
@@ -2403,12 +2403,12 @@ export default {
       'Chương trình đang chạy từ thư mục tạm và có thể biến mất khi đóng. Hãy giải nén tệp nén vào một thư mục trước, rồi chạy chương trình từ đó.',
     patchTitle: 'Thư mục này là bản vá cập nhật gia tăng và không thể chạy độc lập',
     patchDescription:
-      'Tệp nén bản vá (.patch.zip) chỉ chứa các tệp đã thay đổi, không có framework lõi hay Python runtime, nên giải nén trực tiếp sẽ không thể kết nối với cửa sổ game. Hãy tải và giải nén gói portable đầy đủ.',
-    incompleteTitle: 'Thiếu framework lõi hoặc tệp runtime',
+      'Tệp nén bản vá (.patch.zip) chỉ chứa các tệp đã thay đổi, không có thành phần lõi hay môi trường runtime, nên giải nén trực tiếp sẽ không thể kết nối với cửa sổ game. Hãy tải và giải nén gói portable đầy đủ.',
+    incompleteTitle: 'Thiếu thành phần lõi hoặc tệp runtime',
     incompleteDescription:
-      'Thư mục này thiếu framework lõi (maafw) hoặc Python runtime đi kèm. Lỗi này thường xảy ra khi tệp nén chỉ được giải nén một phần, tệp exe bị chuyển ra ngoài riêng lẻ, hoặc phần mềm diệt virus đã cách ly tệp. Hãy tải và giải nén gói đầy đủ vào một thư mục riêng.',
+      'Thư mục này thiếu thành phần lõi hoặc môi trường runtime đi kèm. Lỗi này thường xảy ra khi tệp nén chỉ được giải nén một phần, tệp exe bị chuyển ra ngoài riêng lẻ, hoặc phần mềm diệt virus đã cách ly tệp. Hãy tải và giải nén gói đầy đủ vào một thư mục riêng.',
     linuxIncompleteDescription:
-      'Không tìm thấy thư viện MaaFramework (maafw/libMaaFramework.so) trong thư mục ứng dụng. Hãy giải nén lại toàn bộ tệp nén bản phát hành Linux hoặc đặt các thư viện MaaFramework cho Linux vào thư mục maafw rồi thử lại.',
+      'Không tìm thấy thư viện core runtime trong thư mục ứng dụng. Hãy giải nén lại toàn bộ tệp nén bản phát hành Linux rồi thử lại.',
     packageGuideTitle: 'Chọn đúng tệp tải xuống:',
     packageFullLine: '✅ Gói đầy đủ: DeskHelper-vX.X.X-win-x86_64.zip (dùng tệp này khi cài mới)',
     packagePatchLine: '❌ Tệp bản vá: *-from-v*.patch.zip (chỉ dành cho trình tự động cập nhật tích hợp)',

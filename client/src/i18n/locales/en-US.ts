@@ -1620,11 +1620,11 @@ export default {
       'Screen Recording and Accessibility permissions are required. Click Grant permissions to open the settings, then restart DeskHelper after granting access.',
     macosUnsupportedPlatform: 'The native macOS window controller is only available on macOS.',
     macosVersionRequired:
-      'The native macOS window controller requires MaaFramework v5.10.0-beta.1 or later.',
+      'The native macOS window controller requires Core Runtime v5.10.0-beta.1 or later.',
     macosSystemVersionRequired: 'The native macOS window controller requires macOS 14.0 or later.',
     macosSystemVersionDetectionFailed:
       'The current macOS version could not be detected. Check the logs for details.',
-    linuxVersionRequired: 'The Linux controller requires MaaFramework v5.13.0-beta.3 or later.',
+    linuxVersionRequired: 'The Linux controller requires Core Runtime v5.13.0-beta.3 or later.',
     gamepad: 'Gamepad',
     connecting: 'Connecting...',
     connected: 'Connected',
@@ -1678,7 +1678,7 @@ export default {
 
   // MaaFramework
   maa: {
-    notInitialized: 'MaaFramework not initialized',
+    notInitialized: 'Core runtime not initialized',
     initFailed: 'Initialization failed',
     version: 'Version',
     needConnection: 'Please connect a device first',
@@ -1837,15 +1837,15 @@ export default {
     title: 'Debug',
     versions: 'Versions',
     interfaceVersion: '{{name}} version',
-    maafwVersion: 'maafw version',
+    maafwVersion: 'Core runtime version',
     mxuVersion: 'DeskHelper version',
     environment: 'Environment',
-    envTauri: 'Tauri Desktop',
+    envTauri: 'Desktop App',
     envBrowser: 'Browser',
     systemInfo: 'System Information',
     operatingSystem: 'Operating System',
     architecture: 'Architecture',
-    tauriVersion: 'Tauri Version',
+    tauriVersion: 'Desktop Shell Version',
     pathInfo: 'Path Information',
     cwd: 'Current Working Directory',
     exeDir: 'Executable Directory',
@@ -2453,10 +2453,10 @@ export default {
 
   // Version warning
   versionWarning: {
-    title: 'MaaFramework Version Too Low',
+    title: 'Core Runtime Version Too Low',
     message:
       'Current MaaFramework version ({{current}}) is lower than the minimum supported version ({{minimum}}). Some features may not work properly.',
-    suggestion: 'Please contact the project developer to update MaaFramework.',
+    suggestion: 'Please contact the project developer to update Core Runtime.',
     understand: 'I Understand',
     downloadFullPackage: 'Download Full Package',
     dismiss: 'Dismiss',
@@ -2486,7 +2486,7 @@ export default {
     downloadingFile: "Downloading {{filename}}",
     downloadBlockedHint: "If the download is blocked, click Retry below or download directly from Microsoft.",
     title: 'Missing or Outdated Runtime',
-    description: 'MaaFramework requires the latest Microsoft Visual C++ Runtime to work properly.',
+    description: 'Core Runtime requires the latest Microsoft Visual C++ Runtime to work properly.',
     downloading: 'Downloading runtime...',
     downloadFailed: 'Download Failed',
     waitingInstall:
@@ -2528,12 +2528,12 @@ export default {
       'The program is running from a temporary folder. It may disappear when closed. Please extract the archive to a folder first, then run the program from there.',
     patchTitle: 'This folder is an incremental update patch and cannot run standalone',
     patchDescription:
-      'Patch archives (.patch.zip) only contain changed files without the core framework or Python runtime, so extracting one directly cannot connect to the game window. Please download and extract the full portable package instead.',
-    incompleteTitle: 'Missing core framework or runtime files',
+      'Patch archives (.patch.zip) only contain changed files without the core components or runtime environment, so extracting one directly cannot connect to the game window. Please download and extract the full portable package instead.',
+    incompleteTitle: 'Missing core components or runtime files',
     incompleteDescription:
-      'The core framework (maafw) or bundled Python runtime is missing from this folder. This usually happens if the archive was only partially extracted, the exe was moved out alone, or antivirus quarantined files. Please download and extract the full package to a dedicated folder.',
+      'The core components or bundled runtime environment is missing from this folder. This usually happens if the archive was only partially extracted, the exe was moved out alone, or antivirus quarantined files. Please download and extract the full package to a dedicated folder.',
     linuxIncompleteDescription:
-      'MaaFramework library (maafw/libMaaFramework.so) was not found in the application directory. Re-extract the full Linux release archive or place the Linux MaaFramework libraries in the maafw directory and retry.',
+      'Core runtime libraries were not found in the application directory. Please re-extract the full Linux release archive and retry.',
     packageGuideTitle: 'Choose the right download file:',
     packageFullLine: '✅ Full package: DeskHelper-vX.X.X-win-x86_64.zip (use this for fresh install)',
     packagePatchLine: '❌ Patch file: *-from-v*.patch.zip (for built-in auto-updater only)',

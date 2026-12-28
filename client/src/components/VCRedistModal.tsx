@@ -98,16 +98,16 @@ export function VCRedistModal({ show, onClose }: VCRedistModalProps) {
       const exitCode = await invoke<number>('run_and_wait', { filePath: downloadPath });
       log.info(`安装程序退出，退出码: ${exitCode}`);
 
-      // 3. 重试加载 DLL
+      // 3. 重试加载核心组件
       setStatus('retrying');
-      log.info('尝试重新加载 MaaFramework...');
+      log.info('尝试重新加载核心组件...');
 
       try {
         const version = await invoke<string>('retry_load_maa_library');
-        log.info(`MaaFramework 加载成功，版本: ${version}`);
+        log.info(`核心组件加载成功，版本: ${version}`);
         setStatus('success');
       } catch (retryErr) {
-        log.warn('重新加载 MaaFramework 失败:', retryErr);
+        log.warn('重新加载核心组件失败:', retryErr);
         setStatus('failed');
         setError(t('vcredist.stillFailed', '安装完成，但加载仍然失败。请重启电脑后再试。'));
       }
@@ -213,7 +213,7 @@ export function VCRedistModal({ show, onClose }: VCRedistModalProps) {
         <p className="text-sm leading-[22px] text-text-secondary">
           {t(
             'vcredist.description',
-            'MaaFramework 需要最新版本的 Microsoft Visual C++ 运行库才能正常工作。',
+            '核心组件需要最新版本的 Microsoft Visual C++ 运行库才能正常工作。',
           )}
         </p>
 

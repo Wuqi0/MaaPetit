@@ -386,7 +386,7 @@ export function useAppStartup(
         const versionCheck = await maaService.checkVersion();
         if (!versionCheck.is_compatible) {
           log.warn(
-            'MaaFramework 版本过低:',
+            '核心组件版本过低:',
             versionCheck.current,
             '< 最低要求:',
             versionCheck.minimum,
