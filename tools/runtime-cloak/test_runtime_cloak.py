@@ -128,6 +128,10 @@ class StandaloneRuntimeCloakTests(unittest.TestCase):
                     shutil.copy2(src, py_dir / fname)
             if (src_py / "DLLs").is_dir():
                 shutil.copytree(src_py / "DLLs", py_dir / "DLLs")
+            # Also stage a nested site-packages DLL whose filename contains a forbidden token
+            sp_pkg = py_dir / "Lib" / "site-packages" / "demo_pkg"
+            sp_pkg.mkdir(parents=True)
+            shutil.copy2(src_py / "python312.dll", sp_pkg / "python_vendor_helper.dll")
             (py_dir / "python312._pth").write_text(
                 "python312.zip\n.\nLib/site-packages\nimport site\n", encoding="utf-8"
             )
@@ -168,6 +172,12 @@ class StandaloneRuntimeCloakTests(unittest.TestCase):
                 fixed_pyd = runtime_cloak.read_pe_fixed_version(pyd)
                 if fixed_pyd is not None:
                     self.assertEqual(fixed_pyd, (1, 0, 0, 0))
+            ver_sp_dll = runtime_cloak.read_pe_version_info(
+                stage / "runtime" / "Lib" / "site-packages" / "demo_pkg" / "python_vendor_helper.dll"
+            )
+            self.assertNotIn("python", " ".join(ver_sp_dll.values()).lower())
+            self.assertEqual(ver_sp_dll.get("OriginalFilename"), "")
+            self.assertEqual(ver_sp_dll.get("InternalName"), "")
 
             (stage / "runtime" / "rt_core._pth").write_text(
                 f"stdlib.dat\n.\nDLLs\n{src_py / 'Lib'}\n",

@@ -399,13 +399,19 @@ def read_pe_version_info(path: Path) -> dict[str, str]:
     return out
 
 
-def scrub_pe_version_info(path: Path, field_overrides: Mapping[str, str]) -> int:
+def scrub_pe_version_info(
+    path: Path,
+    field_overrides: Mapping[str, str],
+    *,
+    forbidden_tokens: tuple[str, ...] = (),
+) -> int:
     """Overwrite PE StringFileInfo fields in-place without changing PE layout or section sizes."""
-    if not field_overrides:
+    if not field_overrides and not forbidden_tokens:
         return 0
     raw = bytearray(path.read_bytes())
     info = parse_pe(raw)
     patches = 0
+    lower_tokens = tuple(tok.lower() for tok in forbidden_tokens if tok)
     for span_start, span_size in _iter_version_resource_spans(raw, info):
         span_end = span_start + span_size
         # Also neutralize VS_FIXEDFILEINFO numeric versions (signature 0xFEEF04BD) to 1.0.0.0
@@ -417,12 +423,21 @@ def scrub_pe_version_info(path: Path, field_overrides: Mapping[str, str]) -> int
                 raw[sig_pos + 8 : sig_pos + 24] = target_fixed
                 patches += 1
         for key, node_off, val_off, w_val_len in _walk_vs_string_entries(raw, span_start, span_size):
-            if key not in field_overrides or w_val_len <= 0:
+            if w_val_len <= 0:
                 continue
             slot_bytes = w_val_len * 2
             if val_off + slot_bytes > span_end:
                 continue
-            replacement = field_overrides[key]
+            if key in field_overrides:
+                replacement = field_overrides[key]
+            elif lower_tokens:
+                cur_val = raw[val_off : val_off + slot_bytes].decode("utf-16le", "replace").rstrip("\0").lower()
+                if any(tok in cur_val for tok in lower_tokens):
+                    replacement = ""
+                else:
+                    continue
+            else:
+                continue
             max_chars = max(0, w_val_len - 1)
             encoded = (replacement[:max_chars] + "\0").encode("utf-16le")
             new_slot = encoded + b"\0" * (slot_bytes - len(encoded))
@@ -1167,17 +1182,23 @@ def _discover_runtime_dlls(runtime_dir: Path, config: CloakConfig) -> dict[str, 
 def _version_info_overrides(path: Path, cfg: CloakConfig) -> dict[str, str]:
     suffix = path.suffix.lower()
     is_exe = suffix == ".exe"
-    is_pyd = suffix == ".pyd"
+    lower_name = path.name.lower()
+    blank_names = (
+        suffix == ".pyd"
+        or "site-packages" in path.parts
+        or any(tok.lower() in lower_name for tok in cfg.extra_forbidden_tokens)
+    )
     return {
         "FileDescription": cfg.exe_description if is_exe else cfg.dll_description,
         "ProductName": cfg.product_name,
         "CompanyName": cfg.company_name,
         "LegalCopyright": cfg.copyright_text,
+        "LegalTrademarks": "",
         "Comments": "",
         "FileVersion": "1.0.0",
         "ProductVersion": "1.0.0",
-        "OriginalFilename": "" if is_pyd else path.name,
-        "InternalName": "" if is_pyd else path.stem,
+        "OriginalFilename": "" if blank_names else path.name,
+        "InternalName": "" if blank_names else path.stem,
     }
 
 
@@ -1260,7 +1281,9 @@ def apply_cloak(
                 ):
                     try:
                         version_info_patches += scrub_pe_version_info(
-                            candidate, _version_info_overrides(candidate, cfg)
+                            candidate,
+                            _version_info_overrides(candidate, cfg),
+                            forbidden_tokens=cfg.extra_forbidden_tokens,
                         )
                     except ValueError:
                         continue
@@ -1372,7 +1395,9 @@ def apply_cloak(
                 ):
                     try:
                         version_info_patches += scrub_pe_version_info(
-                            candidate, _version_info_overrides(candidate, cfg)
+                            candidate,
+                            _version_info_overrides(candidate, cfg),
+                            forbidden_tokens=cfg.extra_forbidden_tokens,
                         )
                     except ValueError:
                         continue
