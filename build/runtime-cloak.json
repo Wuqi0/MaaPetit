@@ -16,6 +16,8 @@
     "env_root_var": "APP_RUNTIME_ROOT",
     "env_native_var": "APP_NATIVE_DIR",
     "agent_args": [
+      "-X",
+      "utf8",
       "./runtime/worker.entry",
       "--agent"
     ]
@@ -39,6 +41,14 @@
       "concrt140.dll",
       "ucrtbase.dll"
     ]
+  },
+  "metadata": {
+    "scrub_version_info": true,
+    "exe_description": "Worker",
+    "dll_description": "Module",
+    "product_name": "Helper",
+    "company_name": "",
+    "copyright": ""
   },
   "audit": {
     "forbid_original_stems": true,

@@ -379,10 +379,44 @@ fn cloaked_worker_detection_and_env_key_mapping() {
 
     assert_eq!(cloak_pi_env_key("PI_MAAPETIT_DEV_MODE"), "APP_DEV_MODE");
     assert_eq!(
+        cloak_pi_env_key("PI_MAAPETIT_USAGE_TELEMETRY"),
+        "APP_USAGE_TELEMETRY"
+    );
+    assert_eq!(
+        cloak_pi_env_key("PI_MAAPETIT_COASTAL_SAMPLES"),
+        "APP_COASTAL_SAMPLES"
+    );
+    assert_eq!(
+        cloak_pi_env_key("PI_MAAPETIT_COASTAL_UPLOAD_URL"),
+        "APP_COASTAL_UPLOAD_URL"
+    );
+    assert_eq!(
+        cloak_pi_env_key("PI_MAAPETIT_TELEMETRY_URL"),
+        "APP_TELEMETRY_URL"
+    );
+    assert_eq!(cloak_pi_env_key("PI_MAAPETIT_APP_VERSION"), "APP_VERSION");
+    assert_eq!(
+        cloak_pi_env_key("PI_MAAPETIT_ISLAND_TIMING"),
+        "APP_ISLAND_TIMING"
+    );
+    assert_eq!(
+        cloak_pi_env_key("PI_MAAPETIT_ACCOUNT_REF_KEY"),
+        "APP_ACCOUNT_REF_KEY"
+    );
+    assert_eq!(cloak_pi_env_key("PI_MAAPETIT_RUN_PLAN"), "APP_RUN_PLAN");
+    assert_eq!(
+        cloak_pi_env_key("PI_MAAPETIT_FISHING_STATS"),
+        "APP_FISHING_STATS"
+    );
+    assert_eq!(
         cloak_pi_env_key("PI_CLIENT_MAAFW_VERSION"),
         "APP_CORE_VERSION"
     );
-    assert_eq!(cloak_pi_env_key("PI_CLIENT_NAME"), "PI_CLIENT_NAME");
+    assert_eq!(cloak_pi_env_key("PI_CLIENT_NAME"), "APP_CLIENT_NAME");
+    assert_eq!(
+        cloak_pi_env_key("PI_INTERFACE_VERSION"),
+        "PI_INTERFACE_VERSION"
+    );
 }
 
 #[test]
@@ -398,5 +432,5 @@ fn resolve_worker_command_prefers_cloaked_runtime_when_present() {
         resolve_worker_command(root.to_str().unwrap(), "--task-video", "maapetit.agent.task_video");
     assert!(cloaked);
     assert!(exe.ends_with("worker.exe"));
-    assert_eq!(args, vec!["./runtime/worker.entry", "--task-video"]);
+    assert_eq!(args, vec!["-X", "utf8", "./runtime/worker.entry", "--task-video"]);
 }

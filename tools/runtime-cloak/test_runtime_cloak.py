@@ -39,10 +39,41 @@ class StandaloneRuntimeCloakTests(unittest.TestCase):
         )
         info = runtime_cloak.parse_pe(raw)
         self.assertEqual(info.magic, 0x20B)
+        sec_names = [sec[0] for sec in info.sections]
+        self.assertEqual(sec_names, [b".text", b".rdata", b".reloc"])
         with tempfile.TemporaryDirectory() as tmp:
             dll = Path(tmp) / "engine.dll"
             dll.write_bytes(raw)
             self.assertEqual(runtime_cloak.read_pe_exports(dll), ["AlphaCall", "ZetaCall"])
+
+    def test_patch_python_dll_loaders_rewrites_nested_parent_bin_fallback(self) -> None:
+        cfg = runtime_cloak.load_config()
+        with tempfile.TemporaryDirectory() as tmp:
+            sp = Path(tmp) / "site-packages"
+            sub = sp / "demo_pkg" / "sub"
+            sub.mkdir(parents=True)
+            target = sub / "__init__.py"
+            target.write_text(
+                'from pathlib import Path\n'
+                'p1 = Path(Path(__file__).parent, "bin")\n'
+                'p2 = Path(Path(__file__).parent.parent, "bin")\n'
+                'name = "ExampleCore.dll"\n',
+                encoding="utf-8",
+            )
+            patched = runtime_cloak._patch_python_dll_loaders(
+                sp, {"ExampleCore.dll": "mod_01.dll"}, cfg
+            )
+            self.assertEqual(patched, 1)
+            rewritten = target.read_text(encoding="utf-8")
+            self.assertNotIn('"bin"', rewritten)
+            self.assertIn('"mod_01.dll"', rewritten)
+            self.assertIn('__import__("os").environ', rewritten)
+            self.assertEqual(rewritten.count(cfg.env_native_var), 4)
+
+    def test_iter_exact_cstr_positions_matches_offset_zero_and_rejects_substrings(self) -> None:
+        chunk = b"alpha.log\x00prefix_alpha.log\x00alpha.log_suffix\x00alpha.log"
+        positions = runtime_cloak._iter_exact_cstr_positions(chunk, b"alpha.log")
+        self.assertEqual(positions, [0, len(chunk) - len(b"alpha.log")])
 
     def test_structural_facade_selection_excludes_overlapping_and_plugins(self) -> None:
         paths = [
@@ -116,13 +147,22 @@ class StandaloneRuntimeCloakTests(unittest.TestCase):
             self.assertTrue((stage / "runtime" / "rt_abi.dll").is_file())
             self.assertTrue((stage / "runtime" / "stdlib.dat").is_file())
             self.assertGreater(report.runtime_pe_patches, 0)
+            self.assertGreater(report.version_info_patches, 0)
+
+            ver_exe = runtime_cloak.read_pe_version_info(report.worker_exe)
+            ver_core = runtime_cloak.read_pe_version_info(stage / "runtime" / "rt_core.dll")
+            for info_map in (ver_exe, ver_core):
+                joined = " ".join(info_map.values()).lower()
+                self.assertNotIn("python", joined, f"VersionInfo still leaked python: {info_map}")
+            self.assertEqual(ver_exe.get("OriginalFilename"), "worker.exe")
+            self.assertEqual(ver_core.get("OriginalFilename"), "rt_core.dll")
 
             (stage / "runtime" / "rt_core._pth").write_text(
                 f"stdlib.dat\n.\nDLLs\n{src_py / 'Lib'}\n",
                 encoding="utf-8",
             )
             probe = subprocess.run(
-                [str(report.worker_exe), str(report.entry_script), "--probe"],
+                [str(report.worker_exe), "-X", "utf8", str(report.entry_script), "--probe"],
                 cwd=stage,
                 capture_output=True,
                 text=True,
@@ -131,6 +171,17 @@ class StandaloneRuntimeCloakTests(unittest.TestCase):
             )
             self.assertEqual(probe.returncode, 0, probe.stderr)
             self.assertEqual(probe.stdout.strip(), "OK")
+
+            utf8_check = subprocess.run(
+                [str(report.worker_exe), "-X", "utf8", "-c", "import sys; print(sys.flags.utf8_mode)"],
+                cwd=stage,
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=False,
+            )
+            self.assertEqual(utf8_check.returncode, 0, utf8_check.stderr)
+            self.assertEqual(utf8_check.stdout.strip(), "1")
 
 
 if __name__ == "__main__":

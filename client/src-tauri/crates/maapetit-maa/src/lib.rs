@@ -36,8 +36,8 @@ pub use commands::library_path::{get_maafw_dir, maa_library_filename};
 #[cfg(windows)]
 pub use commands::maa_agent::child_process_job;
 pub use commands::maa_agent::{
-    is_cloaked_worker_executable, resolve_agent_exec_path, resolve_worker_command, stop_agent,
-    terminate_agent_processes,
+    is_cloaked_worker_executable, resolve_agent_exec_path, resolve_worker_command,
+    scrub_cloaked_child_env, stop_agent, terminate_agent_processes,
 };
 pub use commands::maa_core::{
     is_radiant_stopped,

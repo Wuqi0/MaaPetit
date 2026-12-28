@@ -17,16 +17,38 @@ pub(super) fn select(install_dir: &Path) -> Result<PathBuf, String> {
     select_in(install_dir, local_app_data.as_deref(), &program_files)
 }
 
+fn migrate_legacy_profile(legacy: &Path, target: &Path) -> PathBuf {
+    if !target.exists() && legacy.is_dir() {
+        if let Some(parent) = target.parent() {
+            let _ = fs::create_dir_all(parent);
+        }
+        match fs::rename(legacy, target) {
+            Ok(()) => return target.to_path_buf(),
+            Err(err) => {
+                eprintln!(
+                    "WebView2 profile migration {} -> {} failed ({err}); continuing with legacy path",
+                    legacy.display(),
+                    target.display()
+                );
+                return legacy.to_path_buf();
+            }
+        }
+    }
+    target.to_path_buf()
+}
+
 fn select_in(
     install_dir: &Path,
     local_app_data: Option<&Path>,
     program_files: &[PathBuf],
 ) -> Result<PathBuf, String> {
-    let portable = install_dir.join("cache").join("ui_data");
+    let portable_target = install_dir.join("cache").join("ui_data");
+    let portable_legacy = install_dir.join("cache").join("webview_data");
     // 提权后的主进程能写入 Program Files，但 WebView2 子进程可能无法写入。
     let resolved = fs::canonicalize(install_dir).unwrap_or_else(|_| install_dir.to_path_buf());
     if !is_program_files(install_dir, program_files) && !is_program_files(&resolved, program_files)
     {
+        let portable = migrate_legacy_profile(&portable_legacy, &portable_target);
         match probe(&portable) {
             Ok(()) => return Ok(portable),
             Err(error) => eprintln!(
@@ -38,14 +60,20 @@ fn select_in(
 
     let local_app_data = local_app_data
         .filter(|path| path.is_absolute())
-        .ok_or_else(|| format!("{}: LOCALAPPDATA is unavailable", portable.display()))?;
+        .ok_or_else(|| format!("{}: LOCALAPPDATA is unavailable", portable_target.display()))?;
     // 并行运行的安装实例需要独立的数据目录，避免争用同一份浏览器配置。
     let key = maapetit_core::single_instance::directory_key(&resolved);
-    let fallback = local_app_data
+    let fallback_target = local_app_data
         .join("DeskHelper")
         .join("UIData")
-        .join(key)
+        .join(&key)
         .join("profile");
+    let fallback_legacy = local_app_data
+        .join("DeskHelper")
+        .join("WebView2")
+        .join(&key)
+        .join("webview_data");
+    let fallback = migrate_legacy_profile(&fallback_legacy, &fallback_target);
     probe(&fallback).map_err(|error| format!("{}: {error}", fallback.display()))?;
     Ok(fallback)
 }
@@ -155,5 +183,48 @@ mod tests {
             Path::new(r"D:\Portable\Program Files\DeskHelper"),
             &roots
         ));
+    }
+
+    #[test]
+    fn migrates_legacy_portable_and_localappdata_profiles_once() {
+        let root = tempfile::tempdir().unwrap();
+        let install = root.path().join("portable_app");
+        let legacy_portable = install.join("cache/webview_data");
+        fs::create_dir_all(&legacy_portable).unwrap();
+        fs::write(legacy_portable.join("local_state"), b"keep-me").unwrap();
+
+        let selected = select_in(&install, None, &[]).unwrap();
+        assert_eq!(selected, install.join("cache/ui_data"));
+        assert!(!legacy_portable.exists());
+        assert_eq!(fs::read(selected.join("local_state")).unwrap(), b"keep-me");
+
+        let local = root.path().join("local");
+        let pf = root.path().join("Program Files");
+        let protected = pf.join("DeskHelper");
+        fs::create_dir_all(&protected).unwrap();
+        let resolved = fs::canonicalize(&protected).unwrap();
+        let key = maapetit_core::single_instance::directory_key(&resolved);
+        let legacy_local = local
+            .join("DeskHelper")
+            .join("WebView2")
+            .join(&key)
+            .join("webview_data");
+        fs::create_dir_all(&legacy_local).unwrap();
+        fs::write(legacy_local.join("local_state"), b"keep-local").unwrap();
+
+        let selected_local = select_in(&protected, Some(&local), &[pf]).unwrap();
+        assert_eq!(
+            selected_local,
+            local
+                .join("DeskHelper")
+                .join("UIData")
+                .join(&key)
+                .join("profile")
+        );
+        assert!(!legacy_local.exists());
+        assert_eq!(
+            fs::read(selected_local.join("local_state")).unwrap(),
+            b"keep-local"
+        );
     }
 }

@@ -32,6 +32,7 @@ import shutil
 import struct
 import subprocess
 from typing import Mapping
+import warnings
 
 
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().with_name("cloak.example.json")
@@ -73,6 +74,12 @@ class CloakConfig:
     exclude_dlls: frozenset[str]
     forbid_original_stems: bool
     extra_forbidden_tokens: tuple[str, ...]
+    scrub_version_info: bool = True
+    exe_description: str = "Worker"
+    dll_description: str = "Module"
+    product_name: str = "Helper"
+    company_name: str = ""
+    copyright_text: str = ""
 
 
 @dataclass(frozen=True)
@@ -88,6 +95,7 @@ class CloakReport:
     runtime_pe_patches: int
     native_pe_patches: int
     native_rdata_patches: int
+    version_info_patches: int
     python_loader_patches: int
     facade_sources: tuple[str, ...]
     facade_exports: int
@@ -143,6 +151,18 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> CloakConfig:
     if not isinstance(forbid_orig, bool):
         raise ValueError("audit.forbid_original_stems must be a boolean")
 
+    meta_raw = raw.get("metadata")
+    meta = meta_raw if isinstance(meta_raw, dict) else {}
+    scrub_ver = meta.get("scrub_version_info", True)
+    if not isinstance(scrub_ver, bool):
+        raise ValueError("metadata.scrub_version_info must be a boolean")
+
+    def _opt_str(mapping: Mapping[str, object], key: str, default: str) -> str:
+        val = mapping.get(key, default)
+        if not isinstance(val, str):
+            raise ValueError(f"runtime-cloak config field metadata.{key} must be a string")
+        return val
+
     return CloakConfig(
         schema_version=1,
         target_runtime=_require_str(dirs, "target_runtime"),
@@ -164,6 +184,12 @@ def load_config(config_path: Path = DEFAULT_CONFIG_PATH) -> CloakConfig:
         exclude_dlls=frozenset(name.lower() for name in _require_str_tuple(native, "exclude_dlls")),
         forbid_original_stems=forbid_orig,
         extra_forbidden_tokens=_require_str_tuple(audit, "extra_forbidden_tokens"),
+        scrub_version_info=scrub_ver,
+        exe_description=_opt_str(meta, "exe_description", "Worker"),
+        dll_description=_opt_str(meta, "dll_description", "Module"),
+        product_name=_opt_str(meta, "product_name", "Helper"),
+        company_name=_opt_str(meta, "company_name", ""),
+        copyright_text=_opt_str(meta, "copyright", ""),
     )
 
 
@@ -220,8 +246,174 @@ def parse_pe(data: bytes | bytearray) -> PEInfo:
 
 
 def _read_cstr(data: bytes | bytearray, offset: int) -> bytes:
-    end = data.index(b"\0", offset)
+    end = data.find(b"\0", offset)
+    if end < 0:
+        raise ValueError(f"Unterminated ASCII string in PE binary at offset {offset:#x}")
     return bytes(data[offset:end])
+
+
+def _iter_version_resource_spans(data: bytes | bytearray, info: PEInfo) -> list[tuple[int, int]]:
+    """Locate all RT_VERSION (type 16) resource data spans `(file_offset, size)` in a PE."""
+    if info.num_dd <= 2:
+        return []
+    rsrc_rva, rsrc_size = struct.unpack_from("<II", data, info.dd_off + 2 * 8)
+    if not rsrc_rva or not rsrc_size:
+        return []
+    rsrc_base = _rva_to_offset(info.sections, rsrc_rva)
+    if rsrc_base is None:
+        return []
+
+    spans: list[tuple[int, int]] = []
+
+    def _read_dir_entries(dir_off: int) -> list[tuple[int, int]]:
+        if dir_off + 16 > len(data):
+            return []
+        num_named, num_id = struct.unpack_from("<HH", data, dir_off + 12)
+        entries: list[tuple[int, int]] = []
+        cursor = dir_off + 16
+        for _ in range(num_named + num_id):
+            if cursor + 8 > len(data):
+                break
+            name_or_id, off_to_data = struct.unpack_from("<II", data, cursor)
+            entries.append((name_or_id, off_to_data))
+            cursor += 8
+        return entries
+
+    for type_id, type_off in _read_dir_entries(rsrc_base):
+        if type_id != 16 or not (type_off & 0x80000000):
+            continue
+        name_dir = rsrc_base + (type_off & 0x7FFFFFFF)
+        for _, name_off in _read_dir_entries(name_dir):
+            if not (name_off & 0x80000000):
+                continue
+            lang_dir = rsrc_base + (name_off & 0x7FFFFFFF)
+            for _, lang_off in _read_dir_entries(lang_dir):
+                if lang_off & 0x80000000:
+                    continue
+                entry_off = rsrc_base + lang_off
+                if entry_off + 16 > len(data):
+                    continue
+                data_rva, size = struct.unpack_from("<II", data, entry_off)
+                data_off = _rva_to_offset(info.sections, data_rva)
+                if data_off is not None and data_off + size <= len(data):
+                    spans.append((data_off, size))
+    return spans
+
+
+def _walk_vs_string_entries(
+    data: bytes | bytearray,
+    span_start: int,
+    span_size: int,
+) -> list[tuple[str, int, int, int]]:
+    """Return `(key, node_off, val_off, w_val_len)` for every String entry under StringFileInfo."""
+    results: list[tuple[str, int, int, int]] = []
+    span_end = span_start + span_size
+
+    def _read_utf16_cstr(pos: int, limit: int) -> tuple[str, int] | None:
+        cursor = pos
+        while cursor + 2 <= limit:
+            if data[cursor] == 0 and data[cursor + 1] == 0:
+                return bytes(data[pos:cursor]).decode("utf-16le", "replace"), cursor + 2
+            cursor += 2
+        return None
+
+    def _visit(node_off: int, limit: int, in_string_table: bool) -> int:
+        if node_off + 6 > limit:
+            return limit
+        w_len, w_val_len, w_type = struct.unpack_from("<HHH", data, node_off)
+        if w_len < 6:
+            return limit
+        node_end = min(node_off + w_len, limit)
+        key_parsed = _read_utf16_cstr(node_off + 6, node_end)
+        if key_parsed is None:
+            return node_end
+        key, after_key = key_parsed
+        val_off = node_off + _align(after_key - node_off, 4)
+
+        if in_string_table:
+            if w_type == 1 and val_off <= node_end:
+                results.append((key, node_off, val_off, w_val_len))
+            return node_end
+
+        if w_type == 1:
+            val_bytes = w_val_len * 2
+        else:
+            val_bytes = w_val_len
+        child_off = node_off + _align((val_off - node_off) + val_bytes, 4)
+        next_in_table = key == "StringFileInfo"
+        while child_off + 6 <= node_end:
+            if next_in_table:
+                # Children of StringFileInfo are StringTable nodes (e.g. "040904b0")
+                st_len = struct.unpack_from("<H", data, child_off)[0]
+                if st_len < 6:
+                    break
+                st_end = min(child_off + st_len, node_end)
+                st_key_parsed = _read_utf16_cstr(child_off + 6, st_end)
+                if st_key_parsed is not None:
+                    _, st_after_key = st_key_parsed
+                    str_off = child_off + _align(st_after_key - child_off, 4)
+                    while str_off + 6 <= st_end:
+                        str_end = _visit(str_off, st_end, True)
+                        next_str = child_off + _align(str_end - child_off, 4)
+                        if next_str <= str_off:
+                            break
+                        str_off = next_str
+                next_child = node_off + _align(st_end - node_off, 4)
+            else:
+                child_end = _visit(child_off, node_end, False)
+                next_child = node_off + _align(child_end - node_off, 4)
+            if next_child <= child_off:
+                break
+            child_off = next_child
+        return node_end
+
+    _visit(span_start, span_end, False)
+    return results
+
+
+def read_pe_version_info(path: Path) -> dict[str, str]:
+    """Read StringFileInfo key/value strings from a PE binary's RT_VERSION resource."""
+    raw = path.read_bytes()
+    info = parse_pe(raw)
+    out: dict[str, str] = {}
+    for span_start, span_size in _iter_version_resource_spans(raw, info):
+        for key, _, val_off, w_val_len in _walk_vs_string_entries(raw, span_start, span_size):
+            if w_val_len <= 0:
+                out[key] = ""
+            else:
+                val_end = min(val_off + w_val_len * 2, span_start + span_size)
+                out[key] = raw[val_off:val_end].decode("utf-16le", "replace").rstrip("\0")
+    return out
+
+
+def scrub_pe_version_info(path: Path, field_overrides: Mapping[str, str]) -> int:
+    """Overwrite PE StringFileInfo fields in-place without changing PE layout or section sizes."""
+    if not field_overrides:
+        return 0
+    raw = bytearray(path.read_bytes())
+    info = parse_pe(raw)
+    patches = 0
+    for span_start, span_size in _iter_version_resource_spans(raw, info):
+        span_end = span_start + span_size
+        for key, node_off, val_off, w_val_len in _walk_vs_string_entries(raw, span_start, span_size):
+            if key not in field_overrides or w_val_len <= 0:
+                continue
+            slot_bytes = w_val_len * 2
+            if val_off + slot_bytes > span_end:
+                continue
+            replacement = field_overrides[key]
+            max_chars = max(0, w_val_len - 1)
+            encoded = (replacement[:max_chars] + "\0").encode("utf-16le")
+            new_slot = encoded + b"\0" * (slot_bytes - len(encoded))
+            if bytes(raw[val_off : val_off + slot_bytes]) != new_slot or (len(encoded) // 2) != w_val_len:
+                raw[val_off : val_off + slot_bytes] = new_slot
+                struct.pack_into("<H", raw, node_off + 2, len(encoded) // 2)
+                patches += 1
+    if patches > 0:
+        _strip_authenticode(raw, info)
+        _recalc_pe_checksum(raw, info.checksum_off)
+        path.write_bytes(raw)
+    return patches
 
 
 def _recalc_pe_checksum(data: bytearray, checksum_off: int) -> int:
@@ -420,6 +612,25 @@ def patch_pe_dll_names(path: Path, rename_map: Mapping[str, str]) -> int:
     return patches
 
 
+def _iter_exact_cstr_positions(chunk: bytes | bytearray, needle: bytes) -> list[int]:
+    """Find all start offsets in `chunk` where `needle` is a standalone NUL-terminated ASCII string."""
+    positions: list[int] = []
+    nlen = len(needle)
+    clen = len(chunk)
+    start = 0
+    while True:
+        idx = chunk.find(needle, start)
+        if idx < 0:
+            break
+        end = idx + nlen
+        before_ok = idx == 0 or chunk[idx - 1] == 0
+        after_ok = end == clen or chunk[end] == 0
+        if before_ok and after_ok:
+            positions.append(idx)
+        start = idx + 1
+    return positions
+
+
 def _find_rdata_dynamic_stems(dll_paths: list[Path], candidate_stems: set[str]) -> set[str]:
     """Detect which library stems appear as exact NUL-terminated strings in another DLL's `.rdata`."""
     discovered: set[str] = set()
@@ -434,14 +645,14 @@ def _find_rdata_dynamic_stems(dll_paths: list[Path], candidate_stems: set[str]) 
             for stem in candidate_stems:
                 if stem == own_stem:
                     continue
-                if (b"\0" + stem.encode("ascii") + b"\0") in chunk:
+                if _iter_exact_cstr_positions(chunk, stem.encode("ascii")):
                     discovered.add(stem)
     return discovered
 
 
-def patch_rdata_dynamic_stems(path: Path, stem_map: Mapping[str, str]) -> int:
-    """Replace exact NUL-terminated ASCII dynamic-load library stems in `.rdata` only."""
-    if not stem_map:
+def patch_rdata_strings(path: Path, replacements: Mapping[str, str]) -> int:
+    """Replace exact NUL-terminated ASCII strings in `.rdata` in-place (NUL-padded if shorter)."""
+    if not replacements:
         return 0
     raw = bytearray(path.read_bytes())
     info = parse_pe(raw)
@@ -451,21 +662,17 @@ def patch_rdata_dynamic_stems(path: Path, stem_map: Mapping[str, str]) -> int:
             continue
         chunk = raw[raw_ptr : raw_ptr + raw_size]
         changed = False
-        for old_stem, new_stem in stem_map.items():
-            old_b = b"\0" + old_stem.encode("ascii") + b"\0"
-            pad = len(old_stem) - len(new_stem)
+        for old_str, new_str in replacements.items():
+            old_b = old_str.encode("ascii")
+            new_b = new_str.encode("ascii")
+            pad = len(old_b) - len(new_b)
             if pad < 0:
-                raise ValueError(f"Dynamic stem {new_stem!r} longer than {old_stem!r}")
-            new_b = b"\0" + new_stem.encode("ascii") + b"\0" * (pad + 1)
-            start = 0
-            while True:
-                idx = chunk.find(old_b, start)
-                if idx < 0:
-                    break
-                chunk[idx : idx + len(old_b)] = new_b
+                raise ValueError(f"Replacement string {new_str!r} longer than {old_str!r}")
+            padded = new_b + b"\0" * pad
+            for idx in _iter_exact_cstr_positions(chunk, old_b):
+                chunk[idx : idx + len(old_b)] = padded
                 patches += 1
                 changed = True
-                start = idx + len(old_b)
         if changed:
             raw[raw_ptr : raw_ptr + raw_size] = chunk
     if patches > 0:
@@ -473,6 +680,11 @@ def patch_rdata_dynamic_stems(path: Path, stem_map: Mapping[str, str]) -> int:
         _recalc_pe_checksum(raw, info.checksum_off)
         path.write_bytes(raw)
     return patches
+
+
+def patch_rdata_dynamic_stems(path: Path, stem_map: Mapping[str, str]) -> int:
+    """Replace exact NUL-terminated ASCII dynamic-load library stems in `.rdata` only."""
+    return patch_rdata_strings(path, stem_map)
 
 
 def build_forwarder_dll_x64(dll_name: str, forwards: list[tuple[str, str]]) -> bytes:
@@ -538,18 +750,25 @@ def build_forwarder_dll_x64(dll_name: str, forwards: list[tuple[str, str]]) -> b
 
     rdata_vsize = len(rdata)
     rdata_raw_size = _align(rdata_vsize, file_align)
+    # Minimal valid base-relocation block (PageRVA=0, BlockSize=8) so ASLR can relocate safely
+    reloc_rva = _align(rdata_rva + max(rdata_vsize, sec_align), sec_align)
+    reloc_data = struct.pack("<II", 0, 8)
+    reloc_vsize = len(reloc_data)
+    reloc_raw_size = _align(reloc_vsize, file_align)
+
     headers_size = file_align
     text_raw_ptr = headers_size
     rdata_raw_ptr = text_raw_ptr + text_raw_size
-    image_size = _align(rdata_rva + rdata_vsize, sec_align)
+    reloc_raw_ptr = rdata_raw_ptr + rdata_raw_size
+    image_size = _align(reloc_rva + reloc_vsize, sec_align)
 
-    buf = bytearray(rdata_raw_ptr + rdata_raw_size)
+    buf = bytearray(reloc_raw_ptr + reloc_raw_size)
     buf[0:2] = b"MZ"
     pe_off = 0x40
     struct.pack_into("<I", buf, 0x3C, pe_off)
     buf[pe_off : pe_off + 4] = b"PE\0\0"
     coff_off = pe_off + 4
-    struct.pack_into("<HHIIIHH", buf, coff_off, 0x8664, 2, 0, 0, 0, 0xF0, 0x2022)
+    struct.pack_into("<HHIIIHH", buf, coff_off, 0x8664, 3, 0, 0, 0, 0xF0, 0x2022)
 
     opt_off = coff_off + 20
     struct.pack_into(
@@ -560,7 +779,7 @@ def build_forwarder_dll_x64(dll_name: str, forwards: list[tuple[str, str]]) -> b
         14,
         0,
         text_raw_size,
-        rdata_raw_size,
+        rdata_raw_size + reloc_raw_size,
         0,
         text_rva,
         text_rva,
@@ -586,7 +805,9 @@ def build_forwarder_dll_x64(dll_name: str, forwards: list[tuple[str, str]]) -> b
         0,
         16,
     )
+    # DataDirectory[0] = Export Table, DataDirectory[5] = Base Relocation Table
     struct.pack_into("<II", buf, opt_off + 112, rdata_rva, export_total_size)
+    struct.pack_into("<II", buf, opt_off + 112 + 5 * 8, reloc_rva, reloc_vsize)
 
     sec_off = opt_off + 0xF0
     struct.pack_into(
@@ -619,8 +840,24 @@ def build_forwarder_dll_x64(dll_name: str, forwards: list[tuple[str, str]]) -> b
         0,
         0x40000040,
     )
+    struct.pack_into(
+        "<8sIIIIIIHHI",
+        buf,
+        sec_off + 80,
+        b".reloc\0\0",
+        reloc_vsize,
+        reloc_rva,
+        reloc_raw_size,
+        reloc_raw_ptr,
+        0,
+        0,
+        0,
+        0,
+        0x42000040,
+    )
     buf[text_raw_ptr : text_raw_ptr + text_vsize] = text_code
     buf[rdata_raw_ptr : rdata_raw_ptr + rdata_vsize] = rdata
+    buf[reloc_raw_ptr : reloc_raw_ptr + reloc_vsize] = reloc_data
     _recalc_pe_checksum(buf, opt_off + 64)
     return bytes(buf)
 
@@ -823,11 +1060,11 @@ def _patch_python_dll_loaders(
         return 0
 
     patched_files = 0
-    bin_fallback_re = re.compile(r'Path\(\s*Path\(__file__\)\.parent\s*,\s*["\']bin["\']\s*\)')
+    bin_fallback_re = re.compile(r'Path\(\s*Path\(__file__\)(?:\.parent)+\s*,\s*["\']bin["\']\s*\)')
     native_fallback_expr = (
-        f'(Path(os.environ[{config.env_native_var!r}]) '
-        f'if os.environ.get({config.env_native_var!r}) '
-        f'else Path(__import__("sys").executable).resolve().parents[1] / {config.target_native!r})'
+        f'(__import__("pathlib").Path(__import__("os").environ[{config.env_native_var!r}]) '
+        f'if __import__("os").environ.get({config.env_native_var!r}) '
+        f'else __import__("pathlib").Path(__import__("sys").executable).resolve().parents[1] / {config.target_native!r})'
     )
 
     for py_file in sorted(site_packages.rglob("*.py")):
@@ -864,9 +1101,9 @@ def _refresh_native_integrity(native_dir: Path) -> None:
         return
     data = json.loads(integrity_path.read_text(encoding="utf-8"))
     files = {
-        path.name: {"size": path.stat().st_size, "sha256": _sha256(path)}
-        for path in sorted(native_dir.iterdir())
-        if path.is_file() and not path.is_symlink() and path.name.lower().endswith(".dll")
+        path.relative_to(native_dir).as_posix(): {"size": path.stat().st_size, "sha256": _sha256(path)}
+        for path in sorted(native_dir.rglob("*.dll"))
+        if path.is_file() and not path.is_symlink()
     }
     data["files"] = files
     integrity_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -903,6 +1140,19 @@ def _discover_runtime_dlls(runtime_dir: Path, config: CloakConfig) -> dict[str, 
     return mapping
 
 
+def _version_info_overrides(path: Path, cfg: CloakConfig) -> dict[str, str]:
+    is_exe = path.suffix.lower() == ".exe"
+    return {
+        "FileDescription": cfg.exe_description if is_exe else cfg.dll_description,
+        "ProductName": cfg.product_name,
+        "CompanyName": cfg.company_name,
+        "LegalCopyright": cfg.copyright_text,
+        "Comments": "",
+        "OriginalFilename": path.name,
+        "InternalName": path.stem,
+    }
+
+
 def apply_cloak(
     root: Path,
     config: CloakConfig | None = None,
@@ -911,6 +1161,7 @@ def apply_cloak(
     source_native: str = "native",
     source_nested_bin: str | None = None,
     worker_modes: Mapping[str, str] | None = None,
+    rdata_replacements: Mapping[str, str] | None = None,
 ) -> CloakReport:
     """Apply generic runtime and native DLL name cloaking in-place on a Windows x64 directory."""
     cfg = config or load_config()
@@ -933,6 +1184,7 @@ def apply_cloak(
     # 1. Cloak embedded Python runtime directory
     runtime_dll_map: dict[str, str] = {}
     runtime_pe_patches = 0
+    version_info_patches = 0
     if dst_runtime.is_dir():
         for removable in cfg.remove_executables:
             (dst_runtime / removable).unlink(missing_ok=True)
@@ -941,6 +1193,12 @@ def apply_cloak(
         dst_exe = dst_runtime / cfg.target_executable
         if src_exe.is_file() and src_exe != dst_exe:
             src_exe.rename(dst_exe)
+        elif not dst_exe.is_file():
+            warnings.warn(
+                f"Expected worker executable {src_exe} (or {dst_exe}) not found under {dst_runtime}",
+                RuntimeWarning,
+                stacklevel=2,
+            )
 
         zip_files = sorted(dst_runtime.glob("python3*.zip"))
         pth_files = sorted(dst_runtime.glob("python3*._pth"))
@@ -963,6 +1221,16 @@ def apply_cloak(
             for binary in sorted(dst_runtime.rglob("*")):
                 if binary.is_file() and not binary.is_symlink() and binary.suffix.lower() in _PE_SUFFIXES:
                     runtime_pe_patches += patch_pe_dll_names(binary, runtime_dll_map)
+
+        if cfg.scrub_version_info:
+            for candidate in (
+                dst_exe,
+                *(dst_runtime / new_dll for new_dll in runtime_dll_map.values()),
+            ):
+                if candidate.is_file() and not candidate.is_symlink():
+                    version_info_patches += scrub_pe_version_info(
+                        candidate, _version_info_overrides(candidate, cfg)
+                    )
 
         entry_path = dst_runtime / cfg.entry_script
         entry_path.write_text(_render_worker_entry(cfg, worker_modes or {}), encoding="utf-8")
@@ -1040,20 +1308,31 @@ def apply_cloak(
             if orig_dll in native_dll_map:
                 dynamic_stem_map[orig_stem] = Path(native_dll_map[orig_dll]).stem
 
-        # Perform two-phase rename via temporary names to prevent case/name collisions
+        # Perform two-phase rename via unique temporary names to prevent case/name collisions
+        pid = os.getpid()
         temp_paths: list[tuple[Path, Path]] = []
         for old_name, new_name in native_dll_map.items():
             src = dst_native / old_name
-            tmp_dst = dst_native / f".cloak_tmp_{new_name}"
+            tmp_dst = dst_native / f".cloak_tmp_{pid}_{new_name}"
+            tmp_dst.unlink(missing_ok=True)
             src.rename(tmp_dst)
             temp_paths.append((tmp_dst, dst_native / new_name))
         for tmp_dst, final_dst in temp_paths:
             tmp_dst.rename(final_dst)
 
+        combined_rdata = dict(dynamic_stem_map)
+        if rdata_replacements:
+            combined_rdata.update(rdata_replacements)
+
+        renamed_native_set = {name.lower() for name in native_dll_map.values()}
         for binary in sorted(dst_native.glob("*.dll")):
             if binary.is_file() and not binary.is_symlink():
                 native_pe_patches += patch_pe_dll_names(binary, native_dll_map)
-                native_rdata_patches += patch_rdata_dynamic_stems(binary, dynamic_stem_map)
+                native_rdata_patches += patch_rdata_strings(binary, combined_rdata)
+                if cfg.scrub_version_info and binary.name.lower() in renamed_native_set:
+                    version_info_patches += scrub_pe_version_info(
+                        binary, _version_info_overrides(binary, cfg)
+                    )
 
         # Synthesize PE64 export-forwarder facade DLL
         if selected_facade_orig:
@@ -1089,6 +1368,7 @@ def apply_cloak(
         runtime_pe_patches=runtime_pe_patches,
         native_pe_patches=native_pe_patches,
         native_rdata_patches=native_rdata_patches,
+        version_info_patches=version_info_patches,
         python_loader_patches=python_loader_patches,
         facade_sources=facade_sources,
         facade_exports=facade_exports,
@@ -1100,8 +1380,10 @@ def verify_cloaked_runtime(
     config: CloakConfig | None = None,
     *,
     original_stems: tuple[str, ...] = (),
+    required_exports: tuple[str, ...] = (),
+    extra_imports: tuple[str, ...] = (),
 ) -> None:
-    """Spawn the cloaked worker, verify facade/module exports, and assert zero name leaks."""
+    """Spawn the cloaked worker, verify facade/module exports, VersionInfo, and zero name leaks."""
     cfg = config or load_config()
     root = root.resolve()
     worker_exe = root / cfg.target_runtime / cfg.target_executable
@@ -1110,7 +1392,7 @@ def verify_cloaked_runtime(
     facade_dll = native_dir / cfg.facade_name
 
     probe = subprocess.run(
-        [str(worker_exe), str(entry_script), "--probe"],
+        [str(worker_exe), "-X", "utf8", str(entry_script), "--probe"],
         cwd=root,
         capture_output=True,
         text=True,
@@ -1121,25 +1403,47 @@ def verify_cloaked_runtime(
             f"Cloaked worker probe failed (rc={probe.returncode}): stdout={probe.stdout!r} stderr={probe.stderr!r}"
         )
 
-    sample_symbols: list[str] = []
+    all_facade_exports: list[str] = []
     if facade_dll.is_file():
-        exports = read_pe_exports(facade_dll)
-        if exports:
-            # Sample first, middle, and last symbols across the facade
-            sample_symbols = list(dict.fromkeys([exports[0], exports[len(exports) // 2], exports[-1]]))
+        all_facade_exports = read_pe_exports(facade_dll)
+        missing_req = [sym for sym in required_exports if sym not in all_facade_exports]
+        if missing_req:
+            raise RuntimeError(f"Facade DLL {facade_dll.name} missing required exports: {missing_req}")
 
     forbidden_tokens: list[str] = [tok.lower() for tok in cfg.extra_forbidden_tokens]
     if cfg.forbid_original_stems:
         forbidden_tokens.extend(stem.lower() for stem in original_stems if len(stem) >= 3)
     forbidden_tuple = tuple(dict.fromkeys(forbidden_tokens))
 
+    # Audit PE VS_VERSION_INFO strings on worker executable and non-excluded cloaked DLLs
+    if cfg.scrub_version_info and forbidden_tuple:
+        pe_targets: list[Path] = []
+        if worker_exe.is_file():
+            pe_targets.append(worker_exe)
+        for dll_dir in (root / cfg.target_runtime, native_dir):
+            if dll_dir.is_dir():
+                for dll in sorted(dll_dir.glob("*.dll")):
+                    if dll.is_file() and not dll.is_symlink() and not _is_excluded_dll(dll.name, cfg.exclude_dlls):
+                        pe_targets.append(dll)
+        for binary in pe_targets:
+            ver_info = read_pe_version_info(binary)
+            for field_name, field_val in ver_info.items():
+                lower_val = field_val.lower()
+                hits = [tok for tok in forbidden_tuple if tok in lower_val]
+                if hits:
+                    raise RuntimeError(
+                        f"PE VersionInfo leak in {binary.name} ({field_name}={field_val!r}): {hits}"
+                    )
+
     audit_code = f"""
-import ctypes, os, pathlib
+import ctypes, os, pathlib, sys
 from ctypes import wintypes
+
+assert sys.flags.utf8_mode == 1, f"Expected utf8_mode=1, got {{sys.flags.utf8_mode}}"
 
 native_dir = pathlib.Path({str(native_dir)!r})
 facade_dll = pathlib.Path({str(facade_dll)!r})
-sample_symbols = {sample_symbols!r}
+facade_symbols = {all_facade_exports!r}
 forbidden = {forbidden_tuple!r}
 
 k32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -1155,7 +1459,7 @@ if facade_dll.is_file():
     assert k32.SetDllDirectoryW(str(native_dir))
     h = k32.LoadLibraryExW(str(facade_dll), None, 0x8)
     assert h, f"Failed to load facade DLL: {{ctypes.get_last_error()}}"
-    for sym in sample_symbols:
+    for sym in facade_symbols:
         assert k32.GetProcAddress(h, sym.encode("ascii")), f"Missing forwarded symbol {{sym!r}}"
 
 psapi = ctypes.WinDLL("psapi")
@@ -1178,10 +1482,10 @@ for i in range(count):
 
 leaks = [m for m in names if any(tok in m.lower() for tok in forbidden)]
 assert not leaks, f"Detected uncloaked runtime/framework modules: {{leaks}}"
-print(f"Cloak audit passed: {{len(names)}} loaded modules, 0 forbidden leaks.")
+print(f"Cloak audit passed: {{len(names)}} loaded modules, {{len(facade_symbols)}} facade symbols, 0 forbidden leaks.")
 """
     audit = subprocess.run(
-        [str(worker_exe), "-B", "-c", audit_code],
+        [str(worker_exe), "-X", "utf8", "-B", "-c", audit_code],
         cwd=root,
         capture_output=True,
         text=True,
@@ -1192,6 +1496,45 @@ print(f"Cloak audit passed: {{len(names)}} loaded modules, 0 forbidden leaks.")
             f"Cloaked runtime module audit failed (rc={audit.returncode}):\n"
             f"stdout:\n{audit.stdout}\nstderr:\n{audit.stderr}"
         )
+
+    for module_name in extra_imports:
+        imp_env = os.environ.copy()
+        imp_env[cfg.env_native_var] = str(native_dir)
+        imp_code = f"""
+import ctypes, importlib, os
+from ctypes import wintypes
+importlib.import_module({module_name!r})
+k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+k32.GetCurrentProcess.restype = wintypes.HANDLE
+psapi = ctypes.WinDLL("psapi")
+psapi.EnumProcessModules.argtypes = [
+    wintypes.HANDLE, ctypes.POINTER(wintypes.HMODULE), wintypes.DWORD, ctypes.POINTER(wintypes.DWORD)
+]
+psapi.EnumProcessModules.restype = wintypes.BOOL
+psapi.GetModuleFileNameExW.argtypes = [wintypes.HANDLE, wintypes.HMODULE, wintypes.LPWSTR, wintypes.DWORD]
+psapi.GetModuleFileNameExW.restype = wintypes.DWORD
+mods = (wintypes.HMODULE * 512)()
+needed = wintypes.DWORD()
+assert psapi.EnumProcessModules(k32.GetCurrentProcess(), mods, ctypes.sizeof(mods), ctypes.byref(needed))
+count = needed.value // ctypes.sizeof(wintypes.HMODULE)
+buf = ctypes.create_unicode_buffer(1024)
+names = [os.path.basename(buf.value) for i in range(count) if psapi.GetModuleFileNameExW(k32.GetCurrentProcess(), mods[i], buf, 1024)]
+leaks = [m for m in names if any(tok in m.lower() for tok in {forbidden_tuple!r})]
+assert not leaks, f"Import {module_name!r} leaked modules: {{leaks}}"
+"""
+        imp_run = subprocess.run(
+            [str(worker_exe), "-X", "utf8", "-B", "-c", imp_code],
+            cwd=root,
+            env=imp_env,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        if imp_run.returncode != 0:
+            raise RuntimeError(
+                f"Cloaked import audit for {module_name!r} failed (rc={imp_run.returncode}):\n"
+                f"stdout:\n{imp_run.stdout}\nstderr:\n{imp_run.stderr}"
+            )
 
 
 def _parse_mode_args(mode_specs: list[str]) -> dict[str, str]:
@@ -1219,6 +1562,24 @@ def main() -> None:
         default=[],
         help="Worker dispatch rule in FLAG=MODULE[:FUNC] format (repeatable)",
     )
+    parser.add_argument(
+        "--rdata-replace",
+        action="append",
+        default=[],
+        help="In-place NUL-terminated .rdata string replacement in OLD=NEW format (repeatable)",
+    )
+    parser.add_argument(
+        "--require-export",
+        action="append",
+        default=[],
+        help="Symbol that must exist in the synthesized facade DLL during --verify (repeatable)",
+    )
+    parser.add_argument(
+        "--audit-import",
+        action="append",
+        default=[],
+        help="Python module to import in a clean subprocess during --verify (repeatable)",
+    )
     parser.add_argument("--verify", action="store_true", help="Run live module-leak audit after cloaking")
     parser.add_argument("--verify-only", action="store_true", help="Only run live module-leak audit")
     args = parser.parse_args()
@@ -1233,6 +1594,7 @@ def main() -> None:
             source_native=args.source_native,
             source_nested_bin=args.source_nested_bin,
             worker_modes=_parse_mode_args(args.mode),
+            rdata_replacements=_parse_mode_args(args.rdata_replace) if args.rdata_replace else None,
         )
         original_stems = tuple(
             Path(name).stem for name in (*report.runtime_dll_map.keys(), *report.native_dll_map.keys())
@@ -1244,10 +1606,17 @@ def main() -> None:
             f"runtime_pe_patches={report.runtime_pe_patches}, "
             f"native_pe_patches={report.native_pe_patches}, "
             f"rdata_patches={report.native_rdata_patches}, "
+            f"version_info_patches={report.version_info_patches}, "
             f"facade_exports={report.facade_exports}"
         )
     if args.verify or args.verify_only:
-        verify_cloaked_runtime(args.root, cfg, original_stems=original_stems)
+        verify_cloaked_runtime(
+            args.root,
+            cfg,
+            original_stems=original_stems,
+            required_exports=tuple(args.require_export),
+            extra_imports=tuple(args.audit_import),
+        )
 
 
 if __name__ == "__main__":

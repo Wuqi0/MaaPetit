@@ -58,7 +58,7 @@ pub(super) fn environment(
     }
     let mut env = HashMap::from([
         ("PI_INTERFACE_VERSION".into(), "v2.10.1".into()),
-        ("PI_CLIENT_NAME".into(), "MXU".into()),
+        ("PI_CLIENT_NAME".into(), "DeskHelper".into()),
         ("PI_CLIENT_VERSION".into(), env!("CARGO_PKG_VERSION").into()),
         ("PI_CLIENT_MAAFW_VERSION".into(), version),
         ("PI_CLIENT_LANGUAGE".into(), locale.into()),

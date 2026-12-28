@@ -692,7 +692,7 @@ fn remove_log_files_recursively(
         let lower = name.to_ascii_lowercase();
         if (!lower.ends_with(".log") && !lower.ends_with(".dmp"))
             || exclude_file_name == Some(name)
-            || (preserve_root_maafw_log && lower == "maafw.log")
+            || (preserve_root_maafw_log && (lower == "trace.log" || lower == "maafw.log"))
         {
             continue;
         }
@@ -1063,7 +1063,10 @@ fn is_maafw_log_path(path: &Path) -> bool {
         && path
             .file_name()
             .and_then(|n| n.to_str())
-            .is_some_and(|name| name.to_ascii_lowercase().starts_with("maafw"))
+            .is_some_and(|name| {
+                let lower = name.to_ascii_lowercase();
+                lower.starts_with("trace") || lower.starts_with("maafw")
+            })
 }
 
 /// Manual, separate export. Never stage raw events in the ordinary log directory.
@@ -1801,6 +1804,10 @@ mod config_redaction_tests {
     fn recognizes_maafw_logs_in_root_and_agent_subdir() {
         use std::path::Path;
 
+        assert!(super::is_maafw_log_path(Path::new("debug/trace.log")));
+        assert!(super::is_maafw_log_path(Path::new(
+            "debug/agent/trace.bak.2026.12.09.log"
+        )));
         assert!(super::is_maafw_log_path(Path::new("debug/maafw.log")));
         assert!(super::is_maafw_log_path(Path::new(
             "debug/agent/maafw.bak.2026.12.09.log"

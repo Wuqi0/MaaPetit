@@ -42,7 +42,12 @@ pub async fn read_nodes(query: Failure) -> Vec<Node> {
     tokio::task::spawn_blocking(move || {
         let dir = maapetit_storage::get_logs_dir();
         // Agent 和宿主可能重复记录同一批事件，只取能确认归属的一份。
-        for file in ["agent/maafw.log", "maafw.log"] {
+        for file in [
+            "agent/trace.log",
+            "trace.log",
+            "agent/maafw.log",
+            "maafw.log",
+        ] {
             if let Some(nodes) = from_tail(&dir.join(file), &query) {
                 return nodes;
             }

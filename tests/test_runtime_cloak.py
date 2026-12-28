@@ -31,12 +31,15 @@ class RepoRuntimeCloakIntegrationTests(unittest.TestCase):
         self.assertEqual(cfg.target_executable, "worker.exe")
         self.assertEqual(cfg.facade_name, "engine.dll")
 
-    def test_standalone_tool_directory_contains_zero_maa_references(self) -> None:
+    def test_standalone_tool_directory_contains_zero_project_or_vendor_references(self) -> None:
         tool_dir = REPO_ROOT / "tools" / "runtime-cloak"
         for path in sorted(tool_dir.rglob("*")):
             if path.is_file() and path.suffix in {".py", ".json", ".md", ".toml"}:
                 content = path.read_text(encoding="utf-8").lower()
-                self.assertNotIn("maa", content, f"Unexpected 'maa' reference in {path.name}")
+                for forbidden in ("maa", "petit", "deskhelper", "onnx", "opencv", "vigem"):
+                    self.assertNotIn(
+                        forbidden, content, f"Unexpected {forbidden!r} reference in {path.name}"
+                    )
 
     def test_integrity_manifest_supports_neutral_cloaked_windows_layout(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -123,14 +126,20 @@ class RepoRuntimeCloakIntegrationTests(unittest.TestCase):
 
             staged_iface = json.loads((stage / "interface.json").read_text(encoding="utf-8"))
             self.assertEqual(staged_iface["agent"]["child_exec"], "./runtime/worker.exe")
-            self.assertEqual(staged_iface["agent"]["child_args"], ["./runtime/worker.entry", "--agent"])
+            self.assertEqual(
+                staged_iface["agent"]["child_args"],
+                ["-X", "utf8", "./runtime/worker.entry", "--agent"],
+            )
+
+            ver_exe = runtime_cloak.read_pe_version_info(report.worker_exe)
+            self.assertNotIn("python", " ".join(ver_exe.values()).lower())
 
             (stage / "runtime" / "rt_core._pth").write_text(
                 f"stdlib.dat\n.\nDLLs\n{src_py / 'Lib'}\n",
                 encoding="utf-8",
             )
             probe = subprocess.run(
-                [str(report.worker_exe), str(report.entry_script), "--probe"],
+                [str(report.worker_exe), "-X", "utf8", str(report.entry_script), "--probe"],
                 cwd=stage,
                 capture_output=True,
                 text=True,

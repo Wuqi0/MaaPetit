@@ -327,20 +327,31 @@ fn matches_excluded_name(path: &Path, exclude_file_name: Option<&str>) -> bool {
         .is_some_and(|name| name == excluded)
 }
 
-/// 判断是否为已轮转完成的 MaaFramework 历史备份日志（如 `maafw.bak.2026.12.11-22.57.38.335.log`）。
+/// 判断是否为已轮转完成的原生引擎历史备份日志（`trace.bak.*.log` 或旧版 `maafw.bak.*.log`）。
 /// 这类文件已不再被任何进程写入，在总容量超标时可优先回收。
 pub fn is_rotated_maafw_backup(path: &Path) -> bool {
     path.file_name()
         .and_then(|n| n.to_str())
         .is_some_and(|name| {
             let lower = name.to_ascii_lowercase();
-            lower.starts_with("maafw.bak.") && lower.ends_with(".log")
+            (lower.starts_with("trace.bak.") || lower.starts_with("maafw.bak."))
+                && lower.ends_with(".log")
         })
 }
 
 fn is_maafw_log_filename(name: &str) -> bool {
     let lower = name.to_ascii_lowercase();
-    lower.starts_with("maafw") && lower.ends_with(".log")
+    (lower.starts_with("trace") || lower.starts_with("maafw")) && lower.ends_with(".log")
+}
+
+fn find_active_core_log(debug_dir: &Path) -> Option<(PathBuf, &'static str)> {
+    for (filename, prefix) in [("trace.log", "trace"), ("maafw.log", "maafw")] {
+        let candidate = debug_dir.join(filename);
+        if candidate.is_file() {
+            return Some((candidate, prefix));
+        }
+    }
+    None
 }
 
 /// 将 `staging_dir` 中非 `maafw*.log` 的意外文件/子目录迁回 `debug_dir`，避免极短切换窗口内丢失现场。
@@ -368,14 +379,14 @@ fn rescue_non_maafw_entries(staging_dir: &Path, debug_dir: &Path) {
     }
 }
 
-fn next_rotated_backup_path(debug_dir: &Path) -> PathBuf {
+fn next_rotated_backup_path(debug_dir: &Path, prefix: &str) -> PathBuf {
     let stamp = chrono::Local::now().format("%Y.%m.%d-%H.%M.%S%.3f");
-    let primary = debug_dir.join(format!("maafw.bak.{stamp}.log"));
+    let primary = debug_dir.join(format!("{prefix}.bak.{stamp}.log"));
     if !primary.exists() {
         return primary;
     }
     for seq in 1..=99_u32 {
-        let candidate = debug_dir.join(format!("maafw.bak.{stamp}.{seq}.log"));
+        let candidate = debug_dir.join(format!("{prefix}.bak.{stamp}.{seq}.log"));
         if !candidate.exists() {
             return candidate;
         }
@@ -408,7 +419,9 @@ fn rotate_maafw_log_via_staging<F>(
 where
     F: FnMut(&Path) -> Result<(), String>,
 {
-    let active_log = debug_dir.join("maafw.log");
+    let Some((active_log, prefix)) = find_active_core_log(debug_dir) else {
+        return Ok(false);
+    };
     let Ok(meta) = std::fs::metadata(&active_log) else {
         return Ok(false);
     };
@@ -420,14 +433,14 @@ where
     std::fs::create_dir_all(&staging_dir)
         .map_err(|e| format!("创建日志轮转临时目录失败 [{}]: {}", staging_dir.display(), e))?;
 
-    // 1. 切换到临时目录，促使 MaaFramework 释放 `debug/maafw.log` 的文件句柄
+    // 1. 切换到临时目录，促使原生引擎释放活跃日志的文件句柄
     if let Err(err) = set_log_dir(&staging_dir) {
         let _ = std::fs::remove_dir_all(&staging_dir);
         return Err(err);
     }
 
-    // 2. 重命名已解锁的旧 `maafw.log` 为 `maafw.bak.<时间戳>.log`
-    let backup_path = next_rotated_backup_path(debug_dir);
+    // 2. 重命名已解锁的旧活跃日志为 `<prefix>.bak.<时间戳>.log`
+    let backup_path = next_rotated_backup_path(debug_dir, prefix);
     let rename_result = std::fs::rename(&active_log, &backup_path);
 
     // 3. 无论重命名是否成功，必须切回 `debug_dir`，让框架打开全新的 `debug/maafw.log`
@@ -469,7 +482,9 @@ where
 {
     #[cfg(unix)]
     {
-        let active_log = debug_dir.join("maafw.log");
+        let Some((active_log, prefix)) = find_active_core_log(debug_dir) else {
+            return Ok(false);
+        };
         let Ok(meta) = std::fs::metadata(&active_log) else {
             return Ok(false);
         };
@@ -477,7 +492,7 @@ where
             return Ok(false);
         }
 
-        let backup_path = next_rotated_backup_path(debug_dir);
+        let backup_path = next_rotated_backup_path(debug_dir, prefix);
         if let Err(err) = std::fs::rename(&active_log, &backup_path) {
             log::debug!(
                 "轮转活跃 maafw.log 重命名失败 [{} -> {}]: {}",

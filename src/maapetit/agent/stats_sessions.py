@@ -59,7 +59,8 @@ class SessionProgress:
 def run_plan_id() -> str | None:
     """The host starts a fresh Agent for the task group and supplies its run ID."""
     try:
-        plan = json.loads(os.environ.get("PI_MAAPETIT_RUN_PLAN", "null"))
+        raw_plan = os.environ.get("APP_RUN_PLAN") or os.environ.get("PI_MAAPETIT_RUN_PLAN") or "null"
+        plan = json.loads(raw_plan)
     except ValueError:
         return None
     if not isinstance(plan, dict) or plan.get("schema_version") != 1:

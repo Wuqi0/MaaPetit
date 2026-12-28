@@ -262,8 +262,18 @@ def copy_runtime_assets(output: Path) -> None:
     for name in ("README.md", "README.en.md", "CHANGELOG.md",
                  "THIRD_PARTY_NOTICES.md", "LICENSE", "LICENSE.md"):
         if (ROOT / name).is_file():
-            (output / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(ROOT / name, output / name)
+            dest = output / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            if name in ("README.md", "README.en.md"):
+                text = (ROOT / name).read_text(encoding="utf-8")
+                text = (
+                    text.replace("MaaPetit-v*-win-x86_64.zip", "DeskHelper-v*-win-x86_64.zip")
+                    .replace("`MaaPetit.exe`", "`DeskHelper.exe`")
+                    .replace("`maapetitd.exe`", "`deskhelperd.exe`")
+                )
+                dest.write_text(text, encoding="utf-8")
+            else:
+                shutil.copy2(ROOT / name, dest)
 
 
 def install_locked_wheels(site_packages: Path, python_version: str, platform_tag: str) -> None:
@@ -374,7 +384,13 @@ def prepare(output: Path, *, verify: bool = True, clean: bool = False) -> Path:
     install_locked_wheels(site_packages, py_ver, "x86_64-pc-windows-msvc")
     stage_maafw_from_wheels(site_packages, output, maafw_ver)
     copy_runtime_assets(output)
-    shutil.copy2(ROOT / "build/runtime.lock.json", output / "runtime-manifest.json")
+    runtime_manifest = dict(lock)
+    if "python_embed_sha256" in runtime_manifest:
+        runtime_manifest["runtime_embed_sha256"] = runtime_manifest.pop("python_embed_sha256")
+    (output / "runtime-manifest.json").write_text(
+        json.dumps(runtime_manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     cloak_cfg = runtime_cloak.load_config(ROOT / "build/runtime-cloak.json")
     cloak_report = runtime_cloak.apply_cloak(
         output,
@@ -388,6 +404,11 @@ def prepare(output: Path, *, verify: bool = True, clean: bool = False) -> Path:
             "--story-auction": "maapetit.agent.story_auction",
             "--task-video": "maapetit.agent.task_video",
         },
+        rdata_replacements={
+            "maafw.log": "trace.log",
+            "maafw.bak.{}.log": "trace.bak.{}.log",
+            "{}/maafw-agent-{}.sock": "{}/app-worker-{}.sock",
+        },
     )
     print(
         f"Runtime cloaked: worker={cloak_report.worker_exe.name}, "
@@ -396,6 +417,7 @@ def prepare(output: Path, *, verify: bool = True, clean: bool = False) -> Path:
         f"runtime_pe_patches={cloak_report.runtime_pe_patches}, "
         f"native_pe_patches={cloak_report.native_pe_patches}, "
         f"rdata_patches={cloak_report.native_rdata_patches}, "
+        f"version_info_patches={cloak_report.version_info_patches}, "
         f"facade_exports={cloak_report.facade_exports}",
         flush=True,
     )
@@ -418,7 +440,17 @@ def verify_runtime(output: Path, *, original_stems: tuple[str, ...] = ()):
     is_cloaked = cloaked_worker.is_file() and cloaked_native.is_dir()
     worker_exe = cloaked_worker if is_cloaked else output / "python/python.exe"
     if is_cloaked:
-        runtime_cloak.verify_cloaked_runtime(output, cloak_cfg, original_stems=original_stems)
+        runtime_cloak.verify_cloaked_runtime(
+            output,
+            cloak_cfg,
+            original_stems=original_stems,
+            required_exports=(
+                "MaaVersion",
+                "MaaToolkitConfigInitOption",
+                "MaaAgentClientCreateV2",
+            ),
+            extra_imports=("maa.agent.agent_server",),
+        )
 
     # Importing main registers actions/recognitions; it does not start the socket server or control the game.
     check = """
@@ -437,6 +469,8 @@ print('Runtime verified: native imports, OCR and pipeline resource loading.')
     env = os.environ.copy()
     if is_cloaked:
         env.pop("MAAFW_BINARY_PATH", None)
+        env.pop("PYTHONUTF8", None)
+        env.pop("PYTHONIOENCODING", None)
         env[cloak_cfg.env_native_var] = str(cloaked_native)
     else:
         env["MAAFW_BINARY_PATH"] = str(output / "maafw")
@@ -445,8 +479,9 @@ print('Runtime verified: native imports, OCR and pipeline resource loading.')
               "import maapetit.agent.main, maapetit.mcp; "
               "print('Agent imports and action/recognition registrations verified.')"]
     # Resource/client and agent/server bindings require separate native library contexts.
+    base_cmd = [str(worker_exe), "-X", "utf8", "-B", "-c"] if is_cloaked else [str(worker_exe), "-B", "-c"]
     for code in checks:
-        result = subprocess.run([str(worker_exe), "-B", "-c", code],
+        result = subprocess.run([*base_cmd, code],
                                 cwd=output, env=env, timeout=180)
         if result.returncode:
             raise RuntimeError(f"Runtime verification failed with exit code {result.returncode}; see output above")

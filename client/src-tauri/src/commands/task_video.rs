@@ -451,6 +451,7 @@ fn spawn_encoder(app: &Path, language: &str) -> io::Result<Child> {
     }
     command.args(&worker_args).current_dir(app);
     if cloaked {
+        maapetit_maa::scrub_cloaked_child_env(&mut command);
         command
             .env("APP_RUNTIME_ROOT", app)
             .env("APP_VIDEO_LANGUAGE", language);

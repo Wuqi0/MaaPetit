@@ -88,7 +88,9 @@ def emit_client_event(kind: str, data: dict[str, Any]) -> None:
 
 
 # The host opts in at Agent launch. No per-frame clocks or extra wire fields otherwise.
-ISLAND_TIMING = os.environ.get("PI_MAAPETIT_ISLAND_TIMING") == "1"
+ISLAND_TIMING = (
+    os.environ.get("APP_ISLAND_TIMING") or os.environ.get("PI_MAAPETIT_ISLAND_TIMING")
+) == "1"
 CatchTiming = tuple[int | None, int]  # recognition start (when known), confirmation
 
 
@@ -123,7 +125,7 @@ def emit_harvest_session_committed(
 ) -> None:
     """Best-effort commit hint. Only supporting hosts supply the per-run key."""
     written = trace_now()
-    key = os.environ.get("PI_MAAPETIT_ACCOUNT_REF_KEY")
+    key = os.environ.get("APP_ACCOUNT_REF_KEY") or os.environ.get("PI_MAAPETIT_ACCOUNT_REF_KEY")
     if not key or not isinstance(account_key, str) or not account_key:
         return
     try:

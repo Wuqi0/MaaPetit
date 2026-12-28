@@ -170,6 +170,7 @@ fn run(
     );
     let mut command = Command::new(&worker_exe);
     if cloaked {
+        maapetit_maa::scrub_cloaked_child_env(&mut command);
         if let Ok(binaries) = maapetit_maa::get_maafw_dir() {
             if binaries.is_dir() {
                 command.env("APP_NATIVE_DIR", binaries);

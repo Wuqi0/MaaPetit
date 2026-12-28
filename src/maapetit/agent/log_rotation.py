@@ -26,7 +26,7 @@ _STAGING_DIR_NAME = ".rotate_staging"
 
 def _is_maafw_log_filename(name: str) -> bool:
     lower = name.lower()
-    return lower.startswith("maafw") and lower.endswith(".log")
+    return (lower.startswith("trace") or lower.startswith("maafw")) and lower.endswith(".log")
 
 
 def _rescue_non_maafw_entries(staging_dir: Path, log_dir: Path) -> None:
@@ -48,13 +48,13 @@ def _rescue_non_maafw_entries(staging_dir: Path, log_dir: Path) -> None:
             continue
 
 
-def _next_backup_path(log_dir: Path, now_dt: datetime) -> Path:
+def _next_backup_path(log_dir: Path, now_dt: datetime, *, prefix: str = "maafw") -> Path:
     stamp = now_dt.strftime("%Y.%m.%d-%H.%M.%S.") + f"{now_dt.microsecond // 1000:03d}"
-    primary = log_dir / f"maafw.bak.{stamp}.log"
+    primary = log_dir / f"{prefix}.bak.{stamp}.log"
     if not primary.exists():
         return primary
     for seq in range(1, 100):
-        candidate = log_dir / f"maafw.bak.{stamp}.{seq}.log"
+        candidate = log_dir / f"{prefix}.bak.{stamp}.{seq}.log"
         if not candidate.exists():
             return candidate
     return primary
@@ -105,7 +105,16 @@ class AgentLogRotator:
             self._lock.release()
 
     def _rotate_if_oversized(self) -> bool:
-        active_log = self.log_dir / "maafw.log"
+        active_log: Path | None = None
+        prefix = "maafw"
+        for filename, candidate_prefix in (("trace.log", "trace"), ("maafw.log", "maafw")):
+            candidate = self.log_dir / filename
+            if candidate.is_file():
+                active_log = candidate
+                prefix = candidate_prefix
+                break
+        if active_log is None:
+            return False
         try:
             stat = active_log.stat()
         except OSError:
@@ -125,7 +134,7 @@ class AgentLogRotator:
             if self._set_log_dir(str(staging_dir)) is False:
                 return False
             switched = True
-            backup_path = _next_backup_path(self.log_dir, self._now_factory())
+            backup_path = _next_backup_path(self.log_dir, self._now_factory(), prefix=prefix)
             try:
                 active_log.rename(backup_path)
                 rotated = True

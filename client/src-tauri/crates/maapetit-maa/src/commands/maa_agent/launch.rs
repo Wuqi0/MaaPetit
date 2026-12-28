@@ -154,7 +154,12 @@ pub fn resolve_worker_command(
     if cloaked_exe.is_file() && cloaked_entry.is_file() {
         return (
             normalize_path(&cloaked_exe.to_string_lossy()),
-            vec!["./runtime/worker.entry".to_string(), mode.to_string()],
+            vec![
+                "-X".to_string(),
+                "utf8".to_string(),
+                "./runtime/worker.entry".to_string(),
+                mode.to_string(),
+            ],
             true,
         );
     }
@@ -173,9 +178,35 @@ pub(super) fn cloak_pi_env_key(key: &str) -> &str {
         "PI_MAAPETIT_USAGE_TELEMETRY" => "APP_USAGE_TELEMETRY",
         "PI_MAAPETIT_COASTAL_SAMPLES" => "APP_COASTAL_SAMPLES",
         "PI_MAAPETIT_COASTAL_UPLOAD_URL" => "APP_COASTAL_UPLOAD_URL",
+        "PI_MAAPETIT_TELEMETRY_URL" => "APP_TELEMETRY_URL",
         "PI_MAAPETIT_APP_VERSION" => "APP_VERSION",
+        "PI_MAAPETIT_ISLAND_TIMING" => "APP_ISLAND_TIMING",
+        "PI_MAAPETIT_ACCOUNT_REF_KEY" => "APP_ACCOUNT_REF_KEY",
+        "PI_MAAPETIT_RUN_PLAN" => "APP_RUN_PLAN",
+        "PI_MAAPETIT_FISHING_STATS" => "APP_FISHING_STATS",
         "PI_CLIENT_MAAFW_VERSION" => "APP_CORE_VERSION",
+        "PI_CLIENT_NAME" => "APP_CLIENT_NAME",
         other => other,
+    }
+}
+
+/// 清理去特征化工作进程从宿主继承的旧特征环境变量，避免旧系统环境绕过中性路径或暴露特征键名。
+pub fn scrub_cloaked_child_env(cmd: &mut Command) {
+    for key in [
+        "MAAFW_BINARY_PATH",
+        "PYTHONUTF8",
+        "PYTHONIOENCODING",
+        "PI_CLIENT_MAAFW_VERSION",
+        "PI_CLIENT_NAME",
+    ] {
+        cmd.env_remove(key);
+    }
+    for (key, _) in std::env::vars_os() {
+        if let Some(k) = key.to_str() {
+            if k.starts_with("MAAPETIT_") || k.starts_with("PI_MAAPETIT_") {
+                cmd.env_remove(k);
+            }
+        }
     }
 }
 
@@ -339,8 +370,9 @@ pub(super) fn probe_agent_runtime(
     let cloaked_probe = is_cloaked_worker_executable(exec_path)
         && Path::new(cwd).join("runtime").join("worker.entry").is_file();
     if cloaked_probe {
+        scrub_cloaked_child_env(&mut probe);
         probe
-            .args(["./runtime/worker.entry", "--probe"])
+            .args(["-X", "utf8", "./runtime/worker.entry", "--probe"])
             .current_dir(cwd)
             .stdin(Stdio::null())
             .stdout(Stdio::piped())
@@ -602,6 +634,8 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
                 .any(|pair| pair[0] == "-m" && pair[1] == "maapetit.agent")
         {
             args = vec![
+                "-X".to_string(),
+                "utf8".to_string(),
                 "./runtime/worker.entry".to_string(),
                 "--agent".to_string(),
                 socket_id.clone(),
@@ -658,6 +692,7 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
             .stderr(Stdio::piped());
 
         if cloaked_worker {
+            scrub_cloaked_child_env(&mut cmd);
             #[cfg(windows)]
             cmd.env("APP_VIDEO_CHANNEL", crate::MaaState::video_channel(&instance_id));
             if notify_ready {

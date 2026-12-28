@@ -28,6 +28,9 @@ if not os.environ.get("APP_NATIVE_DIR") and not os.environ.get("MAAFW_BINARY_PAT
                 os.environ["MAAFW_BINARY_PATH"] = str(native_dir)
             break
 
+if os.environ.get("APP_NATIVE_DIR"):
+    os.environ.pop("MAAFW_BINARY_PATH", None)
+
 from maa.agent.agent_server import AgentServer
 from maa.tasker import Tasker
 

@@ -789,13 +789,20 @@ def _cleanup_polluted_new_catches_file_locked(
     return cleaned
 
 
+def _fishing_stats_disabled() -> bool:
+    val = os.environ.get("APP_FISHING_STATS")
+    if val is None:
+        val = os.environ.get("PI_MAAPETIT_FISHING_STATS")
+    return val == "0"
+
+
 def cleanup_polluted_new_catches_ledger(
     account_key: str = "default",
     *,
     root: Path | None = None,
 ) -> int:
     """Safely clean legacy v0.2.6-beta.1 polluted `new_catches` once with pre-mutation backup."""
-    if os.environ.get("PI_MAAPETIT_FISHING_STATS") == "0":
+    if _fishing_stats_disabled():
         return 0
     path = stats_path(root, account_key)
     if not path.is_file():
@@ -806,7 +813,7 @@ def cleanup_polluted_new_catches_ledger(
 
 def cleanup_all_polluted_new_catches_ledgers(*, root: Path | None = None) -> dict[str, int]:
     """Run the one-time backup-safe `#268` cleanup across all local fishing stats ledgers."""
-    if os.environ.get("PI_MAAPETIT_FISHING_STATS") == "0":
+    if _fishing_stats_disabled():
         return {}
     base = stats_dir(root)
     results: dict[str, int] = {}
@@ -1003,7 +1010,7 @@ def _migrate_legacy_default_locked(
 
 def migrate_legacy_default_ledger(account_key: str, *, root: Path | None = None) -> bool:
     """Safely migrate legacy `default.json` once into the first recognized UID ledger."""
-    if os.environ.get("PI_MAAPETIT_FISHING_STATS") == "0":
+    if _fishing_stats_disabled():
         return False
     normalized = normalize_account_key(account_key)
     if not normalized.startswith("CN:"):
@@ -1058,7 +1065,7 @@ def upsert_fishing_session(
     _revision_floor: int = 0,
 ) -> bool:
     """Atomically upsert one fishing session entry and recompute day & lifetime summaries."""
-    if os.environ.get("PI_MAAPETIT_FISHING_STATS") == "0":
+    if _fishing_stats_disabled():
         return False
 
     normalized_account_key = normalize_account_key(account_key)
