@@ -11,6 +11,7 @@ import {
 } from '@/services/contentResolver';
 import { getInterfaceLangKey } from '@/i18n';
 import { isTauri, loggers } from '@/utils';
+import { toDisplayName } from '@/utils/displayName';
 import { DialogFrame } from '@/components/ui/DialogFrame';
 
 type WelcomeContentState =
@@ -54,8 +55,9 @@ function useWelcomeContent() {
   const welcome = projectInterface?.welcome;
   const langKey = getInterfaceLangKey(language);
   const translations = interfaceTranslations[langKey];
-  const title =
-    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'Welcome';
+  const title = toDisplayName(
+    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'Welcome',
+  );
 
   const [content, setContent] = useState<WelcomeContentState>(() =>
     welcome ? { status: 'loading', html: '', hash: '' } : { status: 'empty', html: '', hash: '' },

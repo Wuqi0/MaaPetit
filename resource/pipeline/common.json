@@ -15,7 +15,7 @@
     "action": "Custom",
     "custom_action": "LogMessageAction",
     "custom_action_param": {
-      "message": "MaaPetit ready"
+      "message": "DeskHelper ready"
     }
   },
   "MaaPetit_Daily_OCR": {

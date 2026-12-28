@@ -18,6 +18,7 @@ import { decryptPasswordOptionValues } from '@/utils/passwordOptionValues';
 import { migrateAutoCookTask } from '@/utils/autoCookMigration';
 import { normalizeLegacyTaskName } from '@/utils/startGameTask';
 import { cacheTaskEnabledForController } from '@/utils/taskControllerCache';
+import { APP_DISPLAY_NAME, toDisplayName } from '@/utils/displayName';
 import { toast } from 'sonner';
 
 const PROTOCOL_SEGMENT = 'tab-sharing';
@@ -340,7 +341,8 @@ export async function buildTabConfigExportText(
   const tabNameEncoded = encodeURIComponent(instance.name);
 
   const dataLine = `${projectName}://${PROTOCOL_SEGMENT}/${CURRENT_VERSION}/${tabNameEncoded}/${base64}`;
-  const hintLine = hint ?? `[MXU] ${projectName} · ${instance.name}`;
+  const displayProject = toDisplayName(projectName);
+  const hintLine = hint ?? `[${APP_DISPLAY_NAME}] ${displayProject} · ${instance.name}`;
   return footer ? `${hintLine}\n${dataLine}\n${footer}` : `${hintLine}\n${dataLine}`;
 }
 
@@ -382,7 +384,7 @@ export async function exportTabConfigToFile(
   allOptions?: Record<string, OptionDefinition>,
 ): Promise<boolean> {
   const content = await buildTabConfigExportText(instance, projectName, hint, footer, allOptions);
-  const fileName = `${sanitizeFileName(projectName)}-${sanitizeFileName(instance.name)}.txt`;
+  const fileName = `${sanitizeFileName(toDisplayName(projectName))}-${sanitizeFileName(instance.name)}.txt`;
 
   if (isTauri()) {
     const { save } = await import('@tauri-apps/plugin-dialog');

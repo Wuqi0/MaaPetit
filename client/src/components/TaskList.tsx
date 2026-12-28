@@ -33,6 +33,7 @@ import {
   FileText,
 } from 'lucide-react';
 import { useAppStore } from '@/stores/appStore';
+import { toDisplayName } from '@/utils/displayName';
 import { useShallow } from 'zustand/react/shallow';
 import { isTaskAvailable } from '@/utils/developerTasks';
 import { TaskItem } from './TaskItem';
@@ -230,7 +231,7 @@ function useImportConfigActions(instanceId: string) {
       if (errorType === 'project_mismatch') {
         toast.error(t('preset.importProjectMismatch'));
       } else if (errorType === 'unsupported_version') {
-        toast.error(t('preset.importVersionUnsupported', { projectName }));
+        toast.error(t('preset.importVersionUnsupported', { projectName: toDisplayName(projectName) }));
       } else {
         toast.error(t('preset.importFailed'));
       }
@@ -562,10 +563,13 @@ export function TaskList({
       const hasExpandedTasks = tasks.some((t) => t.expanded);
       const hasTasks = tasks.length > 0;
       const projectName = projectInterface?.name;
-      const exportHint = projectName
-        ? t('preset.exportShareHint', { projectName, tabName: instance.name })
+      const displayProjectName = projectName ? toDisplayName(projectName) : '';
+      const exportHint = displayProjectName
+        ? t('preset.exportShareHint', { projectName: displayProjectName, tabName: instance.name })
         : '';
-      const exportFooter = projectName ? t('preset.exportShareFooter', { projectName }) : '';
+      const exportFooter = displayProjectName
+        ? t('preset.exportShareFooter', { projectName: displayProjectName })
+        : '';
       const exportOptions = projectInterface?.option;
 
       const menuItems: MenuItem[] = [

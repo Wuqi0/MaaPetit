@@ -48,7 +48,7 @@ impl PublicExport {
         let path = loop {
             let serial = SEQUENCE.fetch_add(1, Ordering::Relaxed);
             let path =
-                std::env::temp_dir().join(format!("mxu-export-{}-{serial}", std::process::id()));
+                std::env::temp_dir().join(format!("dh-export-{}-{serial}", std::process::id()));
             match fs::create_dir(&path) {
                 Ok(()) => break path,
                 Err(e) if e.kind() == io::ErrorKind::AlreadyExists => continue,

@@ -36,6 +36,7 @@ import { useDropdownPosition } from '@/components/ui/SelectDropdown';
 import { useMenuNavigation } from '@/components/ui/useMenuNavigation';
 import { GAME_ICONS } from '@/assets/gameIcons';
 import { useAppStore } from '@/stores/appStore';
+import { toDisplayName } from '@/utils/displayName';
 import {
   isBackgroundModeEnabled,
   isTaskBackgroundAllowed,
@@ -592,7 +593,7 @@ export function DesktopMainWorkspace() {
       if (errorType === 'project_mismatch') {
         toast.error(t('preset.importProjectMismatch'));
       } else if (errorType === 'unsupported_version') {
-        toast.error(t('preset.importVersionUnsupported', { projectName }));
+        toast.error(t('preset.importVersionUnsupported', { projectName: toDisplayName(projectName) }));
       } else {
         toast.error(t('preset.importFailed', '导入配置失败，请检查内容格式'));
       }
@@ -638,11 +639,12 @@ export function DesktopMainWorkspace() {
     (inst: (typeof instances)[number]) => {
       const projectName = projectInterface?.name;
       if (!projectName || inst.selectedTasks.length === 0) return;
+      const displayProject = toDisplayName(projectName);
       exportWithToast(
         inst,
         projectName,
-        t('preset.exportShareHint', { projectName, tabName: inst.name }),
-        t('preset.exportShareFooter', { projectName }),
+        t('preset.exportShareHint', { projectName: displayProject, tabName: inst.name }),
+        t('preset.exportShareFooter', { projectName: displayProject }),
         {
           success: t('preset.exportSuccess'),
           failed: t('preset.exportFailed'),
@@ -657,11 +659,12 @@ export function DesktopMainWorkspace() {
     (inst: (typeof instances)[number]) => {
       const projectName = projectInterface?.name;
       if (!projectName || inst.selectedTasks.length === 0) return;
+      const displayProject = toDisplayName(projectName);
       exportFileWithToast(
         inst,
         projectName,
-        t('preset.exportShareHint', { projectName, tabName: inst.name }),
-        t('preset.exportShareFooter', { projectName }),
+        t('preset.exportShareHint', { projectName: displayProject, tabName: inst.name }),
+        t('preset.exportShareFooter', { projectName: displayProject }),
         {
           success: t('preset.exportFileSuccess'),
           failed: t('preset.exportFileFailed'),

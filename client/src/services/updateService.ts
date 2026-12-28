@@ -248,8 +248,8 @@ async function buildUserAgent(): Promise<string> {
     platformInfo = 'X11; Linux x86_64';
   }
 
-  // 格式: DeskHelper/版本号 (平台信息) Tauri/2.0
-  return `DeskHelper/${version} (${platformInfo}; ${arch}) Tauri/2.0`;
+  // 格式: DeskHelper/版本号 (平台信息) Desktop
+  return `DeskHelper/${version} (${platformInfo}; ${arch}) Desktop`;
 }
 
 export interface CheckUpdateOptions {

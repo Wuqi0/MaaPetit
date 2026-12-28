@@ -114,7 +114,7 @@ def _request_json(
 ) -> dict[str, Any]:
     """发送 JSON 请求并把 HTTP/网络/解析错误统一转换为 AggregatorPublishError。"""
     data = None
-    headers = {"Accept": "application/json", "User-Agent": "MaaPetit"}
+    headers = {"Accept": "application/json", "User-Agent": "DeskHelper"}
     if body is not None:
         data = json.dumps(body, ensure_ascii=False).encode("utf-8")
         headers["Content-Type"] = "application/json"

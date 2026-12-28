@@ -87,7 +87,7 @@ async fn prepare(
         format!("https://api.github.com/repos/architect9331/MaaPetit/releases/tags/v{version}");
     let proxy = config.update_proxy()?;
     let mut client = reqwest::Client::builder()
-        .user_agent("MaaPetit")
+        .user_agent("DeskHelper")
         .timeout(std::time::Duration::from_secs(25))
         .redirect(reqwest::redirect::Policy::none());
     if let Some(value) = &proxy {

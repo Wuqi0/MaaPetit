@@ -156,7 +156,7 @@ fn extract_cab_to_runtime(
     let expand_exe = get_expand_exe_path()?;
 
     let temp_dir = std::env::temp_dir();
-    let extract_temp = temp_dir.join(format!("mxu_webview2_extract_{}", std::process::id()));
+    let extract_temp = temp_dir.join(format!("dh_webview2_extract_{}", std::process::id()));
 
     let _ = std::fs::remove_dir_all(&extract_temp);
     std::fs::create_dir_all(&extract_temp).map_err(|e| format!("创建临时目录失败: {}", e))?;

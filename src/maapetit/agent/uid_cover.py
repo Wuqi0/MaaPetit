@@ -18,7 +18,7 @@ import numpy as np
 from maapetit.agent.img_types import Frame
 
 # The window class that `uid_mask.rs` registers.
-COVER_CLASS = "MaaPetitUidMask"
+COVER_CLASS = "DeskHelperUidMask"
 _PER_MONITOR_AWARE_V2 = -4
 _PW_CLIENTONLY = 0x1
 _PW_RENDERFULLCONTENT = 0x2

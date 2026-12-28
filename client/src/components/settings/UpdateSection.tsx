@@ -33,6 +33,7 @@ import { createProxySettings } from '@/services/proxyService';
 import { resolveI18nText } from '@/services/contentResolver';
 import { getInterfaceLangKey } from '@/i18n';
 import { detectPlatform, isTauri } from '@/utils/paths';
+import { APP_DISPLAY_NAME, toDisplayName } from '@/utils/displayName';
 import { InstallErrorAlert, ReleaseNotes, DownloadProgressBar } from '../UpdateInfoCard';
 import {
   installMacUpdate, cancelMacUpdate, retryUpdateWithCdk, switchUpdateChannel,
@@ -130,8 +131,9 @@ export function UpdateSection({ mode = 'full' }: { mode?: 'full' | 'update' | 'n
   const langKey = getInterfaceLangKey(language);
   const translations = interfaceTranslations[langKey];
 
-  const projectName =
-    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || 'MXU';
+  const projectName = toDisplayName(
+    resolveI18nText(projectInterface?.label, translations) || projectInterface?.name || APP_DISPLAY_NAME,
+  );
   const hasMirrorChyan = !!projectInterface?.mirrorchyan_rid;
   const isDesktop = isTauri();
   const cdkConfigured = credentialStatus?.cdkConfigured ?? mirrorChyanSettings.cdkConfigured ?? false;

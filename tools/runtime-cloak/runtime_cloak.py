@@ -1108,6 +1108,9 @@ def _refresh_native_integrity(native_dir: Path) -> None:
     if not integrity_path.is_file():
         return
     data = json.loads(integrity_path.read_text(encoding="utf-8"))
+    for key in list(data.keys()):
+        if key.endswith("_version") and key not in ("schema_version", "core_version"):
+            data["core_version"] = data.pop(key)
     files = {
         path.relative_to(native_dir).as_posix(): {"size": path.stat().st_size, "sha256": _sha256(path)}
         for path in sorted(native_dir.rglob("*.dll"))
@@ -1149,7 +1152,9 @@ def _discover_runtime_dlls(runtime_dir: Path, config: CloakConfig) -> dict[str, 
 
 
 def _version_info_overrides(path: Path, cfg: CloakConfig) -> dict[str, str]:
-    is_exe = path.suffix.lower() == ".exe"
+    suffix = path.suffix.lower()
+    is_exe = suffix == ".exe"
+    is_pyd = suffix == ".pyd"
     return {
         "FileDescription": cfg.exe_description if is_exe else cfg.dll_description,
         "ProductName": cfg.product_name,
@@ -1158,8 +1163,8 @@ def _version_info_overrides(path: Path, cfg: CloakConfig) -> dict[str, str]:
         "Comments": "",
         "FileVersion": "1.0.0",
         "ProductVersion": "1.0.0",
-        "OriginalFilename": path.name,
-        "InternalName": path.stem,
+        "OriginalFilename": "" if is_pyd else path.name,
+        "InternalName": "" if is_pyd else path.stem,
     }
 
 
@@ -1233,14 +1238,19 @@ def apply_cloak(
                     runtime_pe_patches += patch_pe_dll_names(binary, runtime_dll_map)
 
         if cfg.scrub_version_info:
-            for candidate in (
-                dst_exe,
-                *(dst_runtime / new_dll for new_dll in runtime_dll_map.values()),
-            ):
-                if candidate.is_file() and not candidate.is_symlink():
-                    version_info_patches += scrub_pe_version_info(
-                        candidate, _version_info_overrides(candidate, cfg)
-                    )
+            for candidate in sorted(dst_runtime.rglob("*")):
+                if (
+                    candidate.is_file()
+                    and not candidate.is_symlink()
+                    and candidate.suffix.lower() in _PE_SUFFIXES
+                    and not _is_excluded_dll(candidate.name, cfg.exclude_dlls)
+                ):
+                    try:
+                        version_info_patches += scrub_pe_version_info(
+                            candidate, _version_info_overrides(candidate, cfg)
+                        )
+                    except ValueError:
+                        continue
 
         entry_path = dst_runtime / cfg.entry_script
         entry_path.write_text(_render_worker_entry(cfg, worker_modes or {}), encoding="utf-8")
@@ -1432,18 +1442,24 @@ def verify_cloaked_runtime(
         forbidden_tokens.extend(stem.lower() for stem in original_stems if len(stem) >= 3)
     forbidden_tuple = tuple(dict.fromkeys(forbidden_tokens))
 
-    # Audit PE VS_VERSION_INFO strings on worker executable and non-excluded cloaked DLLs
+    # Audit PE VS_VERSION_INFO strings on all non-excluded executables, DLLs, and PYDs
     if cfg.scrub_version_info and forbidden_tuple:
         pe_targets: list[Path] = []
-        if worker_exe.is_file():
-            pe_targets.append(worker_exe)
-        for dll_dir in (root / cfg.target_runtime, native_dir):
-            if dll_dir.is_dir():
-                for dll in sorted(dll_dir.glob("*.dll")):
-                    if dll.is_file() and not dll.is_symlink() and not _is_excluded_dll(dll.name, cfg.exclude_dlls):
-                        pe_targets.append(dll)
+        for scan_dir in (root / cfg.target_runtime, native_dir):
+            if scan_dir.is_dir():
+                for binary in sorted(scan_dir.rglob("*")):
+                    if (
+                        binary.is_file()
+                        and not binary.is_symlink()
+                        and binary.suffix.lower() in _PE_SUFFIXES
+                        and not _is_excluded_dll(binary.name, cfg.exclude_dlls)
+                    ):
+                        pe_targets.append(binary)
         for binary in pe_targets:
-            ver_info = read_pe_version_info(binary)
+            try:
+                ver_info = read_pe_version_info(binary)
+            except ValueError:
+                continue
             for field_name, field_val in ver_info.items():
                 lower_val = field_val.lower()
                 hits = [tok for tok in forbidden_tuple if tok in lower_val]

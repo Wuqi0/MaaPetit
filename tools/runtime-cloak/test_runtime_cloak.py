@@ -156,6 +156,10 @@ class StandaloneRuntimeCloakTests(unittest.TestCase):
                 self.assertNotIn("python", joined, f"VersionInfo still leaked python: {info_map}")
             self.assertEqual(ver_exe.get("OriginalFilename"), "worker.exe")
             self.assertEqual(ver_core.get("OriginalFilename"), "rt_core.dll")
+            for pyd in sorted((stage / "runtime" / "DLLs").glob("*.pyd")):
+                ver_pyd = runtime_cloak.read_pe_version_info(pyd)
+                joined_pyd = " ".join(ver_pyd.values()).lower()
+                self.assertNotIn("python", joined_pyd, f"PYD VersionInfo leaked python in {pyd.name}: {ver_pyd}")
 
             (stage / "runtime" / "rt_core._pth").write_text(
                 f"stdlib.dat\n.\nDLLs\n{src_py / 'Lib'}\n",

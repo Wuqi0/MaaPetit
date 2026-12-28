@@ -19,6 +19,7 @@ import {
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { resolveThemeMode } from '@/themes';
+import { toDisplayName } from '@/utils/displayName';
 import {
   Plus,
   X,
@@ -342,9 +343,14 @@ export function TabBar() {
       const isLast = instanceIndex === instances.length - 1;
       const inst = instances.find((i) => i.id === instanceId);
       const projectName = projectInterface?.name;
+      const displayProject = projectName ? toDisplayName(projectName) : '';
       const exportHint =
-        inst && projectName ? t('preset.exportShareHint', { projectName, tabName: inst.name }) : '';
-      const exportFooter = projectName ? t('preset.exportShareFooter', { projectName }) : '';
+        inst && displayProject
+          ? t('preset.exportShareHint', { projectName: displayProject, tabName: inst.name })
+          : '';
+      const exportFooter = displayProject
+        ? t('preset.exportShareFooter', { projectName: displayProject })
+        : '';
 
       const menuItems: MenuItem[] = [
         {

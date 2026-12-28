@@ -57,11 +57,11 @@ fn get_cli_help_text() -> String {
                 .map(|name| name.to_string_lossy().into_owned())
         })
         .filter(|name| !name.is_empty())
-        .unwrap_or_else(|| "mxu".to_string());
+        .unwrap_or_else(|| "deskhelper".to_string());
 
     format!(
         "\
-MXU 命令行参数
+DeskHelper 命令行参数
 
 用法:
   {exe_name} [参数]
@@ -72,7 +72,7 @@ MXU 命令行参数
 
   --autostart
       以开机自启动模式运行，并触发自动执行逻辑
-      通常由 MXU 创建的系统自启动任务自动传入
+      通常由 DeskHelper 创建的系统自启动任务自动传入
 
   -i, --instance <实例名>
       指定自动执行时使用的实例名

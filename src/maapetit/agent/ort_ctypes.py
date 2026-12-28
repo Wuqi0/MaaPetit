@@ -332,7 +332,7 @@ class _OrtRuntime:
 
             # Create process-wide OrtEnv, default allocator, and CPU memory info.
             env_ptr = ctypes.c_void_p(0)
-            self.check_status(self.CreateEnv(_ORT_LOGGING_LEVEL_ERROR, b"MaaPetit", ctypes.byref(env_ptr)))
+            self.check_status(self.CreateEnv(_ORT_LOGGING_LEVEL_ERROR, b"CoreRuntime", ctypes.byref(env_ptr)))
             self.env = env_ptr
 
             alloc_ptr = ctypes.c_void_p(0)

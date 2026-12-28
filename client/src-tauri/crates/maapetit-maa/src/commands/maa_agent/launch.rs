@@ -192,18 +192,14 @@ pub(super) fn cloak_pi_env_key(key: &str) -> &str {
 
 /// 清理去特征化工作进程从宿主继承的旧特征环境变量，避免旧系统环境绕过中性路径或暴露特征键名。
 pub fn scrub_cloaked_child_env(cmd: &mut Command) {
-    for key in [
-        "MAAFW_BINARY_PATH",
-        "PYTHONUTF8",
-        "PYTHONIOENCODING",
-        "PI_CLIENT_MAAFW_VERSION",
-        "PI_CLIENT_NAME",
-    ] {
-        cmd.env_remove(key);
-    }
     for (key, _) in std::env::vars_os() {
         if let Some(k) = key.to_str() {
-            if k.starts_with("MAAPETIT_") || k.starts_with("PI_MAAPETIT_") {
+            let upper = k.to_ascii_uppercase();
+            if upper.starts_with("PYTHON")
+                || upper.starts_with("MAAFW_")
+                || upper.starts_with("MAAPETIT_")
+                || upper.starts_with("PI_")
+            {
                 cmd.env_remove(k);
             }
         }
@@ -414,12 +410,12 @@ pub(super) fn probe_agent_runtime(
                     }
                     let timeout_msg = if cfg!(windows) {
                         format!(
-                            "内置 Python 自检超时（{} 秒无响应），可能被安全软件拦截",
+                            "内置运行环境自检超时（{} 秒无响应），可能被安全软件拦截",
                             AGENT_RUNTIME_PROBE_TIMEOUT.as_secs()
                         )
                     } else {
                         format!(
-                            "Python 解释器自检超时（{} 秒无响应）",
+                            "工作进程运行时自检超时（{} 秒无响应）",
                             AGENT_RUNTIME_PROBE_TIMEOUT.as_secs()
                         )
                     };
@@ -432,7 +428,7 @@ pub(super) fn probe_agent_runtime(
                 let _ = child.wait();
                 let _ = stdout_reader.join();
                 let _ = stderr_reader.join();
-                return Err(format!("Python 解释器自检失败：{}", err));
+                return Err(format!("内置运行环境自检失败：{}", err));
             }
         }
     };
@@ -514,20 +510,16 @@ pub(super) fn classify_runtime_probe(
         };
         return Err(match exit_code {
             Some(code) => format!(
-                "Python 解释器无法启动（退出码 {}，十六进制 0x{:08X}）：{}",
+                "内置运行环境无法启动（退出码 {}，十六进制 0x{:08X}）：{}",
                 code, code as u32, hint
             ),
-            None => format!("Python 解释器无法启动且没有任何输出：{}", hint),
+            None => format!("内置运行环境无法启动且没有任何输出：{}", hint),
         });
     }
 
     if !success {
         let detail = summarize_probe_stderr(stderr, stdout);
-        let label = if cfg!(windows) {
-            "内置 Python 运行时自检失败"
-        } else {
-            "Python 解释器自检失败"
-        };
+        let label = "内置运行环境自检失败";
         return Err(format!(
             "{}（退出码 {}）：{}",
             label,
@@ -598,7 +590,7 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
         let mut client = std::panic::catch_unwind(std::panic::AssertUnwindSafe(create_client))
             .map_err(|_| {
                 format!(
-                    "启动任务失败：Agent 客户端不可用，请确认 MaaFramework 动态库（libMaaAgentClient）及其依赖完整（agent #{}）。",
+                    "启动任务失败：核心工作客户端不可用，请确认核心组件及运行环境文件完整（agent #{}）。",
                     agent_index
                 )
             })??;
@@ -653,7 +645,7 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
                 let guidance = if cfg!(windows) {
                     "请重新解压完整安装包（不要用增量包覆盖），并确认安全软件没有隔离运行环境目录。"
                 } else {
-                    "请确认 child_exec 指向可执行的 Python 解释器，且已安装 agent 所需的 Python 依赖。"
+                    "请确认 child_exec 指向可执行的工作进程运行时，且已安装所需运行依赖。"
                 };
                 return Err(format!("启动任务失败：{}。{}", detail, guidance));
             }

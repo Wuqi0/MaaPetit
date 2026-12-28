@@ -259,7 +259,7 @@ def _post_event(url: str, body: bytes, version: str, client_id: str) -> None:
                 "Content-Type": "application/json",
                 "X-Telemetry-Version": version[:_MAX_VERSION_LEN],
                 "X-Telemetry-Client": client_id[:12],
-                "User-Agent": f"MaaPetit/{version or '0.0.0'}",
+                "User-Agent": f"DeskHelper/{version or '0.0.0'}",
             },
         )
         with urllib.request.urlopen(req, timeout=UPLOAD_TIMEOUT_SEC) as resp:

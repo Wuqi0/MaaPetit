@@ -572,7 +572,7 @@ def _upload_masked_frame(
                 "X-Sample-Lighting": lighting,
                 "X-Sample-Version": version[:32],
                 "X-Sample-Client": client_id,
-                "User-Agent": f"MaaPetit/{version or '0.0.0'}",
+                "User-Agent": f"DeskHelper/{version or '0.0.0'}",
             },
         )
         with urllib.request.urlopen(req, timeout=UPLOAD_TIMEOUT_SEC) as resp:

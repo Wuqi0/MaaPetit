@@ -259,7 +259,7 @@ def fetch_remote_redeem_catalog(
         url,
         headers={
             "Accept": "application/json",
-            "User-Agent": "MaaPetit/redeem-codes",
+            "User-Agent": "DeskHelper/redeem-codes",
         },
         method="GET",
     )
