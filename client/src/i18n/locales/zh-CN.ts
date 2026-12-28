@@ -1692,7 +1692,7 @@ export default {
     collapse: '折叠上方面板',
     scrollToLogs: '查看日志',
     freeOpenSourceNotice:
-      '【免费开源声明】DeskHelper 完全免费开源，官方从未在闲鱼/淘宝等任何平台售卖，如您是付费购买请立即申请退款并举报商家！官方仓库：https://github.com/architect9331/MaaPetit · 官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '【免费开源声明】DeskHelper 完全免费开源，请勿通过任何付费渠道购买。',
     // 日志消息
     messages: {
       // 连接消息

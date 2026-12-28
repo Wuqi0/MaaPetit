@@ -1706,7 +1706,7 @@ export default {
     collapse: '상단 패널 접기',
     scrollToLogs: '로그 보기',
     freeOpenSourceNotice:
-      '[무료 오픈소스 안내] DeskHelper은 100% 무료 오픈소스 도구이며 공식적으로 판매하지 않습니다. 유료로 구매하셨다면 즉시 환불을 신청하고 판매자를 신고하세요! 공식 저장소: https://github.com/architect9331/MaaPetit · 공식 QQ 그룹: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '[무료 오픈소스 안내] DeskHelper는 100% 무료 오픈소스 도구입니다. 유료 판매에 주의하세요.',
     // 로그 메시지
     messages: {
       // 연결 메시지

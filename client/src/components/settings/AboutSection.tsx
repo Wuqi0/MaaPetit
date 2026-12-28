@@ -267,30 +267,10 @@ export function AboutSection() {
         </button>
       </div>
 
-      {/* 免费开源防骗声明（统一 1px 细边框，禁左侧 4px 粗彩条） */}
+      {/* 免费开源声明 */}
       <div hidden={!show('about.freeNoticeTitle')} className="rounded-md border border-error/25 bg-error/6 px-4 py-3.5 space-y-1.5">
         <div className="text-sm font-bold text-error">{t('about.freeNoticeTitle')}</div>
         <p className="text-reading leading-5 text-text-primary">{t('about.freeNoticeBody')}</p>
-        <p className="text-xs leading-5 text-text-secondary">
-          {t('about.freeNoticeChannels')}{' '}
-          <a
-            href={officialRepositoryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(event) => {
-              if (isTauri()) {
-                event.preventDefault();
-                void openUrl(officialRepositoryUrl).catch((error) => {
-                  loggers.ui.error('打开项目仓库失败:', error);
-                });
-              }
-            }}
-            className="font-mono text-accent hover:underline break-all"
-          >
-            {officialRepositoryUrl}
-          </a>
-        </p>
-        <p className="text-xs leading-5 text-text-muted">{t('about.freeNoticeMirrorNote')}</p>
       </div>
 
       {/* 联系方式与许可证（上下两行左对齐） */}

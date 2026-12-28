@@ -145,11 +145,16 @@ fn integrity(directory: &Path) -> Value {
             Err(error) => unreadable.push(json!({"file": name, "error": error.to_string()})),
         }
     }
+    let core_version = manifest
+        .get("core_version")
+        .or_else(|| manifest.get("maafw_version"))
+        .cloned()
+        .unwrap_or(serde_json::Value::Null);
     json!({
         "status": if missing.is_empty() && mismatched.is_empty() && unreadable.is_empty() {
             "verified"
         } else { "failed" },
-        "maafw_version": manifest["maafw_version"], "checked_files": files.len(),
+        "core_version": core_version, "checked_files": files.len(),
         "missing": missing, "mismatched": mismatched, "unreadable": unreadable,
     })
 }

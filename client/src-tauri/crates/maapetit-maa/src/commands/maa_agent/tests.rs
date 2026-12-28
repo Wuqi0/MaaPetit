@@ -415,8 +415,16 @@ fn cloaked_worker_detection_and_env_key_mapping() {
     assert_eq!(cloak_pi_env_key("PI_CLIENT_NAME"), "APP_CLIENT_NAME");
     assert_eq!(
         cloak_pi_env_key("PI_INTERFACE_VERSION"),
-        "PI_INTERFACE_VERSION"
+        "APP_INTERFACE_VERSION"
     );
+    assert_eq!(cloak_pi_env_key("PI_CLIENT_VERSION"), "APP_CLIENT_VERSION");
+    assert_eq!(
+        cloak_pi_env_key("PI_CLIENT_LANGUAGE"),
+        "APP_CLIENT_LANGUAGE"
+    );
+    assert_eq!(cloak_pi_env_key("PI_CONTROLLER"), "APP_CONTROLLER");
+    assert_eq!(cloak_pi_env_key("PI_RESOURCE"), "APP_RESOURCE");
+    assert_eq!(cloak_pi_env_key("PI_VERSION"), "APP_PROJECT_VERSION");
 }
 
 #[test]

@@ -1587,7 +1587,7 @@ export default {
     collapse: 'Thu gọn các bảng phía trên',
     scrollToLogs: 'Xem nhật ký',
     freeOpenSourceNotice:
-      '[Thông báo miễn phí & mã nguồn mở] DeskHelper hoàn toàn miễn phí, mã nguồn mở và không bao giờ được tác giả bán. Nếu bạn đã trả tiền để có nó, hãy yêu cầu hoàn tiền và báo cáo người bán ngay lập tức! Repo: https://github.com/architect9331/MaaPetit · Nhóm QQ chính thức: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '[Thông báo miễn phí & mã nguồn mở] DeskHelper hoàn toàn miễn phí và mã nguồn mở.',
     // Log messages
     messages: {
       // Connection messages

@@ -171,7 +171,7 @@ pub fn resolve_worker_command(
     )
 }
 
-/// 将含项目/框架特征的 `PI_*` 环境变量键名映射为中性 `APP_*` 键名（仅用于去特征化工作进程）。
+/// 将 `PI_*` 环境变量键名映射为中性 `APP_*` 键名（仅用于去特征化工作进程）。
 pub(super) fn cloak_pi_env_key(key: &str) -> &str {
     match key {
         "PI_MAAPETIT_DEV_MODE" => "APP_DEV_MODE",
@@ -186,6 +186,12 @@ pub(super) fn cloak_pi_env_key(key: &str) -> &str {
         "PI_MAAPETIT_FISHING_STATS" => "APP_FISHING_STATS",
         "PI_CLIENT_MAAFW_VERSION" => "APP_CORE_VERSION",
         "PI_CLIENT_NAME" => "APP_CLIENT_NAME",
+        "PI_INTERFACE_VERSION" => "APP_INTERFACE_VERSION",
+        "PI_CLIENT_VERSION" => "APP_CLIENT_VERSION",
+        "PI_CLIENT_LANGUAGE" => "APP_CLIENT_LANGUAGE",
+        "PI_CONTROLLER" => "APP_CONTROLLER",
+        "PI_RESOURCE" => "APP_RESOURCE",
+        "PI_VERSION" => "APP_PROJECT_VERSION",
         other => other,
     }
 }

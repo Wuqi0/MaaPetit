@@ -1711,7 +1711,7 @@ export default {
     collapse: 'Collapse panels above',
     scrollToLogs: 'View logs',
     freeOpenSourceNotice:
-      '[Free & Open-Source Notice] DeskHelper is 100% free and open-source and is never sold by the authors. If you paid for it, request a refund and report the seller immediately! Repo: https://github.com/architect9331/MaaPetit · Official QQ Groups: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '[Free & Open-Source Notice] DeskHelper is 100% free and open-source. Never pay third-party sellers for it.',
     // Log messages
     messages: {
       // Connection messages

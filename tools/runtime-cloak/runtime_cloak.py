@@ -371,6 +371,19 @@ def _walk_vs_string_entries(
     return results
 
 
+def read_pe_fixed_version(path: Path) -> tuple[int, int, int, int] | None:
+    """Read numeric VS_FIXEDFILEINFO file version `(major, minor, build, rev)` from RT_VERSION."""
+    raw = path.read_bytes()
+    info = parse_pe(raw)
+    for span_start, span_size in _iter_version_resource_spans(raw, info):
+        span_end = span_start + span_size
+        sig_pos = raw.find(b"\xbd\x04\xef\xfe", span_start, span_end)
+        if sig_pos >= 0 and sig_pos + 16 <= span_end:
+            ms, ls = struct.unpack_from("<II", raw, sig_pos + 8)
+            return ((ms >> 16) & 0xFFFF, ms & 0xFFFF, (ls >> 16) & 0xFFFF, ls & 0xFFFF)
+    return None
+
+
 def read_pe_version_info(path: Path) -> dict[str, str]:
     """Read StringFileInfo key/value strings from a PE binary's RT_VERSION resource."""
     raw = path.read_bytes()
@@ -1344,15 +1357,25 @@ def apply_cloak(
         if rdata_replacements:
             combined_rdata.update(rdata_replacements)
 
-        renamed_native_set = {name.lower() for name in native_dll_map.values()}
         for binary in sorted(dst_native.glob("*.dll")):
             if binary.is_file() and not binary.is_symlink():
                 native_pe_patches += patch_pe_dll_names(binary, native_dll_map)
                 native_rdata_patches += patch_rdata_strings(binary, combined_rdata)
-                if cfg.scrub_version_info and binary.name.lower() in renamed_native_set:
-                    version_info_patches += scrub_pe_version_info(
-                        binary, _version_info_overrides(binary, cfg)
-                    )
+
+        if cfg.scrub_version_info:
+            for candidate in sorted(dst_native.rglob("*")):
+                if (
+                    candidate.is_file()
+                    and not candidate.is_symlink()
+                    and candidate.suffix.lower() in _PE_SUFFIXES
+                    and not _is_excluded_dll(candidate.name, cfg.exclude_dlls)
+                ):
+                    try:
+                        version_info_patches += scrub_pe_version_info(
+                            candidate, _version_info_overrides(candidate, cfg)
+                        )
+                    except ValueError:
+                        continue
 
         # Synthesize PE64 export-forwarder facade DLL
         if selected_facade_orig:
