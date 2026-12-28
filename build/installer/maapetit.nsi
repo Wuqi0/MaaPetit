@@ -44,8 +44,8 @@ LangString StartMenu ${LANG_SIMPCHINESE} "开始菜单快捷方式"
 LangString StartMenu ${LANG_ENGLISH} "Start menu shortcut"
 LangString Desktop ${LANG_SIMPCHINESE} "桌面快捷方式"
 LangString Desktop ${LANG_ENGLISH} "Desktop shortcut"
-LangString Running ${LANG_SIMPCHINESE} "DeskHelper、deskhelperd（或旧版 MaaPetit、maapetitd）或内置 Python 正在运行。请先关闭程序，再继续安装或卸载。"
-LangString Running ${LANG_ENGLISH} "DeskHelper, deskhelperd (or legacy MaaPetit, maapetitd) or the embedded Python runtime is running. Close it before installing or uninstalling."
+LangString Running ${LANG_SIMPCHINESE} "DeskHelper、deskhelperd 或后台工作进程正在运行。请先关闭程序，再继续安装或卸载。"
+LangString Running ${LANG_ENGLISH} "DeskHelper, deskhelperd or a background worker process is running. Close it before installing or uninstalling."
 LangString InvalidPath ${LANG_SIMPCHINESE} "请选择独立的用户可写目录。不能使用磁盘根目录、系统临时目录或 Program Files。"
 LangString InvalidPath ${LANG_ENGLISH} "Choose a separate writable user folder, outside drive roots, Temp and Program Files."
 LangString KeepData ${LANG_SIMPCHINESE} "是否同时删除本目录中的配置、缓存、日志、诊断导出包，以及当前 Windows 账户下 DeskHelper 共享的系统凭据与配置加密主密钥？删除主密钥后，其他副本及历史备份中的加密字段可能无法恢复。选择“否”保留用户数据和凭据（推荐）。"
@@ -346,6 +346,7 @@ loop:
   StrCmp $2 "MaaPetit.exe" found
   StrCmp $2 "maapetitd.exe" found
   StrCmp $INSTDIR "" next
+  StrCmp $2 "dh-worker.exe" inspect_python
   StrCmp $2 "python.exe" inspect_python
   StrCmp $2 "pythonw.exe" inspect_python
 next:

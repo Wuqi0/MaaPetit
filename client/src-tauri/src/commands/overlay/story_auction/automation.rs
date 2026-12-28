@@ -163,22 +163,33 @@ fn run(
         log::warn!("Story auction: failed to resolve executable directory: {err}");
         FAILED
     })?;
-    let python =
-        maapetit_maa::resolve_agent_exec_path("./python/python.exe", &root.to_string_lossy());
-    let mut command = Command::new(&python);
-    // A source checkout uses the Maa wheel's own binaries, a package uses maafw/.
-    let binaries = root.join("maafw");
-    if binaries.is_dir() {
-        command.env("MAAFW_BINARY_PATH", binaries);
+    let (worker_exe, worker_args, cloaked) = maapetit_maa::resolve_worker_command(
+        &root.to_string_lossy(),
+        "--story-auction",
+        "maapetit.agent.story_auction",
+    );
+    let mut command = Command::new(&worker_exe);
+    if cloaked {
+        if let Ok(binaries) = maapetit_maa::get_maafw_dir() {
+            if binaries.is_dir() {
+                command.env("DH_NATIVE_DIR", binaries);
+            }
+        }
+        command.env("DH_APP_ROOT", &root);
+    } else {
+        // A source checkout uses the Maa wheel's own binaries, a package uses maafw/.
+        let binaries = root.join("maafw");
+        if binaries.is_dir() {
+            command.env("MAAFW_BINARY_PATH", binaries);
+        }
+        command.env("MAAPETIT_ROOT", &root).env("PYTHONUTF8", "1");
     }
     let child = command
         .creation_flags(0x08000000)
-        .args(["-m", "maapetit.agent.story_auction"])
+        .args(&worker_args)
         .arg(hwnd.to_string())
         .args(solo.into_iter().chain(free).map(|s| s.to_string()))
         .current_dir(&root)
-        .env("MAAPETIT_ROOT", &root)
-        .env("PYTHONUTF8", "1")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -186,7 +197,7 @@ fn run(
         .map_err(|err| {
             log::warn!(
                 "Story auction: failed to spawn worker ({}): {err}",
-                python.display()
+                worker_exe.display()
             );
             FAILED
         })?;

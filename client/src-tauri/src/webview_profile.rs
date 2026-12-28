@@ -22,7 +22,7 @@ fn select_in(
     local_app_data: Option<&Path>,
     program_files: &[PathBuf],
 ) -> Result<PathBuf, String> {
-    let portable = install_dir.join("cache").join("webview_data");
+    let portable = install_dir.join("cache").join("ui_data");
     // 提权后的主进程能写入 Program Files，但 WebView2 子进程可能无法写入。
     let resolved = fs::canonicalize(install_dir).unwrap_or_else(|_| install_dir.to_path_buf());
     if !is_program_files(install_dir, program_files) && !is_program_files(&resolved, program_files)
@@ -43,9 +43,9 @@ fn select_in(
     let key = maapetit_core::single_instance::directory_key(&resolved);
     let fallback = local_app_data
         .join("DeskHelper")
-        .join("WebView2")
+        .join("UIData")
         .join(key)
-        .join("webview_data");
+        .join("profile");
     probe(&fallback).map_err(|error| format!("{}: {error}", fallback.display()))?;
     Ok(fallback)
 }
@@ -102,7 +102,7 @@ mod tests {
     #[test]
     fn retains_portable_profile_and_cleans_up_write_probe() {
         let install = tempfile::tempdir().unwrap();
-        let portable = install.path().join("cache/webview_data");
+        let portable = install.path().join("cache/ui_data");
         fs::create_dir_all(&portable).unwrap();
         fs::write(portable.join("existing"), b"profile").unwrap();
 
@@ -121,14 +121,14 @@ mod tests {
         let blocked = root.path().join("blocked");
         fs::create_dir_all(&protected).unwrap();
         fs::create_dir_all(blocked.join("cache")).unwrap();
-        fs::write(blocked.join("cache/webview_data"), b"not a directory").unwrap();
+        fs::write(blocked.join("cache/ui_data"), b"not a directory").unwrap();
 
         let protected_profile = select_in(&protected, Some(&local), &roots).unwrap();
         let blocked_profile = select_in(&blocked, Some(&local), &[]).unwrap();
         assert!(protected_profile.starts_with(&local));
         assert!(blocked_profile.starts_with(&local));
         assert_ne!(protected_profile, blocked_profile);
-        assert!(!protected.join("cache/webview_data").exists());
+        assert!(!protected.join("cache/ui_data").exists());
         assert_eq!(
             select_in(&protected, Some(&local), &roots).unwrap(),
             protected_profile

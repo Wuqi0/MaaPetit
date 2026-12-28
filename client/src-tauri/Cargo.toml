@@ -75,7 +75,7 @@ version = "2.7.1"
 [package]
 name = "mxu"
 version.workspace = true
-description = "DeskHelper desktop client for Petit Planet automation"
+description = "DeskHelper Desktop Utility"
 authors = ["DeskHelper contributors"]
 edition = "2021"
 

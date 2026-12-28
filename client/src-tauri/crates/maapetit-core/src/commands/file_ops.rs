@@ -852,10 +852,20 @@ fn has_python_interpreter_dll(python_dir: &Path) -> bool {
     })
 }
 
+#[cfg(windows)]
+fn has_cloaked_runtime(exe_dir: &Path) -> bool {
+    let native_ok = exe_dir.join("native").join("dh_engine.dll").is_file();
+    let runtime_dir = exe_dir.join("runtime");
+    let worker_ok = runtime_dir.join("dh-worker.exe").is_file();
+    let vm_dll_ok = runtime_dir.join("dh_rt_001.dll").is_file()
+        || has_python_interpreter_dll(&runtime_dir);
+    native_ok && worker_ok && vm_dll_ok
+}
+
 /// 检查便携运行目录是否误解压增量包或缺失核心运行环境
 /// 返回:
-/// - `Some("patch")`: 存在 `changes.json` 且缺少框架或 Python 运行时（直接解压了 `.patch.zip`）
-/// - `Some("incomplete")`: 缺少框架、Python 运行时或解释器 DLL（解压不完整或被安全软件删除）
+/// - `Some("patch")`: 存在 `changes.json` 且缺少框架或运行时（直接解压了 `.patch.zip`）
+/// - `Some("incomplete")`: 缺少框架、工作进程或解释器 DLL（解压不完整或被安全软件删除）
 /// - `Some("patch_overlay")`: 运行时齐全但残留 `changes.json`（手动覆盖解压了增量包）
 #[cfg(windows)]
 #[allow(dead_code)]
@@ -866,7 +876,8 @@ fn check_install_integrity(exe_dir: &Path) -> Option<&'static str> {
         exe_dir.join("maafw").join(library).is_file() || exe_dir.join(library).is_file();
     let python_dir = exe_dir.join("python");
     let has_python = python_dir.join("python.exe").is_file();
-    let runtime_missing = !has_maafw || !has_python || !has_python_interpreter_dll(&python_dir);
+    let legacy_ready = has_maafw && has_python && has_python_interpreter_dll(&python_dir);
+    let runtime_missing = !has_cloaked_runtime(exe_dir) && !legacy_ready;
 
     if has_patch && runtime_missing {
         return Some("patch");
@@ -1702,6 +1713,21 @@ mod install_integrity_tests {
         )
         .unwrap();
         assert_eq!(check_install_integrity(&dir), Some("patch_overlay"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn recognizes_cloaked_runtime_and_native_layout() {
+        let dir = make_temp_dir("cloaked_healthy");
+        fs::create_dir_all(dir.join("native")).unwrap();
+        fs::create_dir_all(dir.join("runtime")).unwrap();
+        fs::write(dir.join("native").join("dh_engine.dll"), b"").unwrap();
+        fs::write(dir.join("runtime").join("dh-worker.exe"), b"").unwrap();
+        assert_eq!(check_install_integrity(&dir), Some("incomplete"));
+
+        fs::write(dir.join("runtime").join("dh_rt_001.dll"), b"").unwrap();
+        assert_eq!(check_install_integrity(&dir), None);
         let _ = fs::remove_dir_all(&dir);
     }
 

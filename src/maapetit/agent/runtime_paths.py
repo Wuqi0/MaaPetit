@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def data_directory(root: Path) -> Path:
-    configured = os.environ.get("MAAPETIT_DATA_DIR")
+    configured = os.environ.get("DH_DATA_DIR") or os.environ.get("MAAPETIT_DATA_DIR")
     if configured:
         return Path(configured).expanduser()
     # A standalone invocation from a .app follows the desktop client's data

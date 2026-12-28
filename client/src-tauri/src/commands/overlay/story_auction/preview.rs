@@ -46,8 +46,15 @@ async fn create(app: &AppHandle) -> Result<WebviewWindow, &'static str> {
     .resizable(false)
     .skip_taskbar(true)
     .always_on_top(true);
+    #[cfg(windows)]
+    if let Some(data_dir) = maapetit_core::webview_data_dir() {
+        builder = builder.data_directory(data_dir.to_path_buf());
+    } else if let Ok(data) = maapetit_storage::get_app_data_dir() {
+        builder = builder.data_directory(data.join("cache/ui_data"));
+    }
+    #[cfg(not(windows))]
     if let Ok(data) = maapetit_storage::get_app_data_dir() {
-        builder = builder.data_directory(data.join("cache/webview_data"));
+        builder = builder.data_directory(data.join("cache/ui_data"));
     }
     let window = builder.build().map_err(|_| FAILED)?;
     window.set_ignore_cursor_events(true).map_err(|_| FAILED)?;

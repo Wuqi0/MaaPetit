@@ -334,7 +334,10 @@ def package_linux(
         daemon_dst = stage / "maapetitd"
         shutil.copy2(executable, binary_dst)
         os.chmod(binary_dst, 0o755)
-        shutil.copy2(executable.with_name("maapetitd"), daemon_dst)
+        daemon_src = executable.with_name("deskhelperd")
+        if not daemon_src.is_file():
+            daemon_src = executable.with_name("maapetitd")
+        shutil.copy2(daemon_src, daemon_dst)
         os.chmod(daemon_dst, 0o755)
         # Keep Cargo's debug info for diagnostics. Hash only the final packaged copies.
         subprocess.run([strip, "--strip-debug", binary_dst, daemon_dst], check=True)

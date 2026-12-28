@@ -1,12 +1,12 @@
 [package]
 name = "maapetit-daemon"
 version.workspace = true
-description = "Tauri-free headless daemon binary for DeskHelper"
+description = "DeskHelper Background Service"
 authors = ["DeskHelper contributors"]
 edition = "2021"
 
 [[bin]]
-name = "maapetitd"
+name = "deskhelperd"
 path = "src/main.rs"
 
 [dependencies]

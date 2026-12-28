@@ -52,6 +52,7 @@ class InstallerPackagingTests(unittest.TestCase):
         self.assertEqual(safe_directory.count('${GetRoot} "$0" $1'), 1)
         self.assertIn('OpenProcess(i 0x1000', text)
         self.assertIn('QueryFullProcessImageNameW', text)
+        self.assertIn('dh-worker.exe', text)
         self.assertIn('python.exe', text)
         self.assertIn('pythonw.exe', text)
         self.assertIn('static file whitelist', text)
@@ -145,7 +146,7 @@ class InstallerPackagingTests(unittest.TestCase):
                     self.assertNotIn(f'Push "{protected}"', stash)
                     self.assertNotIn(f'Push "{protected}"', restore)
                 self.assertEqual(definitions["APP_VERSION"], '0.2.2')
-                self.assertEqual(definitions["APP_PROJECT"], 'MaaPetit')
+                self.assertEqual(definitions["APP_PROJECT"], 'DeskHelper')
                 Path(definitions["OUTPUT_FILE"]).write_bytes(b"MZ-fixture-installer-not-a-real-build")
             with mock.patch.object(release.subprocess, "run", side_effect=compile_fixture):
                 self.assertEqual(
@@ -256,7 +257,7 @@ class InstallerPackagingTests(unittest.TestCase):
                         mock.patch.object(release, "verify_source", return_value=[source]), mock.patch.object(release, "prepare", return_value=stage), \
                         mock.patch.object(release, "collect_dependency_licenses"), mock.patch.object(release, "build_installer", side_effect=installer) as build:
                     release.package(executable, installer_mode=mode)
-                    sums = (root / "artifacts/MaaPetit-v0.2.2-SHA256SUMS.txt").read_text()
+                    sums = (root / "artifacts/DeskHelper-v0.2.2-SHA256SUMS.txt").read_text()
                     self.assertEqual('-setup.exe' in sums, compiler is not None)
                     self.assertEqual(build.call_count, int(compiler is not None))
         with mock.patch.object(release, "find_makensis", return_value=None):
@@ -608,11 +609,11 @@ class InstallerPackagingTests(unittest.TestCase):
                 )
             self.assertEqual(captured[-1]["APP_PROJECT"], "OverrideProj")
 
-            # Missing interface.json falls back to MaaPetit
+            # Missing interface.json falls back to DeskHelper
             (stage / "interface.json").unlink()
             with mock.patch.object(release.subprocess, "run", side_effect=fake_run):
                 release.build_installer(stage, "0.2.2", output, makensis_path=Path("fake-makensis.exe"))
-            self.assertEqual(captured[-1]["APP_PROJECT"], "MaaPetit")
+            self.assertEqual(captured[-1]["APP_PROJECT"], "DeskHelper")
 
             # Unsafe characters rejected (including leading/trailing/control-only inputs)
             for bad in ('Bad"Name', "Bad'Name", "Bad`Name", "Bad\\Name", "Bad\nName", "Bad\n", "\tBad", "\n"):
@@ -903,10 +904,10 @@ class InstallerPackagingTests(unittest.TestCase):
             root = Path(temp)
             out = root / 'artifacts'
             out.mkdir()
-            names = ['MaaPetit-v0.2.2-win-x86_64.zip', 'MaaPetit-v0.2.2-source.zip', 'MaaPetit-v0.2.2-win-x86_64-setup.exe']
+            names = ['DeskHelper-v0.2.2-win-x86_64.zip', 'DeskHelper-v0.2.2-source.zip', 'DeskHelper-v0.2.2-win-x86_64-setup.exe']
             for name in names:
                 (out / name).write_bytes(name.encode())
-            sums = out / 'MaaPetit-v0.2.2-SHA256SUMS.txt'
+            sums = out / 'DeskHelper-v0.2.2-SHA256SUMS.txt'
             def write_sums(files):
                 sums.write_text(''.join(f'{hashlib.sha256((out / name).read_bytes()).hexdigest()}  {name}\n' for name in files))
             with mock.patch.object(publish_release, 'ROOT', root):
@@ -931,8 +932,8 @@ class InstallerPackagingTests(unittest.TestCase):
             with mock.patch.object(publish_release, "ROOT", root), mock.patch.dict(os.environ, env):
                 notes = publish_release.release_notes(version, f"v{version}", "fixture")
 
-        self.assertIn(f"https://git.example/example/MaaPetit/releases/download/v{version}/MaaPetit-v{version}-win-x86_64.zip", notes)
-        self.assertNotIn(f"MaaPetit-v{version}-win-x86_64-setup.exe", notes)
+        self.assertIn(f"https://git.example/example/MaaPetit/releases/download/v{version}/DeskHelper-v{version}-win-x86_64.zip", notes)
+        self.assertNotIn(f"DeskHelper-v{version}-win-x86_64-setup.exe", notes)
         self.assertNotIn(f"MaaPetit-v{version}-macos-aarch64.dmg", notes)
         self.assertNotIn(f"MaaPetit-v{version}-linux-x86_64.tar.gz", notes)
         self.assertIn("](https://git.example/example/MaaPetit/blob/fixture/docs/zh-cn/manual/macos.md)", notes)
@@ -947,7 +948,7 @@ class InstallerPackagingTests(unittest.TestCase):
                     '0.2.2',
                     'v0.2.2',
                     'fixture',
-                    assets={'MaaPetit-v0.2.2-win-x86_64-setup.exe', 'MaaPetit-v0.2.2-win-x86_64.zip'},
+                    assets={'DeskHelper-v0.2.2-win-x86_64-setup.exe', 'DeskHelper-v0.2.2-win-x86_64.zip'},
                 )
             for suffix in ('-setup.exe', '-win-x86_64.zip', '.patch.zip'):
                 self.assertIn(suffix, notes)
@@ -968,16 +969,16 @@ class InstallerPackagingTests(unittest.TestCase):
         env = {"GITHUB_SERVER_URL": "https://git.example", "GITHUB_REPOSITORY": "example/MaaPetit"}
         with mock.patch.dict(os.environ, env):
             empty = publish_release.render_download_section(version, tag, "abc1234", assets=set())
-            self.assertNotIn(f"MaaPetit-{tag}-win-x86_64.zip", empty)
-            self.assertNotIn(f"MaaPetit-{tag}-win-x86_64-setup.exe", empty)
+            self.assertNotIn(f"DeskHelper-{tag}-win-x86_64.zip", empty)
+            self.assertNotIn(f"DeskHelper-{tag}-win-x86_64-setup.exe", empty)
             self.assertIn("![x64 待上传](https://img.shields.io/badge/x64-%E5%BE%85%E4%B8%8A%E4%BC%A0-lightgrey)", empty)
             self.assertNotIn("Windows-%E5%BE%85%E4%B8%8A%E4%BC%A0", empty)
 
             only_setup = publish_release.render_download_section(
-                version, tag, "abc1234", assets={f"MaaPetit-{tag}-win-x86_64-setup.exe"},
+                version, tag, "abc1234", assets={f"DeskHelper-{tag}-win-x86_64-setup.exe"},
             )
-            self.assertIn(f"MaaPetit-{tag}-win-x86_64-setup.exe", only_setup)
-            self.assertNotIn(f"MaaPetit-{tag}-win-x86_64.zip", only_setup)
+            self.assertIn(f"DeskHelper-{tag}-win-x86_64-setup.exe", only_setup)
+            self.assertNotIn(f"DeskHelper-{tag}-win-x86_64.zip", only_setup)
 
             non_win = publish_release.render_download_section(
                 version,
@@ -988,7 +989,7 @@ class InstallerPackagingTests(unittest.TestCase):
                     f"MaaPetit-{tag}-linux-x86_64.tar.gz",
                 },
             )
-            self.assertNotIn(f"MaaPetit-{tag}-win-x86_64.zip", non_win)
+            self.assertNotIn(f"DeskHelper-{tag}-win-x86_64.zip", non_win)
             self.assertIn("![x64 待上传](https://img.shields.io/badge/x64-%E5%BE%85%E4%B8%8A%E4%BC%A0-lightgrey)", non_win)
             self.assertIn(f"MaaPetit-{tag}-macos-aarch64.dmg", non_win)
             self.assertIn(f"MaaPetit-{tag}-linux-x86_64.tar.gz", non_win)
@@ -1030,8 +1031,8 @@ class InstallerPackagingTests(unittest.TestCase):
                     tag,
                     "abc1234",
                     assets={
-                        f"MaaPetit-{tag}-win-x86_64-setup.exe",
-                        f"MaaPetit-{tag}-win-x86_64.zip",
+                        f"DeskHelper-{tag}-win-x86_64-setup.exe",
+                        f"DeskHelper-{tag}-win-x86_64.zip",
                     },
                 )
         self.assertIn("| 系统 | 下载 | 说明 |", initial)
@@ -1052,8 +1053,8 @@ class InstallerPackagingTests(unittest.TestCase):
         patched: dict[str, object] = {}
         attempts = {"assets_p1": 0}
         page1_assets = [
-            {"name": f"MaaPetit-{tag}-win-x86_64-setup.exe", "state": "uploaded"},
-            {"name": f"MaaPetit-{tag}-win-x86_64.zip", "state": "uploaded"},
+            {"name": f"DeskHelper-{tag}-win-x86_64-setup.exe", "state": "uploaded"},
+            {"name": f"DeskHelper-{tag}-win-x86_64.zip", "state": "uploaded"},
             {"name": f"MaaPetit-{tag}-macos-aarch64.zip", "state": "starter"},
             *({"name": f"MaaPetit-{tag}-extra-{i}.patch.zip", "state": "uploaded"} for i in range(97)),
         ]

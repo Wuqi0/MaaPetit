@@ -9,6 +9,8 @@ use std::path::Path;
 use std::path::PathBuf;
 
 use super::library_path::maa_library_filename;
+#[cfg(windows)]
+use super::library_path::CLOAKED_NATIVE_FACADE;
 
 #[derive(Clone, Serialize)]
 pub struct FailureNotice {
@@ -92,7 +94,17 @@ fn integrity(directory: &Path) -> Value {
     let Some(files) = manifest.get("files").and_then(Value::as_object) else {
         return json!({"status": "invalid"});
     };
-    if manifest["schema_version"] != 1 || !files.contains_key(maa_library_filename()) {
+    let has_main_entry = files.contains_key(maa_library_filename()) || {
+        #[cfg(windows)]
+        {
+            files.contains_key(CLOAKED_NATIVE_FACADE)
+        }
+        #[cfg(not(windows))]
+        {
+            false
+        }
+    };
+    if manifest["schema_version"] != 1 || !has_main_entry {
         return json!({"status": "invalid"});
     }
     // Accept only sibling library names, never paths supplied by the inventory.
@@ -279,6 +291,10 @@ fn probe_vc_runtimes(directory: &Path, required_msvc: Option<(u16, u16)>) -> (Va
 fn probe_direct_dependencies(directory: &Path) -> Value {
     let mut probes = Vec::new();
     for name in [
+        "dh_base5.dll",
+        "dh_infer_rt_013.dll",
+        "dh_img_proc_00014.dll",
+        "dh_ocr_eng_000000015.dll",
         "MaaUtils.dll",
         "onnxruntime_maa.dll",
         "opencv_world4_maa.dll",

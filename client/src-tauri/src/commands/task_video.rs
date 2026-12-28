@@ -438,20 +438,29 @@ fn preview_closed(handle: &AppHandle, id: u64) {
 
 fn spawn_encoder(app: &Path, language: &str) -> io::Result<Child> {
     super::recording_files::ensure_directory(app)?;
-    let python =
-        maapetit_maa::resolve_agent_exec_path("./python/python.exe", &app.to_string_lossy());
-    let mut command = Command::new(python);
+    let (worker_exe, worker_args, cloaked) = maapetit_maa::resolve_worker_command(
+        &app.to_string_lossy(),
+        "--task-video",
+        "maapetit.agent.task_video",
+    );
+    let mut command = Command::new(worker_exe);
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
         command.creation_flags(0x08000000); // CREATE_NO_WINDOW
     }
+    command.args(&worker_args).current_dir(app);
+    if cloaked {
+        command
+            .env("DH_APP_ROOT", app)
+            .env("DH_VIDEO_LANGUAGE", language);
+    } else {
+        command
+            .env("MAAPETIT_ROOT", app)
+            .env("PYTHONUTF8", "1")
+            .env("MAAPETIT_VIDEO_LANGUAGE", language);
+    }
     command
-        .args(["-m", "maapetit.agent.task_video"])
-        .current_dir(app)
-        .env("MAAPETIT_ROOT", app)
-        .env("PYTHONUTF8", "1")
-        .env("MAAPETIT_VIDEO_LANGUAGE", language)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())

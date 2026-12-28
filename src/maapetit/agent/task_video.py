@@ -349,7 +349,7 @@ def _set_preview_icons(hwnd: int) -> list[int]:
 
 
 def _empty_label(state: Waiting) -> tuple[str, str]:
-    language = os.getenv("MAAPETIT_VIDEO_LANGUAGE", "system")
+    language = os.getenv("DH_VIDEO_LANGUAGE") or os.getenv("MAAPETIT_VIDEO_LANGUAGE", "system")
     if language == "system" and sys.platform == "win32":
         user_language = ct.WinDLL("kernel32").GetUserDefaultUILanguage
         user_language.argtypes, user_language.restype = (), wt.WORD

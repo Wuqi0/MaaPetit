@@ -74,10 +74,10 @@ _ENV_SENT_VERSION: str | None = None
 
 
 def resolve_telemetry_url() -> str:
-    explicit = os.environ.get("PI_MAAPETIT_TELEMETRY_URL", "").strip()
+    explicit = (os.environ.get("DH_TELEMETRY_URL") or os.environ.get("PI_MAAPETIT_TELEMETRY_URL", "")).strip()
     if explicit.startswith("https://"):
         return explicit
-    coastal_url = os.environ.get("PI_MAAPETIT_COASTAL_UPLOAD_URL", "").strip()
+    coastal_url = (os.environ.get("DH_COASTAL_UPLOAD_URL") or os.environ.get("PI_MAAPETIT_COASTAL_UPLOAD_URL", "")).strip()
     if coastal_url.startswith("https://"):
         if coastal_url.endswith("/coastal-samples/upload"):
             return coastal_url[: -len("/coastal-samples/upload")] + "/telemetry/events"
@@ -87,14 +87,16 @@ def resolve_telemetry_url() -> str:
 
 
 def telemetry_enabled() -> bool:
-    dev_env = os.environ.get("PI_MAAPETIT_DEV_MODE", "0").strip()
+    dev_env = (os.environ.get("DH_DEV_MODE") or os.environ.get("PI_MAAPETIT_DEV_MODE", "0")).strip()
     if dev_env == "1" or not resolve_telemetry_url():
         return False
-    usage_raw = os.environ.get("PI_MAAPETIT_USAGE_TELEMETRY")
+    usage_raw = os.environ.get("DH_USAGE_TELEMETRY")
+    if usage_raw is None:
+        usage_raw = os.environ.get("PI_MAAPETIT_USAGE_TELEMETRY")
     if usage_raw is not None and usage_raw.strip() != "":
         return usage_raw.strip() == "1"
-    # Backward compatibility with older MXU hosts that only inject PI_MAAPETIT_COASTAL_SAMPLES.
-    return os.environ.get("PI_MAAPETIT_COASTAL_SAMPLES", "0").strip() == "1"
+    # Backward compatibility with older hosts that only inject coastal samples.
+    return (os.environ.get("DH_COASTAL_SAMPLES") or os.environ.get("PI_MAAPETIT_COASTAL_SAMPLES", "0")).strip() == "1"
 
 
 _WIN_DRIVE_PATH_RE = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[\\/]")

@@ -11,7 +11,7 @@ pub use mouse_guard::{
 };
 use std::sync::OnceLock;
 
-/// 运行时标识（由宿主在启动时注入，如 `Tauri/2.x.x`；无头模式下默认 `Headless`）。
+/// 运行时标识（由宿主在启动时注入，如 `Desktop`；无头模式下默认 `Headless`）。
 static USER_AGENT_RUNTIME: OnceLock<Box<str>> = OnceLock::new();
 
 /// 设置 `build_user_agent` 使用的运行时标识（仅首次调用生效）。
@@ -19,10 +19,14 @@ pub fn set_user_agent_runtime(runtime: impl Into<Box<str>>) {
     let _ = USER_AGENT_RUNTIME.set(runtime.into());
 }
 
-/// 获取当前宿主运行时版本标识（桌面壳下从 `Tauri/<version>` 提取版本号，无头模式下回退为 `headless`）。
+/// 获取当前宿主运行时版本标识（桌面壳下返回注入标识，无头模式下回退为 `headless`）。
 pub fn runtime_version() -> String {
     match USER_AGENT_RUNTIME.get().map(AsRef::as_ref) {
-        Some(runtime) => runtime.strip_prefix("Tauri/").unwrap_or(runtime).to_string(),
+        Some(runtime) => runtime
+            .strip_prefix("Tauri/")
+            .or_else(|| runtime.strip_prefix("Desktop/"))
+            .unwrap_or(runtime)
+            .to_string(),
         None => "headless".to_string(),
     }
 }

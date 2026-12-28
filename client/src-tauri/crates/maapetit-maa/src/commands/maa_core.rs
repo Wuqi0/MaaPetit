@@ -47,7 +47,7 @@ use super::toolkit::describe_target;
 #[cfg(target_os = "macos")]
 use super::toolkit::macos_window_id;
 use super::{
-    library_path::get_maafw_dir,
+    library_path::get_agent_binary_dir,
     state::is_window_held,
     toolkit::{create_macos_controller, LinuxToolkit},
     types::{
@@ -631,9 +631,9 @@ pub async fn connect_controller(
                 let input:u64 = input_methods
                     .parse()
                     .map_err(|e| format!("Invalid input_methods '{}': {}", input_methods, e))?;
-                let agent_path = get_maafw_dir()
-                    .map(|p| p.join("MaaAgentBinary").to_string_lossy().to_string())
-                    .unwrap_or_else(|_| "./MaaAgentBinary".to_string());
+                let agent_path = get_agent_binary_dir()
+                    .map(|p| p.to_string_lossy().to_string())
+                    .unwrap_or_else(|_| "./native/bin".to_string());
 
                 AdbControllerBuilder::new(adb_path, address)
                     .screencap_methods(

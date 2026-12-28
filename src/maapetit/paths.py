@@ -16,7 +16,7 @@ def app_root() -> Path:
     4. Ancestor of this source file containing ``interface.json`` (editable checkout).
     5. Current working directory fallback.
     """
-    for env_var in ("MAAPETIT_ROOT", "MAAPETIT_DEV_HOME"):
+    for env_var in ("DH_APP_ROOT", "MAAPETIT_ROOT", "MAAPETIT_DEV_HOME"):
         if configured := os.environ.get(env_var, "").strip():
             return Path(configured).resolve()
 

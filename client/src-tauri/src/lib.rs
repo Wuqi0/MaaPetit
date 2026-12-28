@@ -282,7 +282,7 @@ pub fn run() {
                     #[allow(unused_mut)]
                     let mut targets = vec![Target::new(TargetKind::Folder {
                         path: logs_dir,
-                        file_name: Some("deskhelper-tauri".into()),
+                        file_name: Some("deskhelper".into()),
                     })];
                     // debug 构建额外输出到标准流便于开发调试
                     #[cfg(debug_assertions)]
@@ -301,8 +301,8 @@ pub fn run() {
                 app.manage(guard);
             }
 
-            // 注入桌面壳运行时标识，供 User-Agent 与系统环境信息复用
-            maapetit_platform::set_user_agent_runtime(format!("Tauri/{}", tauri::VERSION));
+            // 注入中性桌面宿主运行时标识，供 User-Agent 与系统环境信息复用
+            maapetit_platform::set_user_agent_runtime("Desktop");
 
             // 创建 MaaState 并注册为 Tauri 管理状态
             let maa_state = Arc::new(MaaState::default());

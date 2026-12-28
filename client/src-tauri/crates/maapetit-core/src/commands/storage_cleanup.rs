@@ -70,7 +70,7 @@ pub const STALE_VCREDIST_AGE_SECS: u64 = 7 * 86_400;
 /// ETag 文本缓存过期时间：30 天
 pub const STALE_ETAG_CACHE_AGE_SECS: u64 = 30 * 86_400;
 
-const WEBVIEW_DATA_SUBDIR: &str = "webview_data";
+const WEBVIEW_DATA_SUBDIR: &str = "ui_data";
 const PEARPAL_WEBVIEW_SUBDIR: &str = "pearpal-webview";
 const WEBVIEW_RUNTIME_SUBDIR: &str = "webview2_runtime";
 const WEBVIEW_LAST_CLEANUP_MARKER: &str = ".webview_cache_last_cleanup";
@@ -1505,7 +1505,7 @@ mod tests {
     fn pre_window_cleanup_only_deletes_whitelist_caches_and_preserves_user_state() {
         let root = temp_root("webview_whitelist");
         let now = SystemTime::now();
-        let webview = root.join("cache/webview_data");
+        let webview = root.join("cache/ui_data");
 
         // 可重建缓存目录
         let http_cache = webview.join("EBWebView/Default/Cache/data_0");
@@ -1701,7 +1701,7 @@ mod tests {
 
         // 验证手动清理会预约下次重启清理 WebView2 缓存，同时仍保护待安装更新包
         write_sized_file(
-            &cache.join("webview_data/EBWebView/Default/Cache/f_000001"),
+            &cache.join("ui_data/EBWebView/Default/Cache/f_000001"),
             2048,
             60,
             now,

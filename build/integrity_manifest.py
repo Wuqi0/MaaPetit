@@ -70,7 +70,9 @@ IGNORED_SUFFIXES = frozenset({".pdb"})
 ROOT_TIER1_FILES = (
     "interface.json",
     "runtime-manifest.json",
+    "native/integrity.json",
     "maafw/integrity.json",
+    "runtime/worker.entry",
     "MaaPetit.sh",
     "maapetitd.sh",
     "ai/mcp_server.py",
@@ -104,16 +106,23 @@ def _is_ignored_file(name: str) -> bool:
     return any(lower.endswith(suffix) for suffix in IGNORED_SUFFIXES)
 
 
+def _detect_runtime_dir_name(root: Path) -> str:
+    if (root / "runtime").is_dir() and not (root / "runtime").is_symlink():
+        return "runtime"
+    return "python"
+
+
 def _detect_site_packages_dir(root: Path, platform: str) -> str:
+    runtime_name = _detect_runtime_dir_name(root)
     if platform.startswith("windows"):
-        return "python/Lib/site-packages"
-    lib_dir = root / "python" / "lib"
+        return f"{runtime_name}/Lib/site-packages"
+    lib_dir = root / runtime_name / "lib"
     if lib_dir.is_dir() and not lib_dir.is_symlink():
         for entry in sorted(lib_dir.iterdir()):
             candidate = entry / "site-packages"
             if candidate.is_dir() and not candidate.is_symlink():
                 return candidate.relative_to(root).as_posix()
-    return "python/lib/python3.12/site-packages"
+    return f"{runtime_name}/lib/python3.12/site-packages"
 
 
 def _walk_regular_files(root: Path, rel_dir: str, *, apply_top_level_ignores: bool = False) -> list[Path]:
@@ -280,6 +289,7 @@ def build_manifest(
     strict: bool = True,
 ) -> dict[str, Any]:
     root = root.resolve()
+    runtime_name = _detect_runtime_dir_name(root)
     site_packages = _detect_site_packages_dir(root, platform)
     maapetit_pkg = f"{site_packages}/maapetit"
 
@@ -308,8 +318,8 @@ def build_manifest(
             "recursive": False,
         },
         {
-            "dir": "python",
-            "extensions": ["py", "pyc", "pyo", "pyd", "so", "dylib", "pth", "_pth"],
+            "dir": runtime_name,
+            "extensions": ["py", "pyc", "pyo", "pyd", "so", "dylib", "pth", "_pth", "entry"],
             "filenames": sorted(SITE_PACKAGES_HOOK_FILES | {"maapetit"}),
             "recursive": False,
         },
@@ -320,7 +330,7 @@ def build_manifest(
         },
     ]
     lib_version_dir = site_packages.rsplit("/", 1)[0]
-    if lib_version_dir != "python":
+    if lib_version_dir != runtime_name:
         watched_dirs.append(
             {
                 "dir": lib_version_dir,
@@ -336,10 +346,10 @@ def build_manifest(
         if candidate.is_file() and not candidate.is_symlink():
             tier1_paths[rel] = candidate
 
-    # Windows embedded Python `python312._pth` controls sys.path; guard it in Tier 1.
-    python_dir = root / "python"
-    if python_dir.is_dir() and not python_dir.is_symlink():
-        for entry in sorted(python_dir.iterdir()):
+    # Windows embedded runtime `._pth` controls sys.path; guard it in Tier 1.
+    runtime_dir = root / runtime_name
+    if runtime_dir.is_dir() and not runtime_dir.is_symlink():
+        for entry in sorted(runtime_dir.iterdir()):
             if entry.is_symlink() or not entry.is_file():
                 continue
             if entry.name.lower().endswith("._pth"):

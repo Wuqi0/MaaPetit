@@ -473,14 +473,18 @@ def _wait_direct_launch(host, program, timeout, record):
 
 
 def _configure_maafw_dir() -> Path | None:
-    """Use packaged `maafw` when present; otherwise let `maa` load its wheel `bin`."""
-    env_dir = os.environ.get("MAAFW_BINARY_PATH")
-    if env_dir:
-        path = Path(env_dir)
-        if path.is_dir():
-            return path
-        # maa reads this variable at import time, even when the directory is gone.
-        del os.environ["MAAFW_BINARY_PATH"]
+    """Use packaged `native` or `maafw` when present; otherwise let `maa` load its wheel `bin`."""
+    for env_key in ("DH_NATIVE_DIR", "MAAFW_BINARY_PATH"):
+        env_dir = os.environ.get(env_key)
+        if env_dir:
+            path = Path(env_dir)
+            if path.is_dir():
+                return path
+            del os.environ[env_key]
+    for candidate in (ROOT / "native", Path.cwd() / "native"):
+        if candidate.is_dir():
+            os.environ["DH_NATIVE_DIR"] = str(candidate)
+            return candidate
     for candidate in (ROOT / "maafw", Path.cwd() / "maafw"):
         if candidate.is_dir():
             os.environ["MAAFW_BINARY_PATH"] = str(candidate)

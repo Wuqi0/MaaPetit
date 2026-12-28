@@ -132,17 +132,69 @@ pub fn resolve_agent_exec_path(child_exec: &str, cwd: &str) -> PathBuf {
     resolve_agent_exec_path_with_env(child_exec, cwd, env_python.as_deref())
 }
 
+/// 判断给定可执行文件路径是否为去特征化后的 Windows 工作进程（`dh-worker.exe`）。
+pub fn is_cloaked_worker_executable(exec_path: &Path) -> bool {
+    exec_path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .is_some_and(|name| name.eq_ignore_ascii_case("dh-worker.exe"))
+}
+
+/// 解析内置工作进程启动命令：
+/// - 若存在去特征化运行目录（`runtime/dh-worker.exe` + `runtime/worker.entry`），使用中性入口与模式参数；
+/// - 否则回退到传统 Python 解释器与 `-m <legacy_module>`（开发/Unix/旧包兼容）。
+pub fn resolve_worker_command(
+    cwd: &str,
+    mode: &str,
+    legacy_module: &str,
+) -> (PathBuf, Vec<String>, bool) {
+    let root = Path::new(cwd);
+    let cloaked_exe = root.join("runtime").join("dh-worker.exe");
+    let cloaked_entry = root.join("runtime").join("worker.entry");
+    if cloaked_exe.is_file() && cloaked_entry.is_file() {
+        return (
+            normalize_path(&cloaked_exe.to_string_lossy()),
+            vec!["./runtime/worker.entry".to_string(), mode.to_string()],
+            true,
+        );
+    }
+    let fallback = resolve_agent_exec_path("./python/python.exe", cwd);
+    (
+        fallback,
+        vec!["-m".to_string(), legacy_module.to_string()],
+        false,
+    )
+}
+
+/// 将含项目/框架特征的 `PI_*` 环境变量键名映射为中性 `DH_*` 键名（仅用于去特征化工作进程）。
+pub(super) fn cloak_pi_env_key(key: &str) -> &str {
+    match key {
+        "PI_MAAPETIT_DEV_MODE" => "DH_DEV_MODE",
+        "PI_MAAPETIT_USAGE_TELEMETRY" => "DH_USAGE_TELEMETRY",
+        "PI_MAAPETIT_COASTAL_SAMPLES" => "DH_COASTAL_SAMPLES",
+        "PI_MAAPETIT_COASTAL_UPLOAD_URL" => "DH_COASTAL_UPLOAD_URL",
+        "PI_MAAPETIT_APP_VERSION" => "DH_APP_VERSION",
+        "PI_CLIENT_MAAFW_VERSION" => "DH_CORE_VERSION",
+        other => other,
+    }
+}
+
 /// Agent 与预任务在 Windows release 构建中使用配置的可执行文件；
-/// debug 构建在缺少便携包 `./python/python.exe` 时按约定回退到 `.venv/Scripts/python.exe`。
+/// 若配置仍指向旧版 `./python/python.exe` 但当前目录已启用去特征化运行环境（`runtime/dh-worker.exe`），
+/// 自动切换到 `runtime/dh-worker.exe`；debug 构建在缺少便携包时回退到 `.venv/Scripts/python.exe`。
 #[cfg(windows)]
 pub fn resolve_agent_exec_path(child_exec: &str, cwd: &str) -> PathBuf {
     let resolved = resolve_child_exec_path(child_exec, cwd);
-    #[cfg(debug_assertions)]
     if !resolved.is_file()
         && matches!(classify_child_exec(child_exec), ChildExecKind::RelativePath)
         && is_python_executable(&resolved)
     {
         let root = Path::new(cwd);
+        let cloaked = normalize_path(&root.join("runtime/dh-worker.exe").to_string_lossy());
+        if cloaked.is_file() {
+            return cloaked;
+        }
+        #[cfg(debug_assertions)]
         for candidate in [".venv/Scripts/python.exe", "venv/Scripts/python.exe"] {
             let path = normalize_path(&root.join(candidate).to_string_lossy());
             if path.is_file() {
@@ -215,9 +267,12 @@ pub(super) fn effective_connect_timeout(configured: Option<i64>) -> i64 {
     }
 }
 
-/// 只有内置 Python（`python.exe` / `python3.12.exe`）才做运行时自检，自定义 `child_exec` 不干预。
+/// 只有内置工作进程（`dh-worker.exe` / `python.exe` / `python3.12.exe`）才做运行时自检，自定义 `child_exec` 不干预。
 #[cfg(windows)]
 pub(super) fn is_python_executable(exec_path: &Path) -> bool {
+    if is_cloaked_worker_executable(exec_path) {
+        return true;
+    }
     let Some(name) = exec_path.file_name().and_then(|name| name.to_str()) else {
         return false;
     };
@@ -249,7 +304,7 @@ fn write_runtime_probe_log(agent_index: usize, exec_path: &Path, cwd: &str, deta
     let log_dir = get_logs_dir();
     // 首次启动（尚未创建过任何日志）时目录可能不存在，先确保可写再落盘。
     let _ = std::fs::create_dir_all(&log_dir);
-    let path = log_dir.join(format!("mxu-agent-{}-probe.log", agent_index));
+    let path = log_dir.join(format!("dh-worker-{}-probe.log", agent_index));
     let mut content = String::new();
     content.push_str(&format!("exec={:?} cwd={}\n", exec_path, cwd));
     content.push_str(detail);
@@ -281,14 +336,25 @@ pub(super) fn probe_agent_runtime(
     #[cfg(not(windows))]
     let mut probe = Command::new(exec_path);
 
-    probe
-        .args(["-c", "import sys;sys.stdout.write(sys.version)"])
-        .current_dir(cwd)
-        .env("PYTHONIOENCODING", "utf-8")
-        .env("PYTHONUTF8", "1")
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
+    let cloaked_probe = is_cloaked_worker_executable(exec_path)
+        && Path::new(cwd).join("runtime").join("worker.entry").is_file();
+    if cloaked_probe {
+        probe
+            .args(["./runtime/worker.entry", "--probe"])
+            .current_dir(cwd)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+    } else {
+        probe
+            .args(["-c", "import sys;sys.stdout.write(sys.version)"])
+            .current_dir(cwd)
+            .env("PYTHONIOENCODING", "utf-8")
+            .env("PYTHONUTF8", "1")
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+    }
 
     let mut child = probe
         .spawn()
@@ -528,8 +594,21 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
         }
 
         let exec_path = resolve_agent_exec_path(child_exec, &cwd);
+        let cloaked_worker = is_cloaked_worker_executable(&exec_path);
+        if cloaked_worker
+            && Path::new(&cwd).join("runtime").join("worker.entry").is_file()
+            && args
+                .windows(2)
+                .any(|pair| pair[0] == "-m" && pair[1] == "maapetit.agent")
+        {
+            args = vec![
+                "./runtime/worker.entry".to_string(),
+                "--agent".to_string(),
+                socket_id.clone(),
+            ];
+        }
 
-        // 内置 Python 缺依赖 DLL 时，CreateProcess 会“成功”但子进程立刻退出且零输出，
+        // 内置运行时缺依赖 DLL 时，CreateProcess 会“成功”但子进程立刻退出且零输出，
         // 后续 socket 握手只能无限等待。这里先探活一次，把「不可用」变成可读错误。
         if is_python_executable(&exec_path) {
             if let Err(detail) = probe_agent_runtime(&exec_path, &cwd, &stop) {
@@ -538,14 +617,14 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
                 }
                 write_runtime_probe_log(agent_index, &exec_path, &cwd, &detail);
                 let guidance = if cfg!(windows) {
-                    "请重新解压完整安装包（不要用增量包覆盖），并确认安全软件没有隔离 python 目录。"
+                    "请重新解压完整安装包（不要用增量包覆盖），并确认安全软件没有隔离运行环境目录。"
                 } else {
                     "请确认 child_exec 指向可执行的 Python 解释器，且已安装 agent 所需的 Python 依赖。"
                 };
                 return Err(format!("启动任务失败：{}。{}", detail, guidance));
             }
             debug!(
-                "[agent#{}] Built-in Python runtime probe passed",
+                "[agent#{}] Built-in worker runtime probe passed",
                 agent_index
             );
         }
@@ -567,25 +646,47 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
         #[cfg(not(windows))]
         let mut cmd = Command::new(&exec_path);
 
-        #[cfg(windows)]
-        cmd.env("MAAPETIT_VIDEO_CHANNEL", crate::MaaState::video_channel(&instance_id));
-
         let notify_ready = is_python_executable(&exec_path)
-            && args.windows(2).any(|pair| pair[0] == "-m" && pair[1] == "maapetit.agent");
-        if notify_ready {
-            cmd.env("MAAPETIT_NOTIFY_READY", "1");
-        }
+            && (args
+                .windows(2)
+                .any(|pair| pair[0] == "-m" && pair[1] == "maapetit.agent")
+                || (cloaked_worker && args.iter().any(|arg| arg == "--agent")));
+
         cmd.args(&args)
             .current_dir(&cwd)
-            .env("PYTHONIOENCODING", "utf-8")
-            .env("PYTHONUTF8", "1")
             .stdout(Stdio::piped())
             .stderr(Stdio::piped());
 
-        cmd.env("MAAPETIT_DEBUG_INSTANCE", &instance_id);
-        cmd.env("MAAPETIT_DATA_DIR", maapetit_storage::get_app_data_dir()?);
-        if let Ok(host) = std::env::current_exe() {
-            cmd.env("MAAPETIT_PUBLISH_HOST", host);
+        if cloaked_worker {
+            #[cfg(windows)]
+            cmd.env("DH_VIDEO_CHANNEL", crate::MaaState::video_channel(&instance_id));
+            if notify_ready {
+                cmd.env("DH_NOTIFY_READY", "1");
+            }
+            cmd.env("DH_DEBUG_INSTANCE", &instance_id);
+            cmd.env("DH_DATA_DIR", maapetit_storage::get_app_data_dir()?);
+            cmd.env("DH_APP_ROOT", &cwd);
+            if let Ok(native_dir) = super::super::library_path::get_maafw_dir() {
+                cmd.env("DH_NATIVE_DIR", native_dir);
+            }
+            if let Ok(host) = std::env::current_exe() {
+                cmd.env("DH_PUBLISH_HOST", host);
+            }
+        } else {
+            #[cfg(windows)]
+            cmd.env(
+                "MAAPETIT_VIDEO_CHANNEL",
+                crate::MaaState::video_channel(&instance_id),
+            );
+            if notify_ready {
+                cmd.env("MAAPETIT_NOTIFY_READY", "1");
+            }
+            cmd.env("PYTHONIOENCODING", "utf-8").env("PYTHONUTF8", "1");
+            cmd.env("MAAPETIT_DEBUG_INSTANCE", &instance_id);
+            cmd.env("MAAPETIT_DATA_DIR", maapetit_storage::get_app_data_dir()?);
+            if let Ok(host) = std::env::current_exe() {
+                cmd.env("MAAPETIT_PUBLISH_HOST", host);
+            }
         }
 
         #[cfg(windows)]
@@ -604,7 +705,12 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
                 continue;
             }
 
-            cmd.env(key, value);
+            let target_key = if cloaked_worker {
+                cloak_pi_env_key(key)
+            } else {
+                key.as_str()
+            };
+            cmd.env(target_key, value);
             injected_count += 1;
         }
         if injected_count > 0 {
@@ -642,7 +748,7 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
         let (mut process, stdout, stderr) = Process::attach(child);
 
         // agent 日志文件路径（延迟创建：仅在有实际输出时才打开文件）
-        let log_filename = format!("mxu-agent-{}-{}.log", agent_index, pid);
+        let log_filename = format!("dh-worker-{}-{}.log", agent_index, pid);
         let agent_log_path = Arc::new(get_logs_dir().join(&log_filename));
         let log_file = Arc::new(Mutex::new(AgentLog::default()));
         let event_bus = events.clone();
@@ -667,7 +773,10 @@ pub(super) async fn start_single_agent(launch: AgentLaunch) -> Result<Agent, Str
                         Ok(_) => {
                             let line = String::from_utf8_lossy(&buffer);
                             let clean_line = line.trim_end();
-                            if notify_ready && clean_line == "MAAPETIT_AGENT_READY" {
+                            if notify_ready
+                                && (clean_line == "DH_WORKER_READY"
+                                    || clean_line == "MAAPETIT_AGENT_READY")
+                            {
                                 let _ = ready_tx.try_send(());
                                 continue;
                             }

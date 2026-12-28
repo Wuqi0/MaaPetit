@@ -210,16 +210,23 @@ pub(super) async fn launch_game(
         .iter()
         .any(|def| def["name"] == START_GAME_TASK_NAME)
     {
-        let exec = super::project_agents(pi.agents)
-            .ok()
-            .and_then(|agents| agents.into_iter().next().map(|a| a.child_exec))
-            .filter(|s| !s.trim().is_empty())
-            .unwrap_or_else(|| "./python/python.exe".to_owned());
-        (
-            exec,
-            vec!["-m".to_owned(), "maapetit.agent.start_game".to_owned()],
-            Some(true),
-        )
+        let base_str = project.base().to_string_lossy();
+        let (worker_exe, worker_args, cloaked) =
+            maa::resolve_worker_command(&base_str, "--start-game", "maapetit.agent.start_game");
+        if cloaked {
+            (worker_exe.to_string_lossy().into_owned(), worker_args, Some(true))
+        } else {
+            let exec = super::project_agents(pi.agents)
+                .ok()
+                .and_then(|agents| agents.into_iter().next().map(|a| a.child_exec))
+                .filter(|s| !s.trim().is_empty())
+                .unwrap_or_else(|| "./python/python.exe".to_owned());
+            (
+                exec,
+                vec!["-m".to_owned(), "maapetit.agent.start_game".to_owned()],
+                Some(true),
+            )
+        }
     } else {
         return Err("项目未声明启动任务".into());
     };

@@ -90,7 +90,7 @@ class OrtCtypesError(RuntimeError):
 def _onnxruntime_library_names() -> tuple[str, ...]:
     """Return platform-specific ONNX Runtime shared-library filenames."""
     if os.name == "nt":
-        return ("onnxruntime_maa.dll",)
+        return ("dh_infer_rt_013.dll", "onnxruntime_maa.dll")
     if sys.platform == "darwin":
         return ("libonnxruntime_maa.dylib", "libonnxruntime.dylib")
     # MaaFramework 5.14.2 Linux 包实际附带 libonnxruntime.so.1（导出 VERS_1.19.2）。
@@ -105,16 +105,20 @@ def find_onnxruntime_dll(explicit_path: str | Path | None = None) -> Path | None
         candidates.append(Path(explicit_path))
     else:
         directories: list[Path] = []
-        env_dir = os.environ.get("MAAFW_BINARY_PATH")
-        if env_dir:
-            directories.append(Path(env_dir))
+        for env_key in ("DH_NATIVE_DIR", "MAAFW_BINARY_PATH"):
+            env_dir = os.environ.get(env_key)
+            if env_dir:
+                directories.append(Path(env_dir))
         from maapetit.paths import app_root
 
         repo_root = app_root()
+        directories.append(repo_root / "native")
+        directories.append(Path.cwd() / "native")
         directories.append(repo_root / "maafw")
         directories.append(Path.cwd() / "maafw")
         try:
             py_parent_root = Path(sys.executable).resolve().parents[1]
+            directories.append(py_parent_root / "native")
             directories.append(py_parent_root / "maafw")
         except Exception:
             pass

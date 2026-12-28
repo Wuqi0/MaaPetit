@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use super::library_diagnostics::{self, FailureNotice};
-use super::library_path::maa_library_filename;
+use super::library_path::resolve_native_library_path;
 
 /// Serialize SDK loading and failure reporting without borrowing unrelated instances.
 #[derive(Default)]
@@ -92,15 +92,7 @@ impl Library {
             Ok(path) => path,
             Err(error) => return Err(load_failed(&mut library, None, error)),
         };
-        let dll_path = if path.is_file()
-            || path
-                .file_name()
-                .is_some_and(|name| name == maa_library_filename())
-        {
-            path
-        } else {
-            path.join(maa_library_filename())
-        };
+        let dll_path = resolve_native_library_path(path);
 
         #[cfg(windows)]
         if let Some(directory) = dll_path.parent() {

@@ -31,7 +31,8 @@ def normalize_app_version(version: str, *, max_len: int = 32) -> str:
 
 
 def current_app_version(*, max_len: int = 32) -> str:
-    return normalize_app_version(os.environ.get("PI_MAAPETIT_APP_VERSION", ""), max_len=max_len)
+    raw = os.environ.get("DH_APP_VERSION") or os.environ.get("PI_MAAPETIT_APP_VERSION", "")
+    return normalize_app_version(raw, max_len=max_len)
 
 
 def _valid_client_id(value: object) -> str | None:

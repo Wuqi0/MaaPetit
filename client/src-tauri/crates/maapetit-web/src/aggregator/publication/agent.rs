@@ -70,7 +70,9 @@ fn update(root: &Path, batch: Batch) -> Result<String, String> {
 }
 
 fn serve() -> Result<(), String> {
-    let root = std::env::var_os("MAAPETIT_DATA_DIR").ok_or(UNAVAILABLE)?;
+    let root = std::env::var_os("DH_DATA_DIR")
+        .or_else(|| std::env::var_os("MAAPETIT_DATA_DIR"))
+        .ok_or(UNAVAILABLE)?;
     let batch = serde_json::from_reader(std::io::stdin().lock().take(256 * 1024))
         .map_err(|_| UNAVAILABLE)?;
     let client = update(Path::new(&root), batch)?;

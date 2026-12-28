@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "prefix": "dh",
+  "directories": {
+    "source_python": "python",
+    "target_runtime": "runtime",
+    "source_native": "maafw",
+    "target_native": "native",
+    "source_agent_binary": "MaaAgentBinary",
+    "target_agent_binary": "bin"
+  },
+  "worker": {
+    "source_executable": "python.exe",
+    "target_executable": "dh-worker.exe",
+    "remove_executables": [
+      "pythonw.exe"
+    ],
+    "entry_script": "worker.entry",
+    "stdlib_archive": "dh_stdlib.dat",
+    "agent_args": [
+      "./runtime/worker.entry",
+      "--agent"
+    ]
+  },
+  "python_dlls": {
+    "python312.dll": "dh_rt_001.dll",
+    "python3.dll": "dh_rt_0.dll"
+  },
+  "native_dlls": {
+    "MaaFramework.dll": "dh_core_0001.dll",
+    "MaaToolkit.dll": "dh_tk_0002.dll",
+    "MaaAgentClient.dll": "dh_ipc_cli_003.dll",
+    "MaaAgentServer.dll": "dh_ipc_srv_004.dll",
+    "MaaUtils.dll": "dh_base5.dll",
+    "MaaWin32ControlUnit.dll": "dh_ctrl_w32_0000006.dll",
+    "MaaAdbControlUnit.dll": "dh_ctrl_adb_00007.dll",
+    "MaaCustomControlUnit.dll": "dh_ctrl_cst_00000008.dll",
+    "MaaGamepadControlUnit.dll": "dh_ctrl_gmp_000000009.dll",
+    "MaaRecordControlUnit.dll": "dh_ctrl_rec_00000010.dll",
+    "MaaReplayControlUnit.dll": "dh_ctrl_rpl_00000011.dll",
+    "ViGEmClient.dll": "dh_vpad_012.dll",
+    "onnxruntime_maa.dll": "dh_infer_rt_013.dll",
+    "opencv_world4_maa.dll": "dh_img_proc_00014.dll",
+    "fastdeploy_ppocr_maa.dll": "dh_ocr_eng_000000015.dll"
+  },
+  "dynamic_load_stems": {
+    "MaaWin32ControlUnit": "dh_ctrl_w32_0000006",
+    "MaaAdbControlUnit": "dh_ctrl_adb_00007",
+    "MaaCustomControlUnit": "dh_ctrl_cst_00000008",
+    "MaaGamepadControlUnit": "dh_ctrl_gmp_000000009",
+    "MaaRecordControlUnit": "dh_ctrl_rec_00000010",
+    "MaaReplayControlUnit": "dh_ctrl_rpl_00000011",
+    "ViGEmClient": "dh_vpad_012"
+  },
+  "facade_dll": {
+    "name": "dh_engine.dll",
+    "sources": [
+      "dh_core_0001.dll",
+      "dh_tk_0002.dll",
+      "dh_ipc_cli_003.dll"
+    ]
+  },
+  "audit_forbidden_tokens": [
+    "python",
+    "maa",
+    "onnx",
+    "opencv",
+    "fastdeploy",
+    "ppocr",
+    "vigem"
+  ]
+}
