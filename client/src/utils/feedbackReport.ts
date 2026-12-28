@@ -95,7 +95,7 @@ export function captureFeedback(
   const environment = [
     ['DeskHelper', values.get('projectVersion')],
     ['Client', values.get('clientVersion')],
-    ['MaaFramework', values.get('maafwVersion')],
+    ['Core Runtime', values.get('maafwVersion')],
     ['OS', system],
     ['Elevated', values.get('elevated')],
     ['HDR capture', values.get('hdrCaptureMode')],

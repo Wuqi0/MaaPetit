@@ -395,6 +395,14 @@ def scrub_pe_version_info(path: Path, field_overrides: Mapping[str, str]) -> int
     patches = 0
     for span_start, span_size in _iter_version_resource_spans(raw, info):
         span_end = span_start + span_size
+        # Also neutralize VS_FIXEDFILEINFO numeric versions (signature 0xFEEF04BD) to 1.0.0.0
+        sig_pos = raw.find(b"\xbd\x04\xef\xfe", span_start, span_end)
+        if sig_pos >= 0 and sig_pos + 24 <= span_end:
+            # dwFileVersionMS (+8), dwFileVersionLS (+12), dwProductVersionMS (+16), dwProductVersionLS (+20)
+            target_fixed = struct.pack("<IIII", 0x00010000, 0, 0x00010000, 0)
+            if bytes(raw[sig_pos + 8 : sig_pos + 24]) != target_fixed:
+                raw[sig_pos + 8 : sig_pos + 24] = target_fixed
+                patches += 1
         for key, node_off, val_off, w_val_len in _walk_vs_string_entries(raw, span_start, span_size):
             if key not in field_overrides or w_val_len <= 0:
                 continue
@@ -1395,9 +1403,14 @@ def verify_cloaked_runtime(
     native_dir = root / cfg.target_native
     facade_dll = native_dir / cfg.facade_name
 
+    clean_env = os.environ.copy()
+    for key in scrub_env_vars:
+        clean_env.pop(key, None)
+
     probe = subprocess.run(
         [str(worker_exe), "-X", "utf8", str(entry_script), "--probe"],
         cwd=root,
+        env=clean_env,
         capture_output=True,
         text=True,
         timeout=30,
@@ -1508,6 +1521,7 @@ print(f"Cloak audit passed: {{len(names)}} loaded modules, {{len(facade_symbols)
     audit = subprocess.run(
         [str(worker_exe), "-X", "utf8", "-B", "-c", audit_code],
         cwd=root,
+        env=clean_env,
         capture_output=True,
         text=True,
         timeout=60,

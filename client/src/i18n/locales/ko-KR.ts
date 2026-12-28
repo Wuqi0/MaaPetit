@@ -2445,7 +2445,7 @@ export default {
   versionWarning: {
     title: '코어 런타임 버전이 너무 낮습니다',
     message:
-      '현재 MaaFramework 버전 ({{current}})이 지원되는 최소 버전 ({{minimum}})보다 낮습니다. 일부 기능이 제대로 작동하지 않을 수 있습니다.',
+      '현재 코어 런타임 버전 ({{current}})이 지원되는 최소 버전 ({{minimum}})보다 낮습니다. 일부 기능이 제대로 작동하지 않을 수 있습니다.',
     suggestion: '코어 런타임 버전을 업데이트하려면 프로젝트 개발자에게 문의하세요.',
     understand: '확인했습니다',
     downloadFullPackage: '전체 패키지 다운로드',

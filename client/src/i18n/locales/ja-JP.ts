@@ -2455,9 +2455,9 @@ export default {
   versionWarning: {
     title: 'コアランタイムのバージョンが古すぎます',
     message:
-      '現在の MaaFramework バージョン ({{current}}) は、サポートされている最低バージョン ({{minimum}}) より低いです。一部の機能が正常に動作しない可能性があります。',
+      '現在のコアランタイムバージョン ({{current}}) は、サポートされている最低バージョン ({{minimum}}) より低いです。一部の機能が正常に動作しない可能性があります。',
     suggestion:
-      'MaaFramework のバージョンを更新するよう、プロジェクト開発者にお問い合わせください。',
+      'コアランタイムのバージョンを更新するよう、プロジェクト開発者にお問い合わせください。',
     understand: '了解しました',
     downloadFullPackage: '完全版パッケージを入手',
     dismiss: '無視',

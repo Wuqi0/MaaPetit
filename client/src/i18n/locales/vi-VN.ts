@@ -2330,7 +2330,7 @@ export default {
   versionWarning: {
     title: 'Phiên bản Core Runtime quá thấp',
     message:
-      'Phiên bản MaaFramework hiện tại ({{current}}) thấp hơn phiên bản tối thiểu được hỗ trợ ({{minimum}}). Một số tính năng có thể không hoạt động đúng.',
+      'Phiên bản Core Runtime hiện tại ({{current}}) thấp hơn phiên bản tối thiểu được hỗ trợ ({{minimum}}). Một số tính năng có thể không hoạt động đúng.',
     suggestion: 'Hãy liên hệ nhà phát triển dự án để cập nhật Core Runtime.',
     understand: 'Tôi đã hiểu',
     downloadFullPackage: 'Tải gói đầy đủ',

@@ -2428,7 +2428,7 @@ export default {
   versionWarning: {
     title: '核心组件版本过低',
     message:
-      '当前 MaaFramework 版本 ({{current}}) 低于最低支持版本 ({{minimum}})，部分功能可能无法正常工作。',
+      '当前核心组件版本 ({{current}}) 低于最低支持版本 ({{minimum}})，部分功能可能无法正常工作。',
     suggestion: '请联系项目开发者更新核心组件版本。',
     understand: '我已了解',
     downloadFullPackage: '下载完整运行包',

@@ -2455,7 +2455,7 @@ export default {
   versionWarning: {
     title: 'Core Runtime Version Too Low',
     message:
-      'Current MaaFramework version ({{current}}) is lower than the minimum supported version ({{minimum}}). Some features may not work properly.',
+      'Current Core Runtime version ({{current}}) is lower than the minimum supported version ({{minimum}}). Some features may not work properly.',
     suggestion: 'Please contact the project developer to update Core Runtime.',
     understand: 'I Understand',
     downloadFullPackage: 'Download Full Package',
