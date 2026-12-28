@@ -137,8 +137,23 @@ pub async fn run_pretask(
 
     #[cfg_attr(not(any(windows, target_os = "macos")), allow(unused_mut))]
     let mut cmd = maapetit_platform::build_launch_command(&resolved_program, &args, false);
-    #[cfg(target_os = "macos")]
-    cmd.env("MAAPETIT_DATA_DIR", maapetit_storage::get_app_data_dir()?);
+    if maapetit_maa::is_cloaked_worker_executable(std::path::Path::new(&resolved_program)) {
+        maapetit_maa::scrub_cloaked_child_env(&mut cmd);
+        if let Some(ref dir) = cwd {
+            cmd.env("APP_RUNTIME_ROOT", dir);
+        }
+        if let Ok(native_dir) = maapetit_maa::get_maafw_dir() {
+            if native_dir.is_dir() {
+                cmd.env("APP_NATIVE_DIR", native_dir);
+            }
+        }
+        if let Ok(data_dir) = maapetit_storage::get_app_data_dir() {
+            cmd.env("APP_DATA_DIR", data_dir);
+        }
+    } else {
+        #[cfg(target_os = "macos")]
+        cmd.env("MAAPETIT_DATA_DIR", maapetit_storage::get_app_data_dir()?);
+    }
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;

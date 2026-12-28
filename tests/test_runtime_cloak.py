@@ -133,6 +133,8 @@ class RepoRuntimeCloakIntegrationTests(unittest.TestCase):
 
             ver_exe = runtime_cloak.read_pe_version_info(report.worker_exe)
             self.assertNotIn("python", " ".join(ver_exe.values()).lower())
+            self.assertEqual(ver_exe.get("FileVersion"), "1.0.0")
+            self.assertEqual(ver_exe.get("ProductVersion"), "1.0.0")
 
             (stage / "runtime" / "rt_core._pth").write_text(
                 f"stdlib.dat\n.\nDLLs\n{src_py / 'Lib'}\n",
@@ -148,6 +150,39 @@ class RepoRuntimeCloakIntegrationTests(unittest.TestCase):
             )
             self.assertEqual(probe.returncode, 0, probe.stderr)
             self.assertEqual(probe.stdout.strip(), "OK")
+
+    def test_start_game_prefers_bundled_native_over_stale_maafw_env(self) -> None:
+        src_dir = str(REPO_ROOT / "src")
+        if src_dir not in sys.path:
+            sys.path.insert(0, src_dir)
+        from maapetit.agent import start_game
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            native_dir = root / "native"
+            stale_dir = root / "stale_maafw"
+            native_dir.mkdir()
+            stale_dir.mkdir()
+
+            orig_root = start_game.ROOT
+            orig_app_native = os.environ.pop("APP_NATIVE_DIR", None)
+            orig_maafw = os.environ.get("MAAFW_BINARY_PATH")
+            try:
+                start_game.ROOT = root
+                os.environ["MAAFW_BINARY_PATH"] = str(stale_dir)
+                resolved = start_game._configure_maafw_dir()
+                self.assertEqual(resolved, native_dir)
+                self.assertEqual(os.environ.get("APP_NATIVE_DIR"), str(native_dir))
+                self.assertNotIn("MAAFW_BINARY_PATH", os.environ)
+            finally:
+                start_game.ROOT = orig_root
+                os.environ.pop("APP_NATIVE_DIR", None)
+                if orig_app_native is not None:
+                    os.environ["APP_NATIVE_DIR"] = orig_app_native
+                if orig_maafw is not None:
+                    os.environ["MAAFW_BINARY_PATH"] = orig_maafw
+                else:
+                    os.environ.pop("MAAFW_BINARY_PATH", None)
 
 
 if __name__ == "__main__":

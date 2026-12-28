@@ -450,6 +450,12 @@ def verify_runtime(output: Path, *, original_stems: tuple[str, ...] = ()):
                 "MaaAgentClientCreateV2",
             ),
             extra_imports=("maa.agent.agent_server",),
+            scrub_env_vars=("MAAFW_BINARY_PATH", "PYTHONUTF8", "PYTHONIOENCODING"),
+            forbidden_rdata_strings=(
+                "maafw.log",
+                "maafw.bak.{}.log",
+                "{}/maafw-agent-{}.sock",
+            ),
         )
 
     # Importing main registers actions/recognitions; it does not start the socket server or control the game.

@@ -1148,6 +1148,8 @@ def _version_info_overrides(path: Path, cfg: CloakConfig) -> dict[str, str]:
         "CompanyName": cfg.company_name,
         "LegalCopyright": cfg.copyright_text,
         "Comments": "",
+        "FileVersion": "1.0.0",
+        "ProductVersion": "1.0.0",
         "OriginalFilename": path.name,
         "InternalName": path.stem,
     }
@@ -1382,6 +1384,8 @@ def verify_cloaked_runtime(
     original_stems: tuple[str, ...] = (),
     required_exports: tuple[str, ...] = (),
     extra_imports: tuple[str, ...] = (),
+    scrub_env_vars: tuple[str, ...] = (),
+    forbidden_rdata_strings: tuple[str, ...] = (),
 ) -> None:
     """Spawn the cloaked worker, verify facade/module exports, VersionInfo, and zero name leaks."""
     cfg = config or load_config()
@@ -1434,6 +1438,23 @@ def verify_cloaked_runtime(
                     raise RuntimeError(
                         f"PE VersionInfo leak in {binary.name} ({field_name}={field_val!r}): {hits}"
                     )
+
+    if forbidden_rdata_strings and native_dir.is_dir():
+        needles = [s.encode("ascii") for s in forbidden_rdata_strings]
+        for dll in sorted(native_dir.glob("*.dll")):
+            if not dll.is_file() or dll.is_symlink() or _is_excluded_dll(dll.name, cfg.exclude_dlls):
+                continue
+            raw_dll = dll.read_bytes()
+            pe_info = parse_pe(raw_dll)
+            for sec_name, _, _, raw_ptr, raw_size in pe_info.sections:
+                if sec_name != b".rdata":
+                    continue
+                chunk = raw_dll[raw_ptr : raw_ptr + raw_size]
+                for needle in needles:
+                    if _iter_exact_cstr_positions(chunk, needle):
+                        raise RuntimeError(
+                            f"Residual forbidden .rdata string {needle.decode('ascii')!r} in {dll.name}"
+                        )
 
     audit_code = f"""
 import ctypes, os, pathlib, sys
@@ -1499,6 +1520,8 @@ print(f"Cloak audit passed: {{len(names)}} loaded modules, {{len(facade_symbols)
 
     for module_name in extra_imports:
         imp_env = os.environ.copy()
+        for key in scrub_env_vars:
+            imp_env.pop(key, None)
         imp_env[cfg.env_native_var] = str(native_dir)
         imp_code = f"""
 import ctypes, importlib, os
