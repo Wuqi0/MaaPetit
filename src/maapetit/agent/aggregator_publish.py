@@ -318,7 +318,7 @@ def extract_owner_entries(payload: dict[str, Any]) -> list[dict[str, str]]:
 
 def _host_store(window_key: str, client: str | None = None, tokens: dict[str, str] | None = None) -> str:
     """Only the fixed host command can migrate or update automatic receipts."""
-    host = os.environ.get("DH_PUBLISH_HOST") or os.environ.get("MAAPETIT_PUBLISH_HOST")
+    host = os.environ.get("APP_PUBLISH_HOST") or os.environ.get("MAAPETIT_PUBLISH_HOST")
     if not host or not Path(host).is_absolute():
         raise AggregatorPublishError("自动发布需要桌面或无头宿主，请从宿主启动任务")
     try:

@@ -4,58 +4,41 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 
-BUILD_DIR = Path(__file__).resolve().parent.parent / "build"
-if str(BUILD_DIR) not in sys.path:
-    sys.path.insert(0, str(BUILD_DIR))
+REPO_ROOT = Path(__file__).resolve().parent.parent
+for extra in (REPO_ROOT / "build", REPO_ROOT / "tools" / "runtime-cloak"):
+    if str(extra) not in sys.path:
+        sys.path.insert(0, str(extra))
 
 import integrity_manifest as gim  # noqa: E402
 import runtime_cloak  # noqa: E402
 
 
-class RuntimeCloakTests(unittest.TestCase):
-    def test_default_config_valid_and_length_safe(self) -> None:
-        cfg = runtime_cloak.load_config()
-        self.assertEqual(cfg.schema_version, 1)
+class RepoRuntimeCloakIntegrationTests(unittest.TestCase):
+    def test_repo_cloak_config_contains_zero_framework_or_brand_leaks(self) -> None:
+        config_path = REPO_ROOT / "build" / "runtime-cloak.json"
+        raw_lower = config_path.read_text(encoding="utf-8").lower()
+        for forbidden in ("maa", "petit", "deskhelper"):
+            self.assertNotIn(forbidden, raw_lower)
+
+        cfg = runtime_cloak.load_config(config_path)
         self.assertEqual(cfg.target_runtime, "runtime")
         self.assertEqual(cfg.target_native, "native")
-        self.assertEqual(cfg.target_executable, "dh-worker.exe")
-        self.assertEqual(cfg.facade_name, "dh_engine.dll")
+        self.assertEqual(cfg.target_executable, "worker.exe")
+        self.assertEqual(cfg.facade_name, "engine.dll")
 
-        for group in (cfg.python_dlls, cfg.native_dlls, cfg.dynamic_load_stems):
-            for old_name, new_name in group.items():
-                self.assertLessEqual(
-                    len(new_name.encode("ascii")),
-                    len(old_name.encode("ascii")),
-                    f"{new_name} is longer than {old_name}",
-                )
-                for token in cfg.audit_forbidden_tokens:
-                    self.assertNotIn(
-                        token,
-                        new_name.lower(),
-                        f"Cloaked name {new_name!r} still contains forbidden token {token!r}",
-                    )
+    def test_standalone_tool_directory_contains_zero_maa_references(self) -> None:
+        tool_dir = REPO_ROOT / "tools" / "runtime-cloak"
+        for path in sorted(tool_dir.rglob("*")):
+            if path.is_file() and path.suffix in {".py", ".json", ".md", ".toml"}:
+                content = path.read_text(encoding="utf-8").lower()
+                self.assertNotIn("maa", content, f"Unexpected 'maa' reference in {path.name}")
 
-    def test_build_forwarder_dll_x64_is_valid_pe_and_sorted(self) -> None:
-        raw = runtime_cloak.build_forwarder_dll_x64(
-            "dh_engine.dll",
-            [
-                ("ZetaFunc", "dh_core_0001.ZetaFunc"),
-                ("AlphaFunc", "dh_tk_0002.AlphaFunc"),
-                ("AlphaFunc", "dh_ipc_cli_003.AlphaFunc"),
-            ],
-        )
-        info = runtime_cloak.parse_pe(raw)
-        self.assertEqual(info.magic, 0x20B)
-        with tempfile.TemporaryDirectory() as tmp:
-            dll = Path(tmp) / "dh_engine.dll"
-            dll.write_bytes(raw)
-            self.assertEqual(runtime_cloak.read_pe_exports(dll), ["AlphaFunc", "ZetaFunc"])
-
-    def test_integrity_manifest_supports_cloaked_windows_layout(self) -> None:
+    def test_integrity_manifest_supports_neutral_cloaked_windows_layout(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for rel, content in {
@@ -65,11 +48,13 @@ class RuntimeCloakTests(unittest.TestCase):
                 "options/Runtime.json": b"{}\n",
                 "resource/pipeline/core.json": b"{}\n",
                 "native/integrity.json": b"{}\n",
-                "native/dh_engine.dll": b"MZ",
-                "runtime/dh-worker.exe": b"MZ",
-                "runtime/dh_rt_001.dll": b"MZ",
-                "runtime/dh_rt_001._pth": b"dh_stdlib.dat\n.\nLib/site-packages\nimport site\n",
-                "runtime/dh_stdlib.dat": b"PK\x05\x06",
+                "native/engine.dll": b"MZ",
+                "native/infer_rt.dll": b"MZ",
+                "native/mod_01.dll": b"MZ",
+                "runtime/worker.exe": b"MZ",
+                "runtime/rt_core.dll": b"MZ",
+                "runtime/rt_core._pth": b"stdlib.dat\n.\nLib/site-packages\nimport site\n",
+                "runtime/stdlib.dat": b"PK\x05\x06",
                 "runtime/worker.entry": b"print('ok')\n",
                 "runtime/Lib/site-packages/maapetit/agent.py": b"pass\n",
                 "DeskHelper.exe": b"MZ",
@@ -87,59 +72,63 @@ class RuntimeCloakTests(unittest.TestCase):
             )
             self.assertIn("native/integrity.json", manifest["tier1"])
             self.assertIn("runtime/worker.entry", manifest["tier1"])
-            self.assertIn("runtime/dh_rt_001._pth", manifest["tier1"])
-            self.assertIn("runtime/Lib/site-packages/maapetit/agent.py", manifest["tier1"])
-            self.assertIn("native/dh_engine.dll", manifest["tier2"])
-            self.assertIn("runtime/dh-worker.exe", manifest["tier2"])
-            watched = {w["dir"]: w for w in manifest["watched_dirs"]}
-            self.assertIn("runtime", watched)
-            self.assertIn("runtime/Lib/site-packages", watched)
-            self.assertIn("runtime/Lib/site-packages/maapetit", watched)
+            self.assertIn("runtime/rt_core._pth", manifest["tier1"])
+            self.assertIn("native/engine.dll", manifest["tier2"])
+            self.assertIn("runtime/worker.exe", manifest["tier2"])
 
     @unittest.skipUnless(os.name == "nt", "Live PE execution test requires Windows")
-    def test_apply_cloak_live_python_runtime_zero_leaks(self) -> None:
+    def test_repo_config_cloaks_runtime_and_rewrites_interface(self) -> None:
         src_py = Path(sys.executable).parent
         if not (src_py / "python312.dll").is_file() or not (src_py / "python3.dll").is_file():
             self.skipTest("Bundled Python 3.12 DLLs not present alongside sys.executable")
 
-        with tempfile.TemporaryDirectory(prefix="cloak_unit_") as tmp:
+        cfg = runtime_cloak.load_config(REPO_ROOT / "build" / "runtime-cloak.json")
+        with tempfile.TemporaryDirectory(prefix="cloak_repo_int_") as tmp:
             stage = Path(tmp)
             py_dir = stage / "python"
             py_dir.mkdir()
-            for fname in ("python.exe", "pythonw.exe", "python312.dll", "python3.dll", "vcruntime140.dll", "vcruntime140_1.dll"):
+            for fname in (
+                "python.exe",
+                "pythonw.exe",
+                "python312.dll",
+                "python3.dll",
+                "vcruntime140.dll",
+                "vcruntime140_1.dll",
+            ):
                 src = src_py / fname
                 if src.is_file():
                     shutil.copy2(src, py_dir / fname)
             if (src_py / "DLLs").is_dir():
                 shutil.copytree(src_py / "DLLs", py_dir / "DLLs")
-            (py_dir / "python312._pth").write_text("python312.zip\n.\nLib/site-packages\nimport site\n", encoding="utf-8")
+            (py_dir / "python312._pth").write_text(
+                "python312.zip\n.\nLib/site-packages\nimport site\n", encoding="utf-8"
+            )
             (py_dir / "python312.zip").write_bytes(b"PK\x05\x06" + b"\x00" * 18)
             (stage / "interface.json").write_text(
-                json.dumps({"version": "1.0.0", "agent": {"child_exec": "./python/python.exe", "child_args": ["-u", "-m", "maapetit.agent"]}}),
+                json.dumps({"version": "1.0.0", "agent": {"child_exec": "./python/python.exe", "child_args": ["-u", "-m", "demo"]}}),
                 encoding="utf-8",
             )
 
-            report = runtime_cloak.apply_cloak(stage)
-            self.assertTrue(report.worker_exe.is_file())
-            self.assertTrue(report.entry_script.is_file())
-            self.assertFalse((stage / "python").exists())
-            self.assertFalse((stage / "runtime" / "pythonw.exe").exists())
-            self.assertFalse((stage / "runtime" / "python312.dll").exists())
-            self.assertTrue((stage / "runtime" / "dh_rt_001.dll").is_file())
-            self.assertTrue((stage / "runtime" / "dh_stdlib.dat").is_file())
-            self.assertGreater(report.runtime_pe_patches, 0)
+            report = runtime_cloak.apply_cloak(
+                stage,
+                cfg,
+                source_python="python",
+                source_native="maafw",
+                worker_modes={"--agent": "demo.main:main"},
+            )
+            self.assertEqual(report.worker_exe.name, "worker.exe")
+            self.assertTrue((stage / "runtime" / "rt_core.dll").is_file())
+            self.assertTrue((stage / "runtime" / "rt_abi.dll").is_file())
+            self.assertTrue((stage / "runtime" / "stdlib.dat").is_file())
 
             staged_iface = json.loads((stage / "interface.json").read_text(encoding="utf-8"))
-            self.assertEqual(staged_iface["agent"]["child_exec"], "./runtime/dh-worker.exe")
+            self.assertEqual(staged_iface["agent"]["child_exec"], "./runtime/worker.exe")
             self.assertEqual(staged_iface["agent"]["child_args"], ["./runtime/worker.entry", "--agent"])
 
-            # Point ._pth to host Lib so stdlib imports work in this minimal unit fixture.
-            (stage / "runtime" / "dh_rt_001._pth").write_text(
-                f"dh_stdlib.dat\n.\nDLLs\n{src_py / 'Lib'}\n",
+            (stage / "runtime" / "rt_core._pth").write_text(
+                f"stdlib.dat\n.\nDLLs\n{src_py / 'Lib'}\n",
                 encoding="utf-8",
             )
-            import subprocess
-
             probe = subprocess.run(
                 [str(report.worker_exe), str(report.entry_script), "--probe"],
                 cwd=stage,

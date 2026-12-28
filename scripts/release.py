@@ -29,12 +29,15 @@ ROOT = Path(__file__).resolve().parents[1]
 _BUILD_DIR = str(ROOT / "build")
 if _BUILD_DIR not in sys.path:
     sys.path.append(_BUILD_DIR)
+_CLOAK_TOOL_DIR = str(ROOT / "tools" / "runtime-cloak")
+if _CLOAK_TOOL_DIR not in sys.path:
+    sys.path.append(_CLOAK_TOOL_DIR)
 import integrity_manifest as gim
 import runtime_cloak
 
 USER_DATA_DIRS = gim.TOP_LEVEL_IGNORED_DIRS_LOWER
 CACHE = ROOT / ".build" / "downloads"
-SOURCE_DIRS = ("src", "ai", "client", "resource", "tasks", "options", "docs", "build", "scripts", "tests", "licenses", "changelog.d", ".github")
+SOURCE_DIRS = ("src", "ai", "client", "resource", "tasks", "options", "docs", "build", "scripts", "tools", "tests", "licenses", "changelog.d", ".github")
 SOURCE_FILES = ("interface.json", ".gitignore", ".gitattributes", ".node-version",
                 ".python-version", "rust-toolchain.toml", "pyproject.toml", "uv.lock",
                 "AGENTS.md", "DESIGN.md", "requirements.macos.txt", "requirements.macos.lock",
@@ -372,28 +375,50 @@ def prepare(output: Path, *, verify: bool = True, clean: bool = False) -> Path:
     stage_maafw_from_wheels(site_packages, output, maafw_ver)
     copy_runtime_assets(output)
     shutil.copy2(ROOT / "build/runtime.lock.json", output / "runtime-manifest.json")
-    cloak_report = runtime_cloak.apply_cloak(output)
+    cloak_cfg = runtime_cloak.load_config(ROOT / "build/runtime-cloak.json")
+    cloak_report = runtime_cloak.apply_cloak(
+        output,
+        cloak_cfg,
+        source_python="python",
+        source_native="maafw",
+        source_nested_bin="MaaAgentBinary",
+        worker_modes={
+            "--agent": "maapetit.agent.main:main",
+            "--start-game": "maapetit.agent.start_game",
+            "--story-auction": "maapetit.agent.story_auction",
+            "--task-video": "maapetit.agent.task_video",
+        },
+    )
     print(
         f"Runtime cloaked: worker={cloak_report.worker_exe.name}, "
+        f"runtime_dlls={len(cloak_report.runtime_dll_map)}, "
+        f"native_dlls={len(cloak_report.native_dll_map)}, "
         f"runtime_pe_patches={cloak_report.runtime_pe_patches}, "
         f"native_pe_patches={cloak_report.native_pe_patches}, "
         f"rdata_patches={cloak_report.native_rdata_patches}, "
         f"facade_exports={cloak_report.facade_exports}",
         flush=True,
     )
-    verify_runtime(output)
+    verify_runtime(
+        output,
+        original_stems=tuple(
+            Path(name).stem
+            for name in (*cloak_report.runtime_dll_map.keys(), *cloak_report.native_dll_map.keys())
+        ),
+    )
     print(f"Runtime prepared: {output}", flush=True)
     return output
 
 
-def verify_runtime(output: Path):
+def verify_runtime(output: Path, *, original_stems: tuple[str, ...] = ()):
     output = output.resolve()
-    cloaked_worker = output / "runtime" / "dh-worker.exe"
-    cloaked_native = output / "native"
+    cloak_cfg = runtime_cloak.load_config(ROOT / "build/runtime-cloak.json")
+    cloaked_worker = output / cloak_cfg.target_runtime / cloak_cfg.target_executable
+    cloaked_native = output / cloak_cfg.target_native
     is_cloaked = cloaked_worker.is_file() and cloaked_native.is_dir()
     worker_exe = cloaked_worker if is_cloaked else output / "python/python.exe"
     if is_cloaked:
-        runtime_cloak.verify_cloaked_runtime(output)
+        runtime_cloak.verify_cloaked_runtime(output, cloak_cfg, original_stems=original_stems)
 
     # Importing main registers actions/recognitions; it does not start the socket server or control the game.
     check = """
@@ -406,13 +431,13 @@ Tasker.set_log_dir(str(root / 'debug'))
 resource = Resource()
 resource.use_cpu()
 job = resource.post_bundle(root / 'resource').wait()
-assert job.succeeded and resource.loaded, 'MaaFramework resource loading failed'
+assert job.succeeded and resource.loaded, 'Native resource loading failed'
 print('Runtime verified: native imports, OCR and pipeline resource loading.')
 """
     env = os.environ.copy()
     if is_cloaked:
         env.pop("MAAFW_BINARY_PATH", None)
-        env["DH_NATIVE_DIR"] = str(cloaked_native)
+        env[cloak_cfg.env_native_var] = str(cloaked_native)
     else:
         env["MAAFW_BINARY_PATH"] = str(output / "maafw")
         env["PYTHONUTF8"] = "1"

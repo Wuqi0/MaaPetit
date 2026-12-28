@@ -244,7 +244,7 @@ TRACE_SEQ_KEEP = 80  # ~140 KB each: the last 80 steps fit the export's size bud
 
 
 def _trace_frames_enabled() -> bool:
-    return (os.environ.get("DH_DEV_MODE") or os.environ.get("PI_MAAPETIT_DEV_MODE", "0")).strip() == "1"
+    return (os.environ.get("APP_DEV_MODE") or os.environ.get("PI_MAAPETIT_DEV_MODE", "0")).strip() == "1"
 
 
 def _trace_dir():
@@ -2414,7 +2414,7 @@ class TreeChoppingAction(CustomAction):
     def _run_route(self, context, argv) -> bool:
         params = parse_custom_param(argv.custom_action_param)
         runtime = Runtime(context)
-        version = (os.environ.get("DH_APP_VERSION") or os.environ.get("PI_MAAPETIT_APP_VERSION", "")).strip()[:32] or "未知"
+        version = (os.environ.get("APP_VERSION") or os.environ.get("PI_MAAPETIT_APP_VERSION", "")).strip()[:32] or "未知"
         runtime.log(f"自动砍树（版本 {version}）。")
         route_style = str(params.get("route_style") or DEFAULT_ROUTE_STYLE).strip().lower()
         from maapetit.agent.telemetry import record_task_metrics

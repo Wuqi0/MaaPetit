@@ -90,7 +90,7 @@ class OrtCtypesError(RuntimeError):
 def _onnxruntime_library_names() -> tuple[str, ...]:
     """Return platform-specific ONNX Runtime shared-library filenames."""
     if os.name == "nt":
-        return ("dh_infer_rt_013.dll", "onnxruntime_maa.dll")
+        return ("infer_rt.dll", "onnxruntime_maa.dll")
     if sys.platform == "darwin":
         return ("libonnxruntime_maa.dylib", "libonnxruntime.dylib")
     # MaaFramework 5.14.2 Linux 包实际附带 libonnxruntime.so.1（导出 VERS_1.19.2）。
@@ -105,7 +105,7 @@ def find_onnxruntime_dll(explicit_path: str | Path | None = None) -> Path | None
         candidates.append(Path(explicit_path))
     else:
         directories: list[Path] = []
-        for env_key in ("DH_NATIVE_DIR", "MAAFW_BINARY_PATH"):
+        for env_key in ("APP_NATIVE_DIR", "MAAFW_BINARY_PATH"):
             env_dir = os.environ.get(env_key)
             if env_dir:
                 directories.append(Path(env_dir))

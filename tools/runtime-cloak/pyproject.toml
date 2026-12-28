@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runtime-cloak"
+version = "0.1.0"
+description = "Name-independent Windows embedded runtime and native DLL cloaking tool"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+runtime-cloak = "runtime_cloak:main"

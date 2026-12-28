@@ -346,7 +346,7 @@ loop:
   StrCmp $2 "MaaPetit.exe" found
   StrCmp $2 "maapetitd.exe" found
   StrCmp $INSTDIR "" next
-  StrCmp $2 "dh-worker.exe" inspect_python
+  StrCmp $2 "worker.exe" inspect_python
   StrCmp $2 "python.exe" inspect_python
   StrCmp $2 "pythonw.exe" inspect_python
 next:

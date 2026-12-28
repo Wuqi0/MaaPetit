@@ -14,7 +14,7 @@ from maapetit.paths import app_root
 project_dir = app_root()
 data_dir = data_directory(project_dir)
 
-if not os.environ.get("DH_NATIVE_DIR") and not os.environ.get("MAAFW_BINARY_PATH"):
+if not os.environ.get("APP_NATIVE_DIR") and not os.environ.get("MAAFW_BINARY_PATH"):
     for native_dir in (
         project_dir / "native",
         Path.cwd() / "native",
@@ -23,7 +23,7 @@ if not os.environ.get("DH_NATIVE_DIR") and not os.environ.get("MAAFW_BINARY_PATH
     ):
         if native_dir.is_dir():
             if native_dir.name == "native":
-                os.environ["DH_NATIVE_DIR"] = str(native_dir)
+                os.environ["APP_NATIVE_DIR"] = str(native_dir)
             else:
                 os.environ["MAAFW_BINARY_PATH"] = str(native_dir)
             break
@@ -85,8 +85,8 @@ def main():
     socket_id = sys.argv[-1]
     if not AgentServer.start_up(socket_id):
         raise RuntimeError("AgentServer failed to start")
-    if os.environ.get("DH_NOTIFY_READY") == "1":
-        print("DH_WORKER_READY", flush=True)
+    if os.environ.get("APP_NOTIFY_READY") == "1":
+        print("WORKER_READY", flush=True)
     elif os.environ.get("MAAPETIT_NOTIFY_READY") == "1":
         print("MAAPETIT_AGENT_READY", flush=True)
     AgentServer.join()

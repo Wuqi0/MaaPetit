@@ -372,15 +372,15 @@ fn probe_output_is_truncated_for_display() {
 #[test]
 fn cloaked_worker_detection_and_env_key_mapping() {
     assert!(is_cloaked_worker_executable(Path::new(
-        "runtime/dh-worker.exe"
+        "runtime/worker.exe"
     )));
-    assert!(is_cloaked_worker_executable(Path::new("DH-WORKER.EXE")));
+    assert!(is_cloaked_worker_executable(Path::new("WORKER.EXE")));
     assert!(!is_cloaked_worker_executable(Path::new("python/python.exe")));
 
-    assert_eq!(cloak_pi_env_key("PI_MAAPETIT_DEV_MODE"), "DH_DEV_MODE");
+    assert_eq!(cloak_pi_env_key("PI_MAAPETIT_DEV_MODE"), "APP_DEV_MODE");
     assert_eq!(
         cloak_pi_env_key("PI_CLIENT_MAAFW_VERSION"),
-        "DH_CORE_VERSION"
+        "APP_CORE_VERSION"
     );
     assert_eq!(cloak_pi_env_key("PI_CLIENT_NAME"), "PI_CLIENT_NAME");
 }
@@ -391,12 +391,12 @@ fn resolve_worker_command_prefers_cloaked_runtime_when_present() {
     let root = dir.path();
     let rt = root.join("runtime");
     std::fs::create_dir_all(&rt).unwrap();
-    std::fs::write(rt.join("dh-worker.exe"), []).unwrap();
+    std::fs::write(rt.join("worker.exe"), []).unwrap();
     std::fs::write(rt.join("worker.entry"), []).unwrap();
 
     let (exe, args, cloaked) =
         resolve_worker_command(root.to_str().unwrap(), "--task-video", "maapetit.agent.task_video");
     assert!(cloaked);
-    assert!(exe.ends_with("dh-worker.exe"));
+    assert!(exe.ends_with("worker.exe"));
     assert_eq!(args, vec!["./runtime/worker.entry", "--task-video"]);
 }

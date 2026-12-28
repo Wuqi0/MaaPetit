@@ -29,11 +29,11 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["scripts", "build"]
+testpaths = ["tests", "tools/runtime-cloak"]
+pythonpath = ["scripts", "build", "tools/runtime-cloak"]
 
 [tool.ty.environment]
-extra-paths = ["scripts", "build"]
+extra-paths = ["scripts", "build", "tools/runtime-cloak"]
 # CI 与主运行环境为 Windows，固定目标平台避免 Linux/macOS 本地运行 ty check 时对 Win32 API 报误报
 python-platform = "win32"
 

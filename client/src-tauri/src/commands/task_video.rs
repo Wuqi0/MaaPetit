@@ -452,8 +452,8 @@ fn spawn_encoder(app: &Path, language: &str) -> io::Result<Child> {
     command.args(&worker_args).current_dir(app);
     if cloaked {
         command
-            .env("DH_APP_ROOT", app)
-            .env("DH_VIDEO_LANGUAGE", language);
+            .env("APP_RUNTIME_ROOT", app)
+            .env("APP_VIDEO_LANGUAGE", language);
     } else {
         command
             .env("MAAPETIT_ROOT", app)

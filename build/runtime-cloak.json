@@ -1,72 +1,54 @@
 {
   "schema_version": 1,
-  "prefix": "dh",
   "directories": {
-    "source_python": "python",
     "target_runtime": "runtime",
-    "source_native": "maafw",
     "target_native": "native",
-    "source_agent_binary": "MaaAgentBinary",
-    "target_agent_binary": "bin"
+    "target_nested_bin": "bin"
   },
   "worker": {
     "source_executable": "python.exe",
-    "target_executable": "dh-worker.exe",
+    "target_executable": "worker.exe",
     "remove_executables": [
       "pythonw.exe"
     ],
     "entry_script": "worker.entry",
-    "stdlib_archive": "dh_stdlib.dat",
+    "stdlib_archive": "stdlib.dat",
+    "env_root_var": "APP_RUNTIME_ROOT",
+    "env_native_var": "APP_NATIVE_DIR",
     "agent_args": [
       "./runtime/worker.entry",
       "--agent"
     ]
   },
-  "python_dlls": {
-    "python312.dll": "dh_rt_001.dll",
-    "python3.dll": "dh_rt_0.dll"
+  "runtime_dlls": {
+    "versioned_target": "rt_core.dll",
+    "abi_target": "rt_abi.dll"
   },
-  "native_dlls": {
-    "MaaFramework.dll": "dh_core_0001.dll",
-    "MaaToolkit.dll": "dh_tk_0002.dll",
-    "MaaAgentClient.dll": "dh_ipc_cli_003.dll",
-    "MaaAgentServer.dll": "dh_ipc_srv_004.dll",
-    "MaaUtils.dll": "dh_base5.dll",
-    "MaaWin32ControlUnit.dll": "dh_ctrl_w32_0000006.dll",
-    "MaaAdbControlUnit.dll": "dh_ctrl_adb_00007.dll",
-    "MaaCustomControlUnit.dll": "dh_ctrl_cst_00000008.dll",
-    "MaaGamepadControlUnit.dll": "dh_ctrl_gmp_000000009.dll",
-    "MaaRecordControlUnit.dll": "dh_ctrl_rec_00000010.dll",
-    "MaaReplayControlUnit.dll": "dh_ctrl_rpl_00000011.dll",
-    "ViGEmClient.dll": "dh_vpad_012.dll",
-    "onnxruntime_maa.dll": "dh_infer_rt_013.dll",
-    "opencv_world4_maa.dll": "dh_img_proc_00014.dll",
-    "fastdeploy_ppocr_maa.dll": "dh_ocr_eng_000000015.dll"
-  },
-  "dynamic_load_stems": {
-    "MaaWin32ControlUnit": "dh_ctrl_w32_0000006",
-    "MaaAdbControlUnit": "dh_ctrl_adb_00007",
-    "MaaCustomControlUnit": "dh_ctrl_cst_00000008",
-    "MaaGamepadControlUnit": "dh_ctrl_gmp_000000009",
-    "MaaRecordControlUnit": "dh_ctrl_rec_00000010",
-    "MaaReplayControlUnit": "dh_ctrl_rpl_00000011",
-    "ViGEmClient": "dh_vpad_012"
-  },
-  "facade_dll": {
-    "name": "dh_engine.dll",
-    "sources": [
-      "dh_core_0001.dll",
-      "dh_tk_0002.dll",
-      "dh_ipc_cli_003.dll"
+  "native": {
+    "module_prefix": "mod_",
+    "facade_name": "engine.dll",
+    "symbol_roles": {
+      "OrtGetApiBase": "infer_rt.dll"
+    },
+    "exclude_dlls": [
+      "DirectML.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "msvcp140.dll",
+      "msvcp140_1.dll",
+      "concrt140.dll",
+      "ucrtbase.dll"
     ]
   },
-  "audit_forbidden_tokens": [
-    "python",
-    "maa",
-    "onnx",
-    "opencv",
-    "fastdeploy",
-    "ppocr",
-    "vigem"
-  ]
+  "audit": {
+    "forbid_original_stems": true,
+    "extra_forbidden_tokens": [
+      "python",
+      "onnx",
+      "opencv",
+      "fastdeploy",
+      "ppocr",
+      "vigem"
+    ]
+  }
 }

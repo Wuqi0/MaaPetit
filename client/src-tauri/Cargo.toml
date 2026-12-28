@@ -75,7 +75,7 @@ version = "2.7.1"
 [package]
 name = "mxu"
 version.workspace = true
-description = "DeskHelper Desktop Utility"
+description = "DeskHelper Desktop Assistant"
 authors = ["DeskHelper contributors"]
 edition = "2021"
 

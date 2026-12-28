@@ -607,10 +607,10 @@ class CoastalSampleCollector:
         controller: _InfoController | None = None,
         enabled: bool | None = None,
     ) -> None:
-        enabled_env = (os.environ.get("DH_COASTAL_SAMPLES") or os.environ.get("PI_MAAPETIT_COASTAL_SAMPLES", "0")).strip()
-        dev_env = (os.environ.get("DH_DEV_MODE") or os.environ.get("PI_MAAPETIT_DEV_MODE", "0")).strip()
-        url = (os.environ.get("DH_COASTAL_UPLOAD_URL") or os.environ.get("PI_MAAPETIT_COASTAL_UPLOAD_URL", "")).strip()
-        self.version = (os.environ.get("DH_APP_VERSION") or os.environ.get("PI_MAAPETIT_APP_VERSION", "")).strip()
+        enabled_env = (os.environ.get("APP_COASTAL_SAMPLES") or os.environ.get("PI_MAAPETIT_COASTAL_SAMPLES", "0")).strip()
+        dev_env = (os.environ.get("APP_DEV_MODE") or os.environ.get("PI_MAAPETIT_DEV_MODE", "0")).strip()
+        url = (os.environ.get("APP_COASTAL_UPLOAD_URL") or os.environ.get("PI_MAAPETIT_COASTAL_UPLOAD_URL", "")).strip()
+        self.version = (os.environ.get("APP_VERSION") or os.environ.get("PI_MAAPETIT_APP_VERSION", "")).strip()
         self.url = url
         self.mode = str(mode or "coastal").strip() or "coastal"
         self.quota_path = quota_path

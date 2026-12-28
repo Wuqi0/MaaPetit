@@ -52,7 +52,7 @@ class InstallerPackagingTests(unittest.TestCase):
         self.assertEqual(safe_directory.count('${GetRoot} "$0" $1'), 1)
         self.assertIn('OpenProcess(i 0x1000', text)
         self.assertIn('QueryFullProcessImageNameW', text)
-        self.assertIn('dh-worker.exe', text)
+        self.assertIn('worker.exe', text)
         self.assertIn('python.exe', text)
         self.assertIn('pythonw.exe', text)
         self.assertIn('static file whitelist', text)

@@ -474,7 +474,7 @@ def _wait_direct_launch(host, program, timeout, record):
 
 def _configure_maafw_dir() -> Path | None:
     """Use packaged `native` or `maafw` when present; otherwise let `maa` load its wheel `bin`."""
-    for env_key in ("DH_NATIVE_DIR", "MAAFW_BINARY_PATH"):
+    for env_key in ("APP_NATIVE_DIR", "MAAFW_BINARY_PATH"):
         env_dir = os.environ.get(env_key)
         if env_dir:
             path = Path(env_dir)
@@ -483,7 +483,7 @@ def _configure_maafw_dir() -> Path | None:
             del os.environ[env_key]
     for candidate in (ROOT / "native", Path.cwd() / "native"):
         if candidate.is_dir():
-            os.environ["DH_NATIVE_DIR"] = str(candidate)
+            os.environ["APP_NATIVE_DIR"] = str(candidate)
             return candidate
     for candidate in (ROOT / "maafw", Path.cwd() / "maafw"):
         if candidate.is_dir():

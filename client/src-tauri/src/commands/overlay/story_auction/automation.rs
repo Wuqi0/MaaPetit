@@ -172,10 +172,10 @@ fn run(
     if cloaked {
         if let Ok(binaries) = maapetit_maa::get_maafw_dir() {
             if binaries.is_dir() {
-                command.env("DH_NATIVE_DIR", binaries);
+                command.env("APP_NATIVE_DIR", binaries);
             }
         }
-        command.env("DH_APP_ROOT", &root);
+        command.env("APP_RUNTIME_ROOT", &root);
     } else {
         // A source checkout uses the Maa wheel's own binaries, a package uses maafw/.
         let binaries = root.join("maafw");

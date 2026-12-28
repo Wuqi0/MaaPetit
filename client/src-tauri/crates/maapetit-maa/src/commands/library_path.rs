@@ -5,7 +5,7 @@ use std::path::PathBuf;
 #[cfg(windows)]
 pub const CLOAKED_NATIVE_DIR: &str = "native";
 #[cfg(windows)]
-pub const CLOAKED_NATIVE_FACADE: &str = "dh_engine.dll";
+pub const CLOAKED_NATIVE_FACADE: &str = "engine.dll";
 #[cfg(windows)]
 pub const CLOAKED_AGENT_BIN_DIR: &str = "bin";
 
@@ -33,7 +33,7 @@ fn find_venv_maafw_dir(root: &std::path::Path, library: &str) -> Option<PathBuf>
 }
 
 /// 获取可执行文件所在目录下的原生运行库子目录：
-/// Windows 发布包优先使用去特征化目录 `native/`（含 `dh_engine.dll`），
+/// Windows 发布包优先使用去特征化目录 `native/`（含 `engine.dll`），
 /// 否则回退到 `maafw/`；debug 构建下继续按约定回退到 `.venv` 中的 `maa/bin`。
 pub fn get_maafw_dir() -> Result<PathBuf, String> {
     let exe_dir = get_exe_directory()?;

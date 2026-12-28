@@ -854,10 +854,10 @@ fn has_python_interpreter_dll(python_dir: &Path) -> bool {
 
 #[cfg(windows)]
 fn has_cloaked_runtime(exe_dir: &Path) -> bool {
-    let native_ok = exe_dir.join("native").join("dh_engine.dll").is_file();
+    let native_ok = exe_dir.join("native").join("engine.dll").is_file();
     let runtime_dir = exe_dir.join("runtime");
-    let worker_ok = runtime_dir.join("dh-worker.exe").is_file();
-    let vm_dll_ok = runtime_dir.join("dh_rt_001.dll").is_file()
+    let worker_ok = runtime_dir.join("worker.exe").is_file();
+    let vm_dll_ok = runtime_dir.join("rt_core.dll").is_file()
         || has_python_interpreter_dll(&runtime_dir);
     native_ok && worker_ok && vm_dll_ok
 }
@@ -1722,11 +1722,11 @@ mod install_integrity_tests {
         let dir = make_temp_dir("cloaked_healthy");
         fs::create_dir_all(dir.join("native")).unwrap();
         fs::create_dir_all(dir.join("runtime")).unwrap();
-        fs::write(dir.join("native").join("dh_engine.dll"), b"").unwrap();
-        fs::write(dir.join("runtime").join("dh-worker.exe"), b"").unwrap();
+        fs::write(dir.join("native").join("engine.dll"), b"").unwrap();
+        fs::write(dir.join("runtime").join("worker.exe"), b"").unwrap();
         assert_eq!(check_install_integrity(&dir), Some("incomplete"));
 
-        fs::write(dir.join("runtime").join("dh_rt_001.dll"), b"").unwrap();
+        fs::write(dir.join("runtime").join("rt_core.dll"), b"").unwrap();
         assert_eq!(check_install_integrity(&dir), None);
         let _ = fs::remove_dir_all(&dir);
     }

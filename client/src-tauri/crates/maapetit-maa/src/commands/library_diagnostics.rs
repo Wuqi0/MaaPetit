@@ -290,11 +290,9 @@ fn probe_vc_runtimes(directory: &Path, required_msvc: Option<(u16, u16)>) -> (Va
 #[cfg(windows)]
 fn probe_direct_dependencies(directory: &Path) -> Value {
     let mut probes = Vec::new();
+    let mut candidates: Vec<PathBuf> = Vec::new();
     for name in [
-        "dh_base5.dll",
-        "dh_infer_rt_013.dll",
-        "dh_img_proc_00014.dll",
-        "dh_ocr_eng_000000015.dll",
+        "infer_rt.dll",
         "MaaUtils.dll",
         "onnxruntime_maa.dll",
         "opencv_world4_maa.dll",
@@ -302,9 +300,30 @@ fn probe_direct_dependencies(directory: &Path) -> Value {
     ] {
         let candidate = directory.join(name);
         if candidate.is_file() {
-            let resolved = candidate.canonicalize().unwrap_or(candidate);
-            probes.push(native_probe(&resolved, 0x8));
+            candidates.push(candidate);
         }
+    }
+    if let Ok(entries) = std::fs::read_dir(directory) {
+        let mut extra: Vec<PathBuf> = entries
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| {
+                path.is_file()
+                    && path
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .is_some_and(|n| {
+                            let lower = n.to_ascii_lowercase();
+                            lower.starts_with("mod_") && lower.ends_with(".dll")
+                        })
+            })
+            .collect();
+        extra.sort();
+        candidates.extend(extra);
+    }
+    for candidate in candidates {
+        let resolved = candidate.canonicalize().unwrap_or(candidate);
+        probes.push(native_probe(&resolved, 0x8));
     }
     json!(probes)
 }

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "directories": {
+    "target_runtime": "runtime",
+    "target_native": "native",
+    "target_nested_bin": "bin"
+  },
+  "worker": {
+    "source_executable": "python.exe",
+    "target_executable": "worker.exe",
+    "remove_executables": [
+      "pythonw.exe"
+    ],
+    "entry_script": "worker.entry",
+    "stdlib_archive": "stdlib.dat",
+    "env_root_var": "APP_RUNTIME_ROOT",
+    "env_native_var": "APP_NATIVE_DIR",
+    "agent_args": [
+      "./runtime/worker.entry",
+      "--agent"
+    ]
+  },
+  "runtime_dlls": {
+    "versioned_target": "rt_core.dll",
+    "abi_target": "rt_abi.dll"
+  },
+  "native": {
+    "module_prefix": "mod_",
+    "facade_name": "engine.dll",
+    "symbol_roles": {
+      "OrtGetApiBase": "infer_rt.dll"
+    },
+    "exclude_dlls": [
+      "DirectML.dll",
+      "vcruntime140.dll",
+      "vcruntime140_1.dll",
+      "msvcp140.dll",
+      "msvcp140_1.dll",
+      "concrt140.dll",
+      "ucrtbase.dll"
+    ]
+  },
+  "audit": {
+    "forbid_original_stems": true,
+    "extra_forbidden_tokens": [
+      "python",
+      "onnx",
+      "opencv",
+      "fastdeploy",
+      "ppocr",
+      "vigem"
+    ]
+  }
+}
