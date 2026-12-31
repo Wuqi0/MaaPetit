@@ -184,6 +184,38 @@ class RepoRuntimeCloakIntegrationTests(unittest.TestCase):
                 else:
                     os.environ.pop("MAAFW_BINARY_PATH", None)
 
+    def test_worker_entry_propagates_integer_exit_code(self) -> None:
+        cloak_dir = str(REPO_ROOT / "tools" / "runtime-cloak")
+        if cloak_dir not in sys.path:
+            sys.path.insert(0, cloak_dir)
+        import runtime_cloak
+
+        cfg = runtime_cloak.load_config(REPO_ROOT / "build" / "runtime-cloak.json")
+        entry_source = runtime_cloak._render_worker_entry(
+            cfg,
+            {"--benchmark": "fake_bench:main"},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            entry_path = root / "worker.entry"
+            entry_path.write_text(entry_source, encoding="utf-8")
+            (root / "fake_bench.py").write_text(
+                "import sys\ndef main():\n    arg = sys.argv[1] if len(sys.argv) > 1 else '0'\n    return None if arg == 'none' else int(arg)\n",
+                encoding="utf-8",
+            )
+            env = {**os.environ, "PYTHONPATH": str(root)}
+            for arg, expected in [("0", 0), ("1", 1), ("2", 2), ("none", 0)]:
+                res = subprocess.run(
+                    [sys.executable, str(entry_path), "--benchmark", arg],
+                    cwd=root,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                    check=False,
+                )
+                self.assertEqual(res.returncode, expected, f"arg={arg} stderr={res.stderr}")
+
 
 if __name__ == "__main__":
     unittest.main()

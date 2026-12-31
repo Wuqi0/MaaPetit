@@ -1075,7 +1075,8 @@ def main() -> int:
     if ":" in target:
         mod_name, func_name = target.split(":", 1)
         module = importlib.import_module(mod_name)
-        getattr(module, func_name)()
+        result = getattr(module, func_name)()
+        return result if isinstance(result, int) and not isinstance(result, bool) else 0
     else:
         runpy.run_module(target, run_name="__main__")
     return 0
