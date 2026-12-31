@@ -23,11 +23,42 @@ Powered by [MaaFramework](https://github.com/MaaXYZ/MaaFramework) & [MXU](https:
 
 </div>
 
+> [!CAUTION]
+>
+> 近期如出现非官方账号二次分发、捆绑销售本软件或冒充官方进行“防封”宣传的情况，请务必保持警惕。通过非官方途径获取的安装包或整合包可能**含有病毒或恶意代码**，且通常并非最新版本。请务必从 [GitHub Releases](https://github.com/architect9331/MaaPetit/releases) 或[官方网站](https://maapetit.com)等官方渠道下载。
+
+## ⚠️ 免责声明与风险提示
+
+> [!NOTE]
+>
+> 本软件为第三方开源辅助工具，仅通过识别游戏画面、文字及声音并模拟常规键鼠交互动作来简化《星布谷地》的重复性操作，不读取或修改游戏进程内存、不向游戏进程注入代码，也不修改任何游戏文件或数据。
+>
+> 本项目遵循相关法律法规，开源、免费且仅供个人学习与技术交流使用，请勿用于任何商业或营利性目的。
+
+1. **用途声明**：本项目（MaaPetit）仅用于个人学习交流图像识别与自动化测试技术，属于非营利性的开源学习工具，请勿将本项目用于商业盈利或任何非法用途。
+2. **版权归属**：本项目所涉及的游戏画面、文本、图标及相关素材的著作权均归游戏开发商与运营商所有。本项目为第三方开源项目，与《星布谷地》官方运营团队没有任何关联。
+3. **完全免费**：本项目在 GitHub 完全免费开源（[Mirror酱](https://mirrorchyan.com/zh/projects?rid=MaaPetit&source=maapetit_readme) 仅为可选的高速下载与更新分发渠道）。若您未被告知以上内容并付费购买了本项目、整合包或其衍生修改版本，请您立即向商家申请退款。
+4. **风险自担**：请合理使用辅助工具，并遵守《星布谷地》相关用户协议与法律法规。由于使用本项目可能导致的任何风险（包括但不限于账号异常、功能限制、收益追缴、游戏封禁、误操作损耗物品或设备问题等），均需由使用者自行评估并承担，本项目开发者及贡献者不承担任何形式的责任。
+
+> [!CAUTION]
+>
+> 上述“不读内存、不改文件”的技术边界**不构成**游戏运营方对使用本工具的许可。游戏运营方仍可能依据其用户协议与反外挂规则，对使用第三方自动化工具的账号采取限制功能、扣除收益或封禁等措施；同时，自动操作亦存在因画面变化或配置不当导致误耗物品等不可逆风险。
+>
+> 游戏官方条款参考：国服 [《用户协议》](https://planet.mihoyo.com/terms/user) / [《隐私政策》](https://planet.mihoyo.com/terms/privacy) ｜ 国际服 [《用户协议》](https://planet.hoyoverse.com/en-us/terms/user) / [《隐私政策》](https://planet.hoyoverse.com/en-us/terms/privacy)
+>
+> 请在使用前充分了解并自愿承担可能带来的所有风险，详细条款请参阅 [MaaPetit 风险声明与免责协议](docs/zh-cn/manual/risk-disclaimer.md) 及 [MaaPetit 用户协议](docs/zh-cn/manual/user-agreement.md)。
+
 ## 下载与安装
 
-前往 [Releases](https://github.com/architect9331/MaaPetit/releases) 下载 **Windows x64 运行包**（`MaaPetit-v*-win-x86_64.zip`），完整解压到普通目录后启动 `MaaPetit.exe`。
+前往 [GitHub Releases](https://github.com/architect9331/MaaPetit/releases) 选择对应系统的安装包或便携包：
 
-Apple Silicon Mac 可使用 **macOS 14+ 运行包**（`MaaPetit-v*-macos-aarch64.dmg`），将应用拖入应用程序目录后按 [macOS 配置与构建说明](docs/zh-cn/manual/macos.md) 授权并配置游戏托管方案（默认 MacGacha）。
+| 系统 | 下载 | 说明 |
+| --- | --- | --- |
+| Windows | [![Setup x64](https://img.shields.io/badge/Setup-x64-1f6feb)](https://github.com/architect9331/MaaPetit/releases)<br>[![Portable x64](https://img.shields.io/badge/Portable-x64-56b4d3)](https://github.com/architect9331/MaaPetit/releases) | 推荐安装包（支持后台静默更新）；便携包完整解压到普通目录后运行 `MaaPetit.exe` |
+| macOS | [![Apple Silicon DMG](https://img.shields.io/badge/Apple_Silicon-DMG-555555?logo=apple&logoColor=white)](https://github.com/architect9331/MaaPetit/releases) | 仅 Apple Silicon（macOS 14+），DMG 拖入应用程序目录（[macOS 指南](docs/zh-cn/manual/macos.md)） |
+| Linux | [![Tar.gz x64](https://img.shields.io/badge/Tar.gz-x64-e95420?logo=linux&logoColor=white)](https://github.com/architect9331/MaaPetit/releases) | 便携包，解压后运行 `./MaaPetit.sh` |
+
+> Releases 附件中 `*.patch.zip`、`*-update.json` 仅供软件内自动更新使用，请勿手动下载。
 
 只需浏览器控制时，可在解压目录运行 `maapetitd.exe`。首次连接、局域网证书与定时任务见[无头服务](docs/zh-cn/manual/settings.md#无头服务)。
 
@@ -103,7 +134,74 @@ Apple Silicon Mac 可使用 **macOS 14+ 运行包**（`MaaPetit-v*-macos-aarch64
 
 ## 参与开发
 
-欢迎提交代码、分享实机截图与使用反馈。提议或开发新功能前请先查阅[功能永久不予实现声明](docs/zh-cn/develop/non-goals.md)；环境准备与构建流程见[本地构建与打包](docs/zh-cn/develop/build.md)，客户端与 Python Agent 协作方式见[系统架构](docs/zh-cn/develop/architecture.md)。
+代码、实机截图和使用反馈都欢迎。这一节带你认识代码：它分成几块，东西放在哪，从哪里下手。
+
+### 三块代码，一次任务怎么走
+
+| 块 | 代码 | 管什么 |
+| --- | --- | --- |
+| 客户端（TypeScript、React） | [`client/src/`](client/src) | 你看到的页面，桌面窗口和浏览器用同一份 |
+| 主机端（Rust、Tauri） | [`client/src-tauri/`](client/src-tauri) | 在你电脑上、页面背后运行的程序：启动任务，替每个游戏账号存记录，回答页面的问题 |
+| 智能体（Python） | [`src/maapetit/agent/`](src/maapetit/agent) | 看游戏画面，再点、按、走。是一段自动操作的程序，不是大模型 |
+
+智能体通过 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 截图和操作游戏。以「扫描背包」为例：
+
+```mermaid
+flowchart LR
+  A["玩家在页面上点开始"]
+  B["主机端叫起智能体"]
+  C["智能体一页页看完背包，写一份报告"]
+  D["主机端把报告存进这个账号的记录"]
+  E["页面重新读记录，显示出来"]
+  A --> B --> C --> D --> E
+```
+
+### 东西放在哪
+
+同一类东西只放在一个地方，别处都来问它。下面两张清单里，写在上面的文件夹可以用写在它下面的，反过来不行。放错了，测试会说该放哪。
+
+```text
+客户端 client/src/
+  features/     一个页面一个文件夹
+  components/   几个页面都用的：按钮，弹窗，一样东西怎么显示
+  hooks/        几个页面都用的 React hook
+  flows/        要办成的一件事：扫描背包，按队列做家具
+  runs/         任务怎么开始、怎么停下、完了以后做什么
+  services/     问主机端、上网，和在后台一直做着的
+  stores/       程序的设置，和它现在的状态
+  tasks/        自动流（你排好的任务清单）里，一个任务有哪些选项
+  records/      玩家的东西：库存，收集标记，愿望单，和照着它们算的
+  catalog/      游戏的资料：菜谱，物品，友邻喜欢什么
+  utils/ types/  哪里都用得上的小工具
+
+智能体 src/maapetit/agent/
+  action/       要走路、一直按着键的任务：钓鱼，砍树，寻路，常驻辅助
+  cooking/  backpack/  album/  crafting/  neighbors/   游戏里的一处一个包，互相不用
+  shared/       物品、账号，不止一处会出现的画面
+  layers/       怎么看画面、怎么点、怎么翻清单
+```
+
+### 从哪里下手
+
+| 你想 | 从这里看起 |
+| --- | --- |
+| 改一个页面 | `client/src/features/` 下它的文件夹 |
+| 页面上的数算错了 | `client/src/records/` 里管它的那个模块。页面只显示答案，不自己算 |
+| 游戏更新了，补家具、菜谱、作物 | 资料在 `client/src/data/`、`client/src/catalog/` 和 `resource/data/`。不少是脚本从网上整理出来的，先看 `scripts/` 里有没有对应的 `sync_…`、`build_…`，有就重跑，不手改 |
+| 助手认不出某个画面 | 灶台、背包这些在各自的包里；主界面、手机、对话框在 `src/maapetit/agent/shared/` |
+| 给常驻辅助多加一样 | `src/maapetit/agent/action/assist/kinds/`，照着 `jump.py` 写 |
+| 加一个页面、一份记录、一项设置、一种扫描 | [照着写：每一样要写哪几处](docs/zh-cn/develop/layered-framework.md#加一样同类的东西写哪几处) |
+| 知道一个新文件放哪 | [从上往下问，第一个答「是」的就是](docs/zh-cn/develop/layered-framework.md#一个新文件放哪) |
+| 找某件事在哪里决定 | [要改这件事，去哪里](docs/zh-cn/develop/layered-framework.md#要改这件事去哪里) |
+
+### 第一次提代码
+
+1. 先看[永久不做的功能](docs/zh-cn/develop/non-goals.md)，再到 [Issue](https://github.com/architect9331/MaaPetit/issues) 和 [PR](https://github.com/architect9331/MaaPetit/pulls) 里看有没有人在做。
+2. Fork 一份，从最新的 `main` 建一个分支，照[本地构建与打包](docs/zh-cn/develop/build.md)装好环境。
+3. 改完跑对应的检查，命令都在 [AGENTS.md](AGENTS.md) 的第 5 节。
+4. 开 PR。模板会提示写什么：改了什么、怎么试的、没试到什么。约定见[参与贡献](docs/zh-cn/develop/contributing.md)。
+
+用 AI 写代码的，先让它读 [AGENTS.md](AGENTS.md)。想看整体设计，读[系统架构](docs/zh-cn/develop/architecture.md)和[设计约定](DESIGN.md)。
 
 ## 交流与反馈
 
@@ -117,6 +215,8 @@ Apple Silicon Mac 可使用 **macOS 14+ 运行包**（`MaaPetit-v*-macos-aarch64
 如果 MaaPetit 帮你省下了时间，欢迎点个 [⭐ Star](https://github.com/architect9331/MaaPetit) 支持我们。
 
 ## 致谢
+
+**特别致谢：[布谷小调 / 听谱（xingbugudi-music-tool）](https://github.com/Yun-19999/xingbugudi-music-tool)**。本项目的自动音乐（地砖/乐器）工作台参考了听谱 v2.1.0 的主旋律跟踪、调性拟合与节奏转谱思路，并接入[布谷小调公开曲库](https://bugu-tunes.yixiaojiu.top/)：玩家可以在应用内按曲名、乐器和难度搜索，并一键导入公开曲谱。感谢布谷小调与听谱的作者，以及每一位为曲库贡献乐谱的编谱者！
 
 - [MaaFramework](https://github.com/MaaXYZ/MaaFramework)：自动化框架。
 - [MXU](https://github.com/MistEO/MXU)：桌面客户端基础。

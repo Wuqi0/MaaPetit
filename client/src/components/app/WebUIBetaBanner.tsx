@@ -9,7 +9,7 @@ export function WebUIBetaBanner() {
   if (isTauri() || dismissed) return null;
 
   return (
-    <div className="flex items-center gap-2 px-3 py-1.5 text-xs bg-amber-500/15 text-amber-700 dark:text-amber-300 border-b border-amber-500/20 select-none shrink-0">
+    <div className="flex items-center gap-2 px-3 py-1.5 text-xs bg-[var(--color-warning-bg)] text-warning border-b border-[var(--color-warning-border)] select-none shrink-0">
       <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
         <path
           fillRule="evenodd"
@@ -24,7 +24,7 @@ export function WebUIBetaBanner() {
       </span>
       <button
         onClick={() => setDismissed(true)}
-        className="shrink-0 p-0.5 rounded-lg hover:bg-amber-500/20 transition-colors"
+        className="shrink-0 p-0.5 rounded-lg hover:bg-bg-hover transition-colors"
         aria-label={t('common.close')}
       >
         <svg

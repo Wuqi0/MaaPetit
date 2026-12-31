@@ -24,13 +24,13 @@ import {
   getUpdateSavePath,
   installUpdate,
   isActionableGitHubError,
-  isDebugVersion,
   isExecutableInstaller,
   platformHasInstallableUpdate,
   restartApp,
   savePendingUpdateInfo,
   saveUpdateCompleteInfo,
 } from './updateService';
+import { isDebugVersion } from '@/utils/version';
 
 let applying = false;
 let lastBackgroundCheck = Number.NEGATIVE_INFINITY;

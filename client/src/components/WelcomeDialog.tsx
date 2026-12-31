@@ -10,9 +10,11 @@ import {
   resolveI18nText,
 } from '@/services/contentResolver';
 import { getInterfaceLangKey } from '@/i18n';
-import { isTauri, loggers } from '@/utils';
+import { loggers } from '@/utils/logger';
+import { isTauri } from '@/utils/paths';
 import { toDisplayName } from '@/utils/displayName';
 import { DialogFrame } from '@/components/ui/DialogFrame';
+import './WelcomeDialog.css';
 
 type WelcomeContentState =
   | { status: 'loading'; html: ''; hash: '' }
@@ -124,6 +126,7 @@ function WelcomeDialogView({
       open
       onClose={onClose}
       width={580}
+      className="mp-welcome-dialog"
       title={title}
       closeLabel={t('common.close')}
       footer={
