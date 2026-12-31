@@ -400,6 +400,7 @@ def prepare(output: Path, *, verify: bool = True, clean: bool = False) -> Path:
         source_nested_bin="MaaAgentBinary",
         worker_modes={
             "--agent": "maapetit.agent.main:main",
+            "--benchmark": "maapetit.benchmark_worker:main",
             "--start-game": "maapetit.agent.start_game",
             "--story-auction": "maapetit.agent.story_auction",
             "--task-video": "maapetit.agent.task_video",

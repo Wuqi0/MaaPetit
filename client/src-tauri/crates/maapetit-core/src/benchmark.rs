@@ -153,8 +153,6 @@ fn resolve_request(request: InferenceBenchmarkRequest) -> Result<ResolvedRequest
 
 fn benchmark_args(root: &Path, request: &ResolvedRequest) -> Vec<String> {
     let mut args = vec![
-        "-m".to_string(),
-        "maapetit.benchmark_worker".to_string(),
         "--root".to_string(),
         root.to_string_lossy().into_owned(),
         "--backend".to_string(),
@@ -263,26 +261,35 @@ fn run_blocking(request: ResolvedRequest) -> Result<Value, BenchmarkError> {
             "找不到 DeskHelper 资源目录，请检查安装文件是否完整。".to_string(),
         ));
     }
-    let python =
-        maapetit_maa::resolve_agent_exec_path("./python/python.exe", &root.to_string_lossy());
+    let (python, mut args, is_cloaked) = maapetit_maa::resolve_worker_command(
+        &root.to_string_lossy(),
+        "--benchmark",
+        "maapetit.benchmark_worker",
+    );
     if !python_command_is_usable(&python) {
-        log::warn!("[benchmark] 找不到 Python 解释器: {}", python.display());
+        log::warn!("[benchmark] 找不到工作进程可执行文件: {}", python.display());
         return Err(BenchmarkError::Execution(
-            "找不到可用的 Python 解释器，请检查安装文件或环境配置。".to_string(),
+            "找不到可用的运行组件，请检查安装文件或环境配置。".to_string(),
         ));
     }
+    args.extend(benchmark_args(&root, &request));
 
     let mut command = Command::new(&python);
     command
-        .args(benchmark_args(&root, &request))
+        .args(&args)
         .current_dir(&root)
         .env("APP_ROOT", &root)
         .env("APP_NATIVE_DIR", root.join("native"))
-        .env("PYTHONUTF8", "1")
-        .env("PYTHONIOENCODING", "utf-8")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped());
+    if is_cloaked {
+        maapetit_maa::scrub_cloaked_child_env(&mut command);
+    } else {
+        command
+            .env("PYTHONUTF8", "1")
+            .env("PYTHONIOENCODING", "utf-8");
+    }
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
@@ -452,7 +459,7 @@ mod tests {
                 device: None,
             },
         );
-        assert_eq!(args[0..3], ["-m", "maapetit.benchmark_worker", "--root"]);
+        assert_eq!(args[0], "--root");
         assert!(args.contains(&"both".to_string()));
         assert_eq!(args[args.len() - 2], "--warmup");
         assert_eq!(args[args.len() - 1], "2");
