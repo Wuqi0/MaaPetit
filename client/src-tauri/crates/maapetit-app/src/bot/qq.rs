@@ -86,7 +86,7 @@ fn handshake_payload(token: &str, resume: Option<&ResumeState>) -> Value {
                 "token": format!("QQBot {token}"),
                 "intents": QQ_INTENTS_GROUP_AND_C2C,
                 "shard": [0, 1],
-                "properties": {"$os": "windows", "$browser": "maapetit", "$device": "maapetit"},
+                "properties": {"$os": "windows", "$browser": "deskhelper", "$device": "deskhelper"},
             }
         }),
     }

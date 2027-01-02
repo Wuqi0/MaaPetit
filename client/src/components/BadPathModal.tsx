@@ -7,7 +7,7 @@ import { flushFileLogs } from '@/utils/logger';
 
 export type BadPathType = 'root' | 'temp' | 'patch' | 'incomplete';
 
-const RELEASES_URL = 'https://github.com/architect9331/MaaPetit/releases';
+const RELEASES_URL = '';
 
 interface BadPathModalProps {
   show: boolean;
@@ -24,6 +24,7 @@ export function BadPathModal({ show, type }: BadPathModalProps) {
   };
 
   const handleOpenReleases = () => {
+    if (!RELEASES_URL) return;
     void import('@tauri-apps/plugin-opener')
       .then(({ openUrl }) => openUrl(RELEASES_URL))
       .catch(() => {

@@ -13,9 +13,10 @@ import {
   type IntegrityReport,
 } from '@/stores/integrityStore';
 
-const OFFICIAL_RELEASES_URL = 'https://github.com/architect9331/MaaPetit/releases';
+const OFFICIAL_RELEASES_URL = '';
 
 function openExternalUrl(url: string): void {
+  if (!url) return;
   if (!isTauri()) {
     window.open(url, '_blank', 'noopener,noreferrer');
     return;

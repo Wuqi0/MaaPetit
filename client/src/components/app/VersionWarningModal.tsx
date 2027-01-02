@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-const RELEASES_URL = 'https://github.com/architect9331/MaaPetit/releases';
+const RELEASES_URL = '';
 
 interface VersionWarningModalProps {
   current: string;
@@ -12,6 +12,7 @@ export function VersionWarningModal({ current, minimum, onClose }: VersionWarnin
   const { t } = useTranslation();
 
   const handleOpenReleases = () => {
+    if (!RELEASES_URL) return;
     void import('@tauri-apps/plugin-opener')
       .then(({ openUrl }) => openUrl(RELEASES_URL))
       .catch(() => {

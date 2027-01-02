@@ -151,6 +151,9 @@ jobs:
         shell: pwsh
         env:
           CARGO_INCREMENTAL: '0'
+          RUSTFLAGS: "--remap-path-prefix=${{ github.workspace }}=/src --remap-path-prefix=${{ runner.temp }}=/tmp --remap-path-prefix=C:\\Users\\runneradmin\\.cargo=/cargo --remap-path-prefix=C:\\Users\\runneradmin\\.rustup=/rustup"
+          CFLAGS: "/d1trimfile:${{ github.workspace }}"
+          CXXFLAGS: "/d1trimfile:${{ github.workspace }}"
         run: ./scripts/build.ps1 -Action Build
       - name: Package and verify release packages
         shell: pwsh
@@ -173,7 +176,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Release packaging failed' }
       - uses: actions/upload-artifact@v6
         with:
-          name: MaaPetit-Windows-x64
+          name: DeskHelper-Windows-x64
           path: artifacts/*
           if-no-files-found: error
           retention-days: 14
@@ -202,7 +205,7 @@ jobs:
           cache-dependency-glob: uv.lock
       - uses: actions/download-artifact@v7
         with:
-          name: MaaPetit-Windows-x64
+          name: DeskHelper-Windows-x64
           path: artifacts
       - name: Publish a new project version
         id: publish

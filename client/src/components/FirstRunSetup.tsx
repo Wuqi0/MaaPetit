@@ -37,7 +37,7 @@ import type { PresetItem } from '@/types/interface';
 
 /** Raise this and the copy in App.tsx when the notice changes materially. */
 const SETUP_VERSION = 1;
-const REPO_URL = 'https://github.com/architect9331/MaaPetit';
+const REPO_URL = '';
 const WIZARD_TEMP_IDS_STORAGE_KEY = 'maapetit-first-run-wizard-ids';
 
 function readPersistedWizardIds(): string[] {

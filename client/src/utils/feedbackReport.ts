@@ -5,8 +5,7 @@ import { formatLocalDateTime, redactSensitiveText } from './logFormatter';
 import { feedbackNotificationSecrets, sanitizeNotificationText } from './notificationText';
 import { STARTUP_FREE_NOTICE_LOG_ID } from './runtimeLogPersistence';
 
-export const feedbackUrl =
-  'https://github.com/architect9331/MaaPetit/issues/new?template=bug_report.yml';
+export const feedbackUrl = '';
 
 const reportRadius = 10;
 const recentLimit = 2 * reportRadius + 1;
