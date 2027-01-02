@@ -286,7 +286,7 @@ def test_blind_task_defaults_match_runtime():
     root = Path(__file__).resolve().parents[1]
     config = json.loads((root / 'tasks/TreeChopping.json').read_bytes())
     options = config['option']
-    node = json.loads((root / 'resource/pipeline/common.json').read_bytes())['MaaPetit_TreeChopping']
+    node = json.loads((root / 'resource/pipeline/common.json').read_bytes())['DeskHelper_TreeChopping']
     params = node['custom_action_param'].copy()
     assert params['route_style'] == options['TreeChopping_Route']['default_case'] == tc.DEFAULT_ROUTE_STYLE == 'line'
     assert params['chop_hold_s'] == float(options['TreeChopping_ChopHold']['inputs'][0]['default']) == 3.5
@@ -294,7 +294,7 @@ def test_blind_task_defaults_match_runtime():
     switch = options['TreeChopping_AutoPickup']
     assert switch['type'] == 'switch' and switch['default_case'] == 'Yes'
     assert params['auto_pickup'] is BlindLayout.parse({}).auto_pickup is True
-    assert {c['name']: c['pipeline_override']['MaaPetit_TreeChopping']['custom_action_param']
+    assert {c['name']: c['pipeline_override']['DeskHelper_TreeChopping']['custom_action_param']
             for c in switch['cases']} == {'Yes': {'auto_pickup': True}, 'No': {'auto_pickup': False}}
     assert {c['name']: c.get('option', []) for c in switch['cases']} == {
         'Yes': ['TreeChopping_PickupOnMove'], 'No': [],
@@ -302,7 +302,7 @@ def test_blind_task_defaults_match_runtime():
     on_move = options['TreeChopping_PickupOnMove']
     assert on_move['type'] == 'switch' and on_move['default_case'] == 'No'
     assert params['pickup_on_move'] is BlindLayout.parse({}).pickup_on_move is False
-    assert {c['name']: c['pipeline_override']['MaaPetit_TreeChopping']['custom_action_param']
+    assert {c['name']: c['pipeline_override']['DeskHelper_TreeChopping']['custom_action_param']
             for c in on_move['cases']} == {'Yes': {'pickup_on_move': True}, 'No': {'pickup_on_move': False}}
     assert not {'TreeChopping_BlindEntry', 'TreeChopping_BlindTaps', 'TreeChopping_BlindAutoEat'}.intersection(options)
     for case in options['TreeChopping_Route']['cases']:
@@ -312,7 +312,7 @@ def test_blind_task_defaults_match_runtime():
         assert ('TreeChopping_ChopHold' in children) == (case['name'] in ('line', 'low_angle_backward'))
         assert ('TreeChopping_BlindChopHold' in children) == (case['name'] == 'blind')
     assert options['TreeChopping_BlindChopHold']['inputs'][0]['default'] == '1.5'
-    assert options['TreeChopping_BlindChopHold']['pipeline_override']['MaaPetit_TreeChopping']['custom_action_param'] == {'blind_chop_hold_s': '{seconds}'}
+    assert options['TreeChopping_BlindChopHold']['pipeline_override']['DeskHelper_TreeChopping']['custom_action_param'] == {'blind_chop_hold_s': '{seconds}'}
     for name, option in options.items():
         if not name.startswith('TreeChopping_Blind'):
             continue
@@ -320,7 +320,7 @@ def test_blind_task_defaults_match_runtime():
             params.update({field['name']: field['default'] for field in option['inputs']})
         else:
             case = next(c for c in option['cases'] if c['name'] == option['default_case'])
-            params.update(case['pipeline_override']['MaaPetit_TreeChopping']['custom_action_param'])
+            params.update(case['pipeline_override']['DeskHelper_TreeChopping']['custom_action_param'])
     layout = BlindLayout.parse(params)
     assert layout == BlindLayout()
     assert (layout.rows, layout.columns, layout.spacing, layout.across, layout.bridge) == (4, 4, 1, 5, 2)

@@ -80,7 +80,7 @@ class CloseGameAction(CustomAction):
                 runtime.log("《星布谷地》窗口已关闭。")
                 return True
             try:
-                host = resolve_host(node_action_params(context, "MaaPetit_MacOSHost"))
+                host = resolve_host(node_action_params(context, "DeskHelper_MacOSHost"))
                 runtime.controller.release_all()
                 runtime.log(f"正在关闭 {host.name} 中的《星布谷地》……")
                 result = host.close(runtime.controller.window_id, force=force_kill,

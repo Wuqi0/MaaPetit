@@ -26,7 +26,7 @@ Auto-Rhythm Challenge reads the host's demonstration from the game audio by defa
 | `src/maapetit/agent/rhythm_vision.py` | `run_rhythm_session` phase machine and key scheduler, the `RhythmAudioSource` interface, chart replay and per-press keys, vision chart alignment (`_VisionChart`), free-press hint detection (`detect_free_press`) and the single-key tap `tap_rhythm_key` |
 | `src/maapetit/agent/rhythm_free_press.py` | The free-press heartbeat state machine: confirmation streak, random interval, random key and exit |
 | `src/maapetit/agent/rhythm_report.py` | A session's failure report: the categories, counts and timings the session records, and the anonymous `rhythm_session` event when something went wrong (see Failure Telemetry) |
-| `src/maapetit/agent/action/assist/kinds/rhythm.py` | Reads `MaaPetit_Assist_Rhythm_Audio`, starts and stops capture for the process that owns the game window, loads the chart library, reads the song card in the capture loop and hands it to the session (audio and vision alike), detects the free-press phase and taps random keys, logs fallbacks, sends the failure telemetry of a session that went wrong |
+| `src/maapetit/agent/action/assist/kinds/rhythm.py` | Reads `DeskHelper_Assist_Rhythm_Audio`, starts and stops capture for the process that owns the game window, loads the chart library, reads the song card in the capture loop and hands it to the session (audio and vision alike), detects the free-press phase and taps random keys, logs fallbacks, sends the failure telemetry of a session that went wrong |
 | `resource/audio/rhythm/` | `a.npy`, `w.npy`, `d.npy`, `whoosh.npy`, `countdown_beep.npy`, the song card's sound `song_card.npy`, and the 24 pre-encoded charts in `charts.json` |
 | `resource/image/rhythm/song_card_header.png` | Template of the song card's "本场曲目" header |
 | `resource/image/rhythm/free_press_w.png` | Template of the W key hint "按W键，做向上动作" shown in the free-press phase (transparent background, only the pill and its text) |
@@ -218,13 +218,13 @@ The Auto-Rhythm Challenge card on the Resident Assist page has an Audio recognit
 - It does not count toward the "at least one assist feature" check, so turning on only this switch never starts an empty task.
 - When it is off, audio capture does not start and the rhythm challenge uses vision recognition, which also reads the song card and aligns to the chart library (see Vision Chart Alignment).
 
-On the task side, `AssistRhythmAudio` writes `Yes` / `No` into `custom_action_param.value` of `MaaPetit_Assist_Rhythm_Audio`. That node defaults to `true` in `resource/pipeline/exploration.json`, and the agent reads it with `switched_on("MaaPetit_Assist_Rhythm_Audio", True)`.
+On the task side, `AssistRhythmAudio` writes `Yes` / `No` into `custom_action_param.value` of `DeskHelper_Assist_Rhythm_Audio`. That node defaults to `true` in `resource/pipeline/exploration.json`, and the agent reads it with `switched_on("DeskHelper_Assist_Rhythm_Audio", True)`.
 
 The same card has a "Free-press taps" switch (`AssistRhythmFreePress`, off by default):
 
 - It is off by default; only when enabled does the agent create `RhythmFreePress` and detect the free-press phase. When off, the phase's template match and taps are skipped.
 - It is also a global option in `tasks/Exploration.json`, grouped with Audio recognition under Settings → Runtime & Hotkeys → Auto-Rhythm Challenge, and does not count toward the "at least one assist feature" check.
-- It writes `MaaPetit_Assist_Rhythm_FreePress`'s `custom_action_param.value`; that node defaults to `false` in `resource/pipeline/exploration.json`, and the agent reads it with `switched_on("MaaPetit_Assist_Rhythm_FreePress", False)`. It only requires Auto-Rhythm Challenge itself to be on and is independent of audio or vision recognition.
+- It writes `DeskHelper_Assist_Rhythm_FreePress`'s `custom_action_param.value`; that node defaults to `false` in `resource/pipeline/exploration.json`, and the agent reads it with `switched_on("DeskHelper_Assist_Rhythm_FreePress", False)`. It only requires Auto-Rhythm Challenge itself to be on and is independent of audio or vision recognition.
 
 Fallback order:
 

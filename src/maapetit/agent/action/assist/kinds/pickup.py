@@ -18,7 +18,7 @@ STEP_SECONDS, SETTLE_SECONDS = 0.22, 0.06
 
 
 class Pickup(Help):
-    name, switch, counts = "pickup", "MaaPetit_Assist_Pickup", ("pickups",)
+    name, switch, counts = "pickup", "DeskHelper_Assist_Pickup", ("pickups",)
     front, cooldown = 0.20, 0.24
 
     def __init__(self, assist: Assist) -> None:
@@ -26,7 +26,7 @@ class Pickup(Help):
         self.detector = PickupDetector(horizontal_scale_fn=lambda: self.hands.capture_horizontal_scale)
         if not self.detector.ready:
             raise Missing("缺少自动拾取识别模板（resource/image/exploration/），自动拾取将跳过。")
-        chosen = self.hands.settings("MaaPetit_Assist_PickupFilter")
+        chosen = self.hands.settings("DeskHelper_Assist_PickupFilter")
         mode = str(chosen.get("mode", "tap")).strip().lower()
         self.mode = mode if mode in MODES else "tap"
         # Older settings say what to skip instead.

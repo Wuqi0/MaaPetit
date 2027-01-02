@@ -29,7 +29,7 @@ function params(task: { taskName: string; optionValues?: Record<string, OptionVa
   const overrides = JSON.parse(
     generateTaskPipelineOverride(task as never, projectInterface, 'petit_windows', 'default', {}) || '[]',
   ) as Record<string, { custom_action_param?: Record<string, unknown> }>[];
-  return Object.assign({}, ...overrides.map((item) => item.MaaPetit_AutoCook?.custom_action_param ?? {}));
+  return Object.assign({}, ...overrides.map((item) => item.DeskHelper_AutoCook?.custom_action_param ?? {}));
 }
 
 const violations = (task: { taskName: string; optionValues?: Record<string, OptionValue> }) =>

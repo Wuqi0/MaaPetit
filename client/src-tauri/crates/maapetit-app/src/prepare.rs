@@ -850,31 +850,31 @@ mod tests {
     #[test]
     fn parse_timeout_reads_object_and_array_overrides() {
         assert_eq!(
-            parse_timeout_from_override(r#"{"MaaPetit_StartGame":{"custom_action_param":{"timeout":240}}}"#),
+            parse_timeout_from_override(r#"{"DeskHelper_StartGame":{"custom_action_param":{"timeout":240}}}"#),
             Ok(Some(240))
         );
         assert_eq!(
-            parse_timeout_from_override(r#"[{"Other":{}},{"MaaPetit_StartGame":{"custom_action_param":{"timeout":"180"}}}]"#),
+            parse_timeout_from_override(r#"[{"Other":{}},{"DeskHelper_StartGame":{"custom_action_param":{"timeout":"180"}}}]"#),
             Ok(Some(180))
         );
         assert_eq!(parse_timeout_from_override(r#"[]"#), Ok(None));
         assert_eq!(
-            parse_timeout_from_override(r#"{"MaaPetit_StartGame":{"custom_action_param":{"timeout":""}}}"#),
+            parse_timeout_from_override(r#"{"DeskHelper_StartGame":{"custom_action_param":{"timeout":""}}}"#),
             Ok(None)
         );
         assert_eq!(
-            parse_timeout_from_override(r#"{"MaaPetit_StartGame":{"custom_action_param":{"timeout":null}}}"#),
+            parse_timeout_from_override(r#"{"DeskHelper_StartGame":{"custom_action_param":{"timeout":null}}}"#),
             Ok(None)
         );
         assert_eq!(
-            parse_timeout_from_override(r#"{"MaaPetit_StartGame":{"custom_action_param":{"timeout":-5}}}"#),
+            parse_timeout_from_override(r#"{"DeskHelper_StartGame":{"custom_action_param":{"timeout":-5}}}"#),
             Ok(Some(-5))
         );
         assert_eq!(
-            parse_timeout_from_override(r#"{"MaaPetit_StartGame":{"custom_action_param":{"timeout":70000}}}"#),
+            parse_timeout_from_override(r#"{"DeskHelper_StartGame":{"custom_action_param":{"timeout":70000}}}"#),
             Ok(Some(70000))
         );
-        assert!(parse_timeout_from_override(r#"{"MaaPetit_StartGame":{"custom_action_param":{"timeout":"abc"}}}"#).is_err());
+        assert!(parse_timeout_from_override(r#"{"DeskHelper_StartGame":{"custom_action_param":{"timeout":"abc"}}}"#).is_err());
     }
 
     #[test]
@@ -907,7 +907,7 @@ mod tests {
         assert_eq!(
             resolve_interactive_launch_spec(
                 &instance,
-                &make_task(r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":900}}}]"#),
+                &make_task(r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":900}}}]"#),
             )
             .unwrap()
             .timeout,
@@ -916,7 +916,7 @@ mod tests {
         assert_eq!(
             resolve_interactive_launch_spec(
                 &instance,
-                &make_task(r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":""}}}]"#),
+                &make_task(r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":""}}}]"#),
             )
             .unwrap()
             .timeout,
@@ -925,10 +925,10 @@ mod tests {
 
         // Out-of-range, negative, >u16::MAX, and non-numeric values fail explicitly.
         for bad in [
-            r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":0}}}]"#,
-            r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":-10}}}]"#,
-            r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":70000}}}]"#,
-            r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":"abc"}}}]"#,
+            r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":0}}}]"#,
+            r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":-10}}}]"#,
+            r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":70000}}}]"#,
+            r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":"abc"}}}]"#,
         ] {
             assert!(
                 resolve_interactive_launch_spec(&instance, &make_task(bad)).is_err(),
@@ -1087,7 +1087,7 @@ mod tests {
             instance_id: "inst-saved".into(),
             tasks: vec![
                 TaskConfig {
-                    entry: "MaaPetit_CloseGame".into(),
+                    entry: "DeskHelper_CloseGame".into(),
                     pipeline_override: "[]".into(),
                     selected_task_id: Some("t1".into()),
                     task_name: Some("close_game".into()),
@@ -1097,14 +1097,14 @@ mod tests {
                     )])),
                 },
                 TaskConfig {
-                    entry: "MaaPetit_StartGame".into(),
+                    entry: "DeskHelper_StartGame".into(),
                     pipeline_override: "[]".into(),
                     selected_task_id: Some("t2".into()),
                     task_name: Some("start_game".into()),
                     options: None,
                 },
                 TaskConfig {
-                    entry: "MaaPetit_ClaimMail".into(),
+                    entry: "DeskHelper_ClaimMail".into(),
                     pipeline_override: "[]".into(),
                     selected_task_id: Some("t3".into()),
                     task_name: Some("claim_mail".into()),
@@ -1136,7 +1136,7 @@ mod tests {
             .unwrap();
         assert!(plan.first.reset_state);
         assert_eq!(plan.first.tasks.len(), 1);
-        assert_eq!(plan.first.tasks[0].entry, "MaaPetit_CloseGame");
+        assert_eq!(plan.first.tasks[0].entry, "DeskHelper_CloseGame");
         assert_eq!(
             plan.first.tasks[0]
                 .options
@@ -1207,7 +1207,7 @@ mod tests {
                 instance_id: "inst-1".into(),
                 tasks: vec![
                     TaskConfig {
-                        entry: "MaaPetit_CloseGame".into(),
+                        entry: "DeskHelper_CloseGame".into(),
                         pipeline_override: "[]".into(),
                         selected_task_id: Some("t1".into()),
                         task_name: Some("close_game".into()),
@@ -1221,14 +1221,14 @@ mod tests {
                         options: None,
                     },
                     TaskConfig {
-                        entry: "MaaPetit_StartGame".into(),
-                        pipeline_override: r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":210}}}]"#.into(),
+                        entry: "DeskHelper_StartGame".into(),
+                        pipeline_override: r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":210}}}]"#.into(),
                         selected_task_id: Some("t3".into()),
                         task_name: Some("start_game".into()),
                         options: None,
                     },
                     TaskConfig {
-                        entry: "MaaPetit_ClaimMail".into(),
+                        entry: "DeskHelper_ClaimMail".into(),
                         pipeline_override: "[]".into(),
                         selected_task_id: Some("t4".into()),
                         task_name: Some("claim_mail".into()),

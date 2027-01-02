@@ -184,7 +184,7 @@ export function NeighborVisitEditor(props: Props) {
     ? targets.cases.flatMap(c => {
         const key = 'NpcVisit_Row_' + c.name;
         if (options[key]?.type !== 'checkbox') return [];
-        const visit = c.pipeline_override?.MaaPetit_NpcVisit as
+        const visit = c.pipeline_override?.DeskHelper_NpcVisit as
           { custom_action_param?: { target_mode?: string } } | undefined;
         return [{ key, id: c.name, targetName: visit?.custom_action_param?.target_mode ?? c.name }];
       })

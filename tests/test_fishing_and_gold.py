@@ -520,7 +520,7 @@ class TestCoastalCastStrategyOption(unittest.TestCase):
             name = case["name"]
             case_names.append(name)
             self.assertIn(name, COASTAL_CAST_STRATEGY_SPECS)
-            override = case["pipeline_override"]["MaaPetit_CoastalFishing"]["custom_action_param"]
+            override = case["pipeline_override"]["DeskHelper_CoastalFishing"]["custom_action_param"]
             self.assertEqual(override["cast_strategy"], name)
             i18n_refs.append(case["label"])
         self.assertEqual(case_names, list(COASTAL_CAST_STRATEGY_SPECS))
@@ -531,7 +531,7 @@ class TestCoastalCastStrategyOption(unittest.TestCase):
             self.assertTrue(zh_i18n.get(key), f"Missing zh_cn i18n key: {key}")
             self.assertTrue(en_i18n.get(key), f"Missing en_us i18n key: {key}")
 
-        default_param = pipeline_cfg["MaaPetit_CoastalFishing"]["custom_action_param"]
+        default_param = pipeline_cfg["DeskHelper_CoastalFishing"]["custom_action_param"]
         self.assertEqual(default_param["cast_strategy"], DEFAULT_COASTAL_CAST_STRATEGY)
 
     def test_fishing_select_cases_override_only_their_own_parameter(self) -> None:
@@ -3615,7 +3615,7 @@ class TestCoastalInlandEdgeNudge(unittest.TestCase):
             )
 
         argv = SimpleNamespace(
-            node_name="MaaPetit_CoastalPatrolTest",
+            node_name="DeskHelper_CoastalPatrolTest",
             custom_action_param='{"patrol_only": true, "coast_offset_px": 140}',
         )
         with (
@@ -3960,9 +3960,9 @@ class TestCoastalInlandEdgeNudge(unittest.TestCase):
                 )
 
             # Simulate MaaFramework pipeline_override replacing custom_action_param with only patrol_profile:
-            # MaaPetit_CoastalPatrolTest must STILL stay patrol_only=True (no rod/fish) and use 45px offset.
+            # DeskHelper_CoastalPatrolTest must STILL stay patrol_only=True (no rod/fish) and use 45px offset.
             argv = SimpleNamespace(
-                node_name="MaaPetit_CoastalPatrolTest",
+                node_name="DeskHelper_CoastalPatrolTest",
                 custom_action_param=f'{{"patrol_profile": "{profile}"}}',
             )
             with (

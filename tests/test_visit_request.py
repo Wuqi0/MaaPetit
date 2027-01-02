@@ -485,12 +485,12 @@ class VisitOptionWiringTests(unittest.TestCase):
         cases = {case["name"]: case for case in switch["cases"]}
         self.assertEqual(cases["Yes"]["option"], ["InlandLakeFishing_VisitWhitelist"])
         self.assertIs(
-            cases["Yes"]["pipeline_override"]["MaaPetit_InlandLakeFishing"]
+            cases["Yes"]["pipeline_override"]["DeskHelper_InlandLakeFishing"]
             ["custom_action_param"]["auto_accept_visit"],
             True,
         )
         self.assertIs(
-            cases["No"]["pipeline_override"]["MaaPetit_InlandLakeFishing"]
+            cases["No"]["pipeline_override"]["DeskHelper_InlandLakeFishing"]
             ["custom_action_param"]["auto_accept_visit"],
             False,
         )
@@ -499,7 +499,7 @@ class VisitOptionWiringTests(unittest.TestCase):
         option = self._fishing()["option"]["InlandLakeFishing_VisitWhitelist"]
         self.assertEqual(option["inputs"][0]["name"], "keywords")
         self.assertEqual(
-            option["pipeline_override"]["MaaPetit_InlandLakeFishing"]
+            option["pipeline_override"]["DeskHelper_InlandLakeFishing"]
             ["custom_action_param"]["visit_whitelist"],
             "{keywords}",
         )

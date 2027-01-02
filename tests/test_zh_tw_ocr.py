@@ -90,16 +90,16 @@ class ZhTwOcrTests(unittest.TestCase):
 
     def test_pipeline_json_matches_zh_tw_prompts(self):
         common = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))
-        reward_expected = common["MaaPetit_RewardLayer"]["expected"]
+        reward_expected = common["DeskHelper_RewardLayer"]["expected"]
         for label in ("點擊螢幕繼續", "點擊畫面繼續", "點擊空白處繼續", "獲得物品", "領取獎勵"):
             self.assertIn(label, reward_expected)
 
         start_game = json.loads((ROOT / "resource/pipeline/start_game.json").read_text(encoding="utf-8"))
-        self.assertRegex("點擊螢幕進入遊戲", start_game["MaaPetit_StartGame_Enter"]["expected"])
-        self.assertRegex("點擊開始遊戲", start_game["MaaPetit_StartGame_Enter"]["expected"])
-        self.assertRegex("載入中", start_game["MaaPetit_StartGame_Loading"]["expected"])
-        self.assertRegex("資源檔案需要更新", start_game["MaaPetit_StartGame_UpdateBody"]["expected"])
-        self.assertRegex("登入", start_game["MaaPetit_StartGame_Login"]["expected"])
+        self.assertRegex("點擊螢幕進入遊戲", start_game["DeskHelper_StartGame_Enter"]["expected"])
+        self.assertRegex("點擊開始遊戲", start_game["DeskHelper_StartGame_Enter"]["expected"])
+        self.assertRegex("載入中", start_game["DeskHelper_StartGame_Loading"]["expected"])
+        self.assertRegex("資源檔案需要更新", start_game["DeskHelper_StartGame_UpdateBody"]["expected"])
+        self.assertRegex("登入", start_game["DeskHelper_StartGame_Login"]["expected"])
 
     def test_runtime_find_text_matches_zh_tw_plain_and_regex(self):
         hits = [

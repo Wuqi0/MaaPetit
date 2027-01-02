@@ -51,20 +51,20 @@ DEFAULTS: dict[str, tuple[str, str]] = {
 }
 
 NODE_ALIASES: dict[str, str] = {
-    "phone": "MaaPetit_Key_Phone",
-    "map": "MaaPetit_Key_Map",
-    "backpack": "MaaPetit_Key_Backpack",
-    "footprints": "MaaPetit_Key_Footprints",
-    "memo": "MaaPetit_Key_Memo",
-    "camera": "MaaPetit_Key_Camera",
-    "chat": "MaaPetit_Key_Chat",
-    "menu": "MaaPetit_Key_Menu",
-    "interact": "MaaPetit_Key_Interact",
-    "tool_ring": "MaaPetit_Key_ToolRing",
-    "action_wheel": "MaaPetit_Key_ActionWheel",
-    "skip": "MaaPetit_Key_Skip",
-    "sprint": "MaaPetit_Key_Sprint",
-    "jump": "MaaPetit_Key_Jump",
+    "phone": "DeskHelper_Key_Phone",
+    "map": "DeskHelper_Key_Map",
+    "backpack": "DeskHelper_Key_Backpack",
+    "footprints": "DeskHelper_Key_Footprints",
+    "memo": "DeskHelper_Key_Memo",
+    "camera": "DeskHelper_Key_Camera",
+    "chat": "DeskHelper_Key_Chat",
+    "menu": "DeskHelper_Key_Menu",
+    "interact": "DeskHelper_Key_Interact",
+    "tool_ring": "DeskHelper_Key_ToolRing",
+    "action_wheel": "DeskHelper_Key_ActionWheel",
+    "skip": "DeskHelper_Key_Skip",
+    "sprint": "DeskHelper_Key_Sprint",
+    "jump": "DeskHelper_Key_Jump",
 }
 
 from maapetit.paths import app_root
@@ -154,7 +154,7 @@ def node_name(name: str) -> str:
     if name in NODE_ALIASES:
         return NODE_ALIASES[name]
     parts = "".join(part.capitalize() for part in name.split("_") if part)
-    return "MaaPetit_Key_" + parts
+    return "DeskHelper_Key_" + parts
 
 
 class GameKeys:

@@ -204,7 +204,7 @@ describe('album sync lifecycle', () => {
   function sentParams() {
     const [, tasks] = mocks.maaService.startTasks.mock.calls[0] as unknown as [string, { pipeline_override: string }[]];
     const overrides = JSON.parse(tasks[0].pipeline_override);
-    return overrides[overrides.length - 1].MaaPetit_AlbumScanNext.custom_action_param;
+    return overrides[overrides.length - 1].DeskHelper_AlbumScanNext.custom_action_param;
   }
 
   it('counts what is marked by tab and handles a fully skipped scan without writing', async () => {

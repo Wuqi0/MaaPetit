@@ -62,7 +62,7 @@ class _Scenes(Help):
 
 
 class CookingScenes(_Scenes):
-    name, switch, counts = "cooking", "MaaPetit_Assist_Cooking", ("cooking_clicks",)
+    name, switch, counts = "cooking", "DeskHelper_Assist_Cooking", ("cooking_clicks",)
     front, AT_THE_MENU, RUNNING, cooldown = 0.20, 0.10, 0.05, 0.40
     title = "辅助做菜"
     said = "辅助做菜（过场按 Esc 跳过，展示与获得物品页点击安全空白处并自动归位鼠标，防误按 Esc 退界面）"
@@ -89,7 +89,7 @@ class CookingScenes(_Scenes):
 
 
 class CraftingScenes(_Scenes):
-    name, switch, counts = "crafting", "MaaPetit_Assist_Crafting", ("crafting_clicks",)
+    name, switch, counts = "crafting", "DeskHelper_Assist_Crafting", ("crafting_clicks",)
     front, AT_THE_MENU, RUNNING, cooldown = 0.20, 0.10, 0.08, 0.40
     title = "辅助制作"
     said = "辅助制作（识别手工制作页后按 Esc 跳过制作动画并点击「继续制作」回到列表，不误伤其他过场）"

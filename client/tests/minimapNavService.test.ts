@@ -118,7 +118,7 @@ function makeInterface(): ProjectInterface {
           {
             name: 'ImageRecognition',
             pipeline_override: {
-              MaaPetit_PlayerPositionCalibration: {
+              DeskHelper_PlayerPositionCalibration: {
                 custom_action_param: { mode: 'image_recognition' },
               },
             },
@@ -126,7 +126,7 @@ function makeInterface(): ProjectInterface {
           {
             name: 'AxisIntersection',
             pipeline_override: {
-              MaaPetit_PlayerPositionCalibration: {
+              DeskHelper_PlayerPositionCalibration: {
                 custom_action_param: { mode: 'axis_intersection' },
               },
             },
@@ -134,7 +134,7 @@ function makeInterface(): ProjectInterface {
         ],
       },
     },
-    task: [{ name: 'minimap_goto', label: '小地图定点寻路测试', entry: 'MaaPetit_MinimapGoto' }],
+    task: [{ name: 'minimap_goto', label: '小地图定点寻路测试', entry: 'DeskHelper_MinimapGoto' }],
   } as unknown as ProjectInterface;
 }
 
@@ -265,7 +265,7 @@ describe('minimapNavService daily window reservation & concurrency guards', () =
     expect(mocks.maa.startTasks).toHaveBeenCalledTimes(1);
     expect(mocks.maa.startTasks.mock.calls[0][0]).toBe(MINIMAP_NAV_INSTANCE_ID);
     expect(mocks.maa.startTasks.mock.calls[0][1][0]).toMatchObject({
-      entry: 'MaaPetit_MinimapGoto',
+      entry: 'DeskHelper_MinimapGoto',
       task_name: 'minimap_goto',
       selected_task_id: MINIMAP_NAV_INSTANCE_ID,
     });

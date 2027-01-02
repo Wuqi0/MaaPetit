@@ -259,8 +259,8 @@ class ForegroundSession:
         return self._controller
 
     def notify(self, message: str) -> None:
-        self._require_context().run_task("MaaPetit_Daily_Message", {
-            "MaaPetit_Daily_Message": {"focus": {"Node.Action.Starting": message}}})
+        self._require_context().run_task("DeskHelper_Daily_Message", {
+            "DeskHelper_Daily_Message": {"focus": {"Node.Action.Starting": message}}})
 
     def begin_pause(self) -> float | None:
         """Start the single shared pause interval; return start time or None if already paused/stopped."""
@@ -410,7 +410,7 @@ class ForegroundSession:
 
     def _focus_lost_mode(self):
         try:
-            mode = str(node_action_params(self.context, "MaaPetit_FocusLost").get("mode") or "pause").strip().lower()
+            mode = str(node_action_params(self.context, "DeskHelper_FocusLost").get("mode") or "pause").strip().lower()
             return mode if mode in {"pause", "return", "background"} else "pause"
         except Exception:
             traceback.print_exc()
@@ -424,7 +424,7 @@ class ForegroundSession:
 
     def _resolve_directml(self) -> tuple[bool, ManualDevice | None]:
         try:
-            params = node_action_params(self.context, "MaaPetit_DirectMLAcceleration")
+            params = node_action_params(self.context, "DeskHelper_DirectMLAcceleration")
             device = params.get("device", "auto")
             return params.get("enabled") is True, None if device == "auto" else ManualDevice(str(device))
         except Exception:
@@ -434,7 +434,7 @@ class ForegroundSession:
         """`MouseMotionSpeed` global-option value, cached once (like `display_profile`) so
         `navigation.controller.relative_camera()` does not re-query/parse it on every call."""
         try:
-            speed = str(node_action_params(self.context, "MaaPetit_MouseMotion").get("speed")
+            speed = str(node_action_params(self.context, "DeskHelper_MouseMotion").get("speed")
                         or _DEFAULT_MOUSE_MOTION_SPEED).strip().lower()
             return speed if speed in _MOUSE_MOTION_SPEEDS else _DEFAULT_MOUSE_MOTION_SPEED
         except Exception:

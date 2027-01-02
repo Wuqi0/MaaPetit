@@ -231,7 +231,7 @@ describe('what the pages keep now', () => {
     checklist.toggleItem('buy_star_anchors', 1, 'server_daily', 'cn', checklistDay);
     checklist.clickStep('star_orders', 2, 3, 'server_daily', 'cn', checklistDay);
     checklist.toggleItem('hoyolab_checkin', 1, 'hoyolab_daily', 'asia', checklistDay);
-    checklist.syncTaskCompletion('MaaPetit_ClaimMail', 'cn', checklistDay);
+    checklist.syncTaskCompletion('DeskHelper_ClaimMail', 'cn', checklistDay);
     checklist.toggleHidden('monthly_card');
     checklist.addCustomItem({ title: '检查花园', desc: '补浇水', category: 'planet', maxSteps: 2 });
     pages.useFlowerJournal.getState().add({

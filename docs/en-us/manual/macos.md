@@ -25,7 +25,7 @@ Future contributors can add another macOS launcher or compatibility host without
 
 1. Create a module under `agent/mac/` subclassing `MacGameHost` (`resolve`, `owns_pid`, `launch_game`, `close`, and optionally `supports_launcher_ui = True` + `launcher_windows` for launcher UIs).
 2. Call `register_provider("<provider_name>", CustomHost, option_key="<OptionKey>")` and import it from `agent/mac/host.py`.
-3. Add a matching case and sub-option to `options/MacOSHost.json` overriding `MaaPetit_MacOSHost.custom_action_param.provider`, along with keys in `resource/i18n/{zh_cn,en_us}.json`.
+3. Add a matching case and sub-option to `options/MacOSHost.json` overriding `DeskHelper_MacOSHost.custom_action_param.provider`, along with keys in `resource/i18n/{zh_cn,en_us}.json`.
 
 ## Input, files and updates
 

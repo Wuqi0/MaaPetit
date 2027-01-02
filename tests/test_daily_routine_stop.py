@@ -43,7 +43,7 @@ def _make_context(*, stopping: bool = False) -> SimpleNamespace:
     )
 
 
-def _make_argv(params: dict[str, object], node_name: str = "MaaPetit_DailyRoutine") -> SimpleNamespace:
+def _make_argv(params: dict[str, object], node_name: str = "DeskHelper_DailyRoutine") -> SimpleNamespace:
     return SimpleNamespace(
         custom_action_param=json.dumps(params, ensure_ascii=False),
         node_name=node_name,
@@ -414,7 +414,7 @@ class TestDailyRoutineStopHandling(unittest.TestCase):
 
         registry = {"crop_market": ("今日菜市查价/出货", mod_early_done)}
         context = _make_context()
-        argv = _make_argv({"module": "crop_market"}, node_name="MaaPetit_CropMarket")
+        argv = _make_argv({"module": "crop_market"}, node_name="DeskHelper_CropMarket")
         with (
             patch.object(daily_tasks, "Executors", return_value=runtime),
             patch.object(daily_tasks, "MODULE_REGISTRY", registry),

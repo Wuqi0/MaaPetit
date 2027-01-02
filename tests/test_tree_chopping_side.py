@@ -705,7 +705,7 @@ class SunHoursWarningTests(unittest.TestCase):
             tasker=SimpleNamespace(controller=SimpleNamespace(info={"type": "linux"})),
             get_node_data=lambda name: {},
         )
-        argv = SimpleNamespace(node_name="MaaPetit_TreeChopping", custom_action_param=json.dumps(
+        argv = SimpleNamespace(node_name="DeskHelper_TreeChopping", custom_action_param=json.dumps(
             {"route_style": "line", "line_walk": line_walk, "sunrise": "18:00", "sunset": "06:00"}))
         runtime = SimpleNamespace(
             log=lambda msg, *a, **k: logs.append(msg), context=ctx, controller=SimpleNamespace(info={"type": "linux"}),

@@ -1001,8 +1001,8 @@ class TestResidentCollectionClaimAssist(unittest.TestCase):
         exp_opts = json.loads((ROOT / "tasks" / "Exploration.json").read_text(encoding="utf-8"))
         exp_pipe = json.loads((ROOT / "resource" / "pipeline" / "exploration.json").read_text(encoding="utf-8"))
         for opt_key, node_key in (
-            ("AssistFootprints", "MaaPetit_Assist_Footprints"),
-            ("AssistEncyclopedia", "MaaPetit_Assist_Encyclopedia"),
+            ("AssistFootprints", "DeskHelper_Assist_Footprints"),
+            ("AssistEncyclopedia", "DeskHelper_Assist_Encyclopedia"),
         ):
             self.assertIn(opt_key, exp_opts["option"])
             self.assertEqual(exp_opts["option"][opt_key]["default_case"], "No")
@@ -1018,11 +1018,11 @@ class TestResidentCollectionClaimAssist(unittest.TestCase):
         option = exp_opts["option"]["AssistRhythmAudio"]
         self.assertEqual(option["default_case"], "Yes")
         values = {
-            case["name"]: case["pipeline_override"]["MaaPetit_Assist_Rhythm_Audio"]["custom_action_param"]["value"]
+            case["name"]: case["pipeline_override"]["DeskHelper_Assist_Rhythm_Audio"]["custom_action_param"]["value"]
             for case in option["cases"]
         }
         self.assertEqual(values, {"Yes": True, "No": False})
-        self.assertEqual(exp_pipe["MaaPetit_Assist_Rhythm_Audio"]["custom_action_param"], {"value": True})
+        self.assertEqual(exp_pipe["DeskHelper_Assist_Rhythm_Audio"]["custom_action_param"], {"value": True})
 
     def test_rhythm_free_press_option_wired_and_off_by_default(self) -> None:
         exp_opts = json.loads((ROOT / "tasks" / "Exploration.json").read_text(encoding="utf-8"))
@@ -1032,11 +1032,11 @@ class TestResidentCollectionClaimAssist(unittest.TestCase):
         self.assertEqual(option["type"], "switch")
         self.assertEqual(option["default_case"], "No")
         values = {
-            case["name"]: case["pipeline_override"]["MaaPetit_Assist_Rhythm_FreePress"]["custom_action_param"]["value"]
+            case["name"]: case["pipeline_override"]["DeskHelper_Assist_Rhythm_FreePress"]["custom_action_param"]["value"]
             for case in option["cases"]
         }
         self.assertEqual(values, {"Yes": True, "No": False})
-        self.assertEqual(exp_pipe["MaaPetit_Assist_Rhythm_FreePress"]["custom_action_param"], {"value": False})
+        self.assertEqual(exp_pipe["DeskHelper_Assist_Rhythm_FreePress"]["custom_action_param"], {"value": False})
 
     def test_swipe_controller_fast_ease_out_and_end_hold_suppresses_scrollrect_inertia(self) -> None:
         import math
@@ -2929,8 +2929,8 @@ class TestHudFootprintsScheduledClaim(_HudFootprintsCase):
         opts = cfg["option"]
 
         for prefix, entry in (
-            ("CoastalFishing", "MaaPetit_CoastalFishing"),
-            ("InlandLakeFishing", "MaaPetit_InlandLakeFishing"),
+            ("CoastalFishing", "DeskHelper_CoastalFishing"),
+            ("InlandLakeFishing", "DeskHelper_InlandLakeFishing"),
         ):
             sw = opts[f"{prefix}_AutoClaimFootprints"]
             self.assertEqual(sw["type"], "switch")
@@ -3537,8 +3537,8 @@ class TestHudFootprintsPeriodicClaim(_HudFootprintsCase):
         opts = cfg["option"]
 
         for prefix, entry in (
-            ("CoastalFishing", "MaaPetit_CoastalFishing"),
-            ("InlandLakeFishing", "MaaPetit_InlandLakeFishing"),
+            ("CoastalFishing", "DeskHelper_CoastalFishing"),
+            ("InlandLakeFishing", "DeskHelper_InlandLakeFishing"),
         ):
             self.assertEqual(
                 pipeline[entry]["custom_action_param"]["auto_claim_footprints_interval_minutes"],

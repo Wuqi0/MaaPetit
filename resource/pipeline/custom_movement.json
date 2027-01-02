@@ -1,5 +1,5 @@
 {
-  "MaaPetit_CustomMovement": {
+  "DeskHelper_CustomMovement": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.custom_movement"

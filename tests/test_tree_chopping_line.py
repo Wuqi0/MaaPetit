@@ -1090,10 +1090,10 @@ class SunHoursOptionTests(unittest.TestCase):
         opt = task_cfg["option"]["TreeChopping_SunHours"]
         defaults = [(i["name"], i["default"]) for i in opt["inputs"]]
         self.assertEqual(defaults, [("sunrise", "07:00"), ("sunset", "16:00")])
-        override = opt["pipeline_override"]["MaaPetit_TreeChopping"]["custom_action_param"]
+        override = opt["pipeline_override"]["DeskHelper_TreeChopping"]["custom_action_param"]
         self.assertEqual(override, {"sunrise": "{sunrise}", "sunset": "{sunset}"})
         common = json.loads((root / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8-sig"))
-        param = common["MaaPetit_TreeChopping"]["custom_action_param"]
+        param = common["DeskHelper_TreeChopping"]["custom_action_param"]
         self.assertEqual((param["sunrise"], param["sunset"]), ("07:00", "16:00"))
         self.assertEqual(param["line_detector"], "ai")
         for lang in ("zh_cn", "en_us"):
@@ -1111,7 +1111,7 @@ class AiLineDetectorOptionTests(unittest.TestCase):
         task_cfg = json.loads((root / "tasks" / "TreeChopping.json").read_text(encoding="utf-8"))
         self.assertNotIn("TreeChopping_LineDetector", task_cfg["option"])
         common = json.loads((root / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8-sig"))
-        self.assertEqual(common["MaaPetit_TreeChopping"]["custom_action_param"]["line_detector"], "ai")
+        self.assertEqual(common["DeskHelper_TreeChopping"]["custom_action_param"]["line_detector"], "ai")
         for lang in ("zh_cn", "en_us", "vi_vn"):
             i18n = json.loads((root / "resource" / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
             for key in ("label", "description", "case.cv", "case.ai"):

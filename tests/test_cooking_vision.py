@@ -235,7 +235,7 @@ class TestCookingVision(unittest.TestCase):
         tasks = json.loads((ROOT / "tasks" / "Exploration.json").read_text(encoding="utf-8-sig"))
         pipeline = json.loads((ROOT / "resource" / "pipeline" / "exploration.json").read_text(encoding="utf-8-sig"))
         self.assertIn("AssistCooking", tasks["option"])
-        self.assertIn("MaaPetit_Assist_Cooking", pipeline)
+        self.assertIn("DeskHelper_Assist_Cooking", pipeline)
         self.assertEqual(tasks["option"]["AssistCooking"]["default_case"], "No")
 
     def _make_main_screen(
@@ -541,10 +541,10 @@ class TestCookingVision(unittest.TestCase):
         self.assertEqual(cooking_cfg["option"]["AutoCook_MaxBatch"]["default_case"], "Yes")
         quality_cases = [c["name"] for c in cooking_cfg["option"]["AutoCook_MaxQuality"]["cases"]]
         self.assertEqual(quality_cases, ["white", "blue", "purple", "gold"])
-        self.assertIn("MaaPetit_AutoCook", common)
-        self.assertEqual(common["MaaPetit_AutoCook"]["custom_action"], "maapetit.next.auto_cook")
-        self.assertEqual(common["MaaPetit_AutoCook"]["custom_action_param"]["max_quality"], "blue")
-        self.assertTrue(common["MaaPetit_AutoCook"]["custom_action_param"]["auto_max_batch"])
+        self.assertIn("DeskHelper_AutoCook", common)
+        self.assertEqual(common["DeskHelper_AutoCook"]["custom_action"], "maapetit.next.auto_cook")
+        self.assertEqual(common["DeskHelper_AutoCook"]["custom_action_param"]["max_quality"], "blue")
+        self.assertTrue(common["DeskHelper_AutoCook"]["custom_action_param"]["auto_max_batch"])
         self.assertIn("option.AutoCook_MaxBatch.label", zh_i18n)
         self.assertIn("option.AutoCook_MaxBatch.label", en_i18n)
         self.assertEqual(zh_i18n["task.auto_cook.label"], "自动做菜")
@@ -559,7 +559,7 @@ class TestCookingVision(unittest.TestCase):
         cases = {case["name"]: case for case in rounds["cases"]}
         for name, count in (("unlimited", 0), ("5", 5), ("10", 10), ("20", 20), ("50", 50)):
             self.assertNotIn("AutoCook_CustomRounds", cases[name].get("option", []))
-            node = cases[name]["pipeline_override"]["MaaPetit_AutoCook"]
+            node = cases[name]["pipeline_override"]["DeskHelper_AutoCook"]
             self.assertEqual(node["custom_action_param"]["max_rounds"], count)
         self.assertEqual(cases["custom"]["option"], ["AutoCook_CustomRounds"])
         custom = options["AutoCook_CustomRounds"]
@@ -568,7 +568,7 @@ class TestCookingVision(unittest.TestCase):
         self.assertEqual(custom["min_filled_msg"], field["pattern_msg"])
         self.assertEqual(field["label"], custom["label"])
         self.assertEqual(field["pipeline_type"], "int")
-        params = custom["pipeline_override"]["MaaPetit_AutoCook"]["custom_action_param"]
+        params = custom["pipeline_override"]["DeskHelper_AutoCook"]["custom_action_param"]
         self.assertEqual(params, {"max_rounds": "{" + field["name"] + "}"})
         for value in (field["default"], "1", "7", "123", "999"):
             self.assertIsNotNone(re.fullmatch(field["verify"], value))

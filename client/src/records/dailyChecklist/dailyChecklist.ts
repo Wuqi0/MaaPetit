@@ -111,7 +111,7 @@ export const BUILTIN_CHECKLIST_ITEMS: readonly BuiltinChecklistItem[] = [
     icon: 'footprint',
     maxSteps: 1,
     resetKind: 'server_daily',
-    autoSyncTaskEntries: ['MaaPetit_ClaimFootprints'],
+    autoSyncTaskEntries: ['DeskHelper_ClaimFootprints'],
   },
   {
     id: 'event_rewards',
@@ -121,7 +121,7 @@ export const BUILTIN_CHECKLIST_ITEMS: readonly BuiltinChecklistItem[] = [
     icon: 'gift',
     maxSteps: 1,
     resetKind: 'server_daily',
-    autoSyncTaskEntries: ['MaaPetit_ClaimEvents'],
+    autoSyncTaskEntries: ['DeskHelper_ClaimEvents'],
   },
   {
     id: 'star_orders',
@@ -150,7 +150,7 @@ export const BUILTIN_CHECKLIST_ITEMS: readonly BuiltinChecklistItem[] = [
     icon: 'cards',
     maxSteps: 1,
     resetKind: 'server_daily',
-    autoSyncTaskEntries: ['MaaPetit_ClaimMail'],
+    autoSyncTaskEntries: ['DeskHelper_ClaimMail'],
   },
   {
     id: 'monthly_card',
@@ -169,7 +169,7 @@ export const BUILTIN_CHECKLIST_ITEMS: readonly BuiltinChecklistItem[] = [
     icon: 'shell',
     maxSteps: 1,
     resetKind: 'server_daily',
-    autoSyncTaskEntries: ['MaaPetit_ClaimEncyclopedia'],
+    autoSyncTaskEntries: ['DeskHelper_ClaimEncyclopedia'],
   },
 
   // ── On Planet (9) ──
@@ -303,7 +303,7 @@ export const BUILTIN_CHECKLIST_ITEMS: readonly BuiltinChecklistItem[] = [
     maxSteps: 1,
     resetKind: 'server_daily',
     jumpTarget: { kind: 'minigames' },
-    autoSyncTaskEntries: ['MaaPetit_ClaimBazaarDaily'],
+    autoSyncTaskEntries: ['DeskHelper_ClaimBazaarDaily'],
   },
   {
     id: 'visit_friends',

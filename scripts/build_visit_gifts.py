@@ -144,7 +144,7 @@ def gift_options(targets, data):
     priority = data["priority"]
 
     def override(**params):
-        return {"MaaPetit_NpcVisit": {"custom_action_param": params}}
+        return {"DeskHelper_NpcVisit": {"custom_action_param": params}}
 
     def choice(key, label, **params):
         return {"name": key, "label": label, "pipeline_override": override(**params)}
@@ -153,7 +153,7 @@ def gift_options(targets, data):
         key = target["name"]
         switch = "NpcVisit_Gift_" + key
         strategy = "NpcVisit_Strategy_" + key
-        params = target["pipeline_override"]["MaaPetit_NpcVisit"]["custom_action_param"]
+        params = target["pipeline_override"]["DeskHelper_NpcVisit"]["custom_action_param"]
         prefs = data["preferences"].get(params["target_mode"], {})
         buildings = [item for item in priority if item in prefs.get("like", [])]
         children = target.setdefault("option", [])
@@ -190,7 +190,7 @@ def configure_matrix(options):
     import copy
 
     def row_override(key, **fields):
-        return {"MaaPetit_NpcVisit": {"custom_action_param": {"visit_rows": {key: fields}}}}
+        return {"DeskHelper_NpcVisit": {"custom_action_param": {"visit_rows": {key: fields}}}}
 
     editor = next(c for c in options["NpcVisit_EditMatrix"]["cases"] if c["name"] == "Yes")
     children = []
@@ -253,10 +253,10 @@ def update_prices(options, data):
     """Retain translated titles, refreshing the displayed price from the same catalog as sorting."""
     prices = {}
     for target in options["NpcVisit_Target"]["cases"]:
-        name = target["pipeline_override"]["MaaPetit_NpcVisit"]["custom_action_param"]["target_mode"]
+        name = target["pipeline_override"]["DeskHelper_NpcVisit"]["custom_action_param"]["target_mode"]
         profile = data["preferences"][name]
         for case in options["NpcVisit_Strategy_" + target["name"]]["cases"]:
-            params = case["pipeline_override"]["MaaPetit_NpcVisit"]["custom_action_param"]
+            params = case["pipeline_override"]["DeskHelper_NpcVisit"]["custom_action_param"]
             item = params.get("gift_name")
             if item:
                 prices[case["label"][1:]] = profile["prices"].get(item), item in profile.get("estimated", {})

@@ -14,13 +14,13 @@ pub(crate) fn running(detail: &TaskDetail) -> Option<FishingScene> {
 fn only_fishing_tasks_can_raise_alerts() {
     use FishingScene::*;
     for (entry, scene) in [
-        ("MaaPetit_CoastalFishing", Some(Coast)),
-        ("MaaPetit_InlandLakeFishing", Some(Pond)),
-        ("MaaPetit_BazaarBridgeFishing", Some(Bazaar)),
-        ("MaaPetit_SixFishing", Some(SixPond)),
-        ("MaaPetit_SixCalibration", None),
-        ("MaaPetit_CoastalPatrolTest", None),
-        ("MaaPetit_Exploration", None),
+        ("DeskHelper_CoastalFishing", Some(Coast)),
+        ("DeskHelper_InlandLakeFishing", Some(Pond)),
+        ("DeskHelper_BazaarBridgeFishing", Some(Bazaar)),
+        ("DeskHelper_SixFishing", Some(SixPond)),
+        ("DeskHelper_SixCalibration", None),
+        ("DeskHelper_CoastalPatrolTest", None),
+        ("DeskHelper_Exploration", None),
         ("", None),
     ] {
         let mut detail = TaskDetail {

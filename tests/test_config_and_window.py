@@ -45,7 +45,7 @@ class TestConfigAndWindowConsistency(unittest.TestCase):
                 self.assertIn(option, all_options, f"{context} references unknown option {option!r}")
 
         self.assertNotIn("fishing_spot", all_tasks)
-        self.assertNotIn("MaaPetit_Fishing", pipeline_entries)
+        self.assertNotIn("DeskHelper_Fishing", pipeline_entries)
         self.assertNotIn("Fishing", {p["name"] for p in presets})
         pond, = (p for p in presets if p["name"] == "InlandLakeFishing")
         self.assertEqual(pond["task"], [
@@ -93,7 +93,7 @@ class TestConfigAndWindowConsistency(unittest.TestCase):
         class _FakeContext:
             def get_node_data(self, name: str):
                 called.append(name)
-                if name == "MaaPetit_Key_Skip":
+                if name == "DeskHelper_Key_Skip":
                     return {"action": {"param": {"custom_action_param": {"key": "space"}}}}
                 return None
 
@@ -103,7 +103,7 @@ class TestConfigAndWindowConsistency(unittest.TestCase):
         self.assertEqual(called, [])
 
         self.assertEqual(keys.get("skip"), game_keys.Binding("key", 32))
-        self.assertEqual(called, ["MaaPetit_Key_Skip"])
+        self.assertEqual(called, ["DeskHelper_Key_Skip"])
 
         pipeline_nodes = game_keys._pipeline_key_nodes()
         self.assertIsNotNone(pipeline_nodes)

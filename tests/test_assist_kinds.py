@@ -35,7 +35,7 @@ from tests.test_i18n_integrity import _client_locale_values
 ROOT = Path(__file__).resolve().parents[1]
 ASSIST = ROOT / "src/maapetit/agent/action/assist"
 PACKAGE = "maapetit.agent.action.assist"
-SWITCH = "MaaPetit_Assist_"
+SWITCH = "DeskHelper_Assist_"
 LANGUAGES = ("zh-CN", "en-US", "zh-TW", "ja-JP", "ko-KR")  # the community keeps the others: they may lag behind, and show English then
 
 
@@ -206,11 +206,11 @@ def test_every_kind_of_help_is_written_down_wherever_it_has_to_be(kind):
 
 
 class Digging(Jump):
-    name, switch, counts = "digging", "MaaPetit_Assist_Digging", ("digging",)
+    name, switch, counts = "digging", "DeskHelper_Assist_Digging", ("digging",)
 
 
 class Idle(Help):
-    name, switch, front, cooldown = "idle", "MaaPetit_Assist_AutoJump", 1.0, 1.0
+    name, switch, front, cooldown = "idle", "DeskHelper_Assist_AutoJump", 1.0, 1.0
 
 
 def test_what_was_forgotten_is_found():
@@ -343,4 +343,4 @@ class Copied(Jump):
 
 def test_names_and_counts_are_each_one_s_own():
     assert doubled(KINDS) == [] and doubled((Jump, Digging)) == []
-    assert doubled((Jump, Copied)) == ["MaaPetit_Assist_AutoJump", "auto_jump", "jumps"]
+    assert doubled((Jump, Copied)) == ["DeskHelper_Assist_AutoJump", "auto_jump", "jumps"]

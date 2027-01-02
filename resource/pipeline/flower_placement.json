@@ -1,5 +1,5 @@
 {
-  "MaaPetit_FlowerPlacement": {
+  "DeskHelper_FlowerPlacement": {
     "action": "Custom",
     "custom_action": "maapetit.flower_placement"
   }

@@ -1272,7 +1272,7 @@ class McpProcessAndDeveloperGuardTests(unittest.TestCase):
 
     def test_visible_blocks_developer_only_and_route_test_tasks(self):
         self.assertFalse(mcp_server.visible({"name": "x", "group": ["daily"], "developer_only": True}))
-        self.assertFalse(mcp_server.visible({"name": "y", "group": ["routine"], "entry": "MaaPetit_RouteTest"}))
+        self.assertFalse(mcp_server.visible({"name": "y", "group": ["routine"], "entry": "DeskHelper_RouteTest"}))
         self.assertTrue(mcp_server.visible({"name": "z", "group": ["routine"]}))
 
         listed_names = {t["name"] for t in mcp_server.list_tasks({})}

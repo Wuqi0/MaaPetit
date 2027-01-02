@@ -247,7 +247,7 @@ class Fertilizer(Help):
     """Notes when the player starts a batch, for the reminder, and does nothing in the game. While the page is open it looks at every
     picture that anybody has taken: the batch counts that was there when the player clicked."""
 
-    name, switch = "fertilizer", "MaaPetit_Assist_FertilizerReminder"
+    name, switch = "fertilizer", "DeskHelper_Assist_FertilizerReminder"
     front = cooldown = 0.35
     hush, sees_all = None, True
     said = "配肥提醒"

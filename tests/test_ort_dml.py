@@ -38,9 +38,9 @@ class TestDmlGating(unittest.TestCase):
         from maapetit.agent import task_control
 
         carriers = json.loads((root / "resource/pipeline/runtime_options.json").read_text(encoding="utf-8"))
-        self.assertFalse(carriers["MaaPetit_DirectMLAcceleration"]["custom_action_param"]["enabled"])
+        self.assertFalse(carriers["DeskHelper_DirectMLAcceleration"]["custom_action_param"]["enabled"])
         for case in option["cases"]:
-            params = case["pipeline_override"]["MaaPetit_DirectMLAcceleration"]["custom_action_param"]
+            params = case["pipeline_override"]["DeskHelper_DirectMLAcceleration"]["custom_action_param"]
             context = SimpleNamespace(get_node_data=lambda _name: {"action": {"param": {"custom_action_param": params}}})
             foreground = task_control.ForegroundSession(context)
             with patch.object(task_control, "active_session", return_value=foreground), patch.dict(os.environ, {"MAAPETIT_ORT_DML": ""}):

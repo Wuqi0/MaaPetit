@@ -204,8 +204,8 @@ class TestPickupFilter(unittest.TestCase):
         self.assertEqual(tasks["option"]["AssistPickupAllowOpen"]["default_case"], "No")
         pickup_setting = next(s for s in tasks["setting"] if s["name"] == "pickup_assist")
         self.assertIn("AssistPickupAllowOpen", pickup_setting["option"])
-        self.assertIn("allow_open", pipeline["MaaPetit_Assist_PickupFilter"]["custom_action_param"])
-        self.assertFalse(pipeline["MaaPetit_Assist_PickupFilter"]["custom_action_param"]["allow_open"])
+        self.assertIn("allow_open", pipeline["DeskHelper_Assist_PickupFilter"]["custom_action_param"])
+        self.assertFalse(pipeline["DeskHelper_Assist_PickupFilter"]["custom_action_param"]["allow_open"])
 
 
 

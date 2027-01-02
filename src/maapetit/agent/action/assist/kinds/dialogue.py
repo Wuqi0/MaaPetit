@@ -54,7 +54,7 @@ class Dialogue(Help):
 
     Everybody else asks it, by way of ``assist.talk``, whether a dialogue is open. So it comes before them."""
 
-    name, switch, by_default = "dialogue", "MaaPetit_Assist_Dialogue", True
+    name, switch, by_default = "dialogue", "DeskHelper_Assist_Dialogue", True
     counts = ("advances", "choice_blocks")
     front, behind, away = 0.20, 0.50, 0.50
     hush, sees_all = None, True
@@ -70,7 +70,7 @@ class Dialogue(Help):
         if not self.detector.ready:
             raise Missing("缺少自动对话识别模板（resource/image/dialogue/），自动对话将跳过。")
         assist.talk.helped = True
-        chosen = self.hands.settings("MaaPetit_Assist_DialogueChoice")
+        chosen = self.hands.settings("DeskHelper_Assist_DialogueChoice")
         mode = str(chosen.get("mode", "first")).strip().lower()
         self.mode = mode if mode in WHICH else "first"
         spare_menus = bool(chosen.get("skip_npc_menu", True))

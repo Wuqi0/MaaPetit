@@ -1060,7 +1060,7 @@ class TestStructuredTelemetry(unittest.TestCase):
                     tasker=SimpleNamespace(stopping=False, controller=None),
                     get_node_data=lambda _name: None,
                 )
-                argv = SimpleNamespace(node_name="MaaPetit_CoastalFishing", custom_action_param=raw_param)
+                argv = SimpleNamespace(node_name="DeskHelper_CoastalFishing", custom_action_param=raw_param)
 
                 with (
                     patch.object(reg_mod, "emit_event") as emit,
@@ -1322,7 +1322,7 @@ class TestStructuredTelemetry(unittest.TestCase):
             patch.object(ar_mod, "Runtime", return_value=SimpleNamespace(log=lambda *a, **kw: None)),
             patch.object(ar_mod, "request_recovery_planet_visit", return_value=False),
         ):
-            argv = SimpleNamespace(node_name="MaaPetit_AutoRecovery", custom_action_param={})
+            argv = SimpleNamespace(node_name="DeskHelper_AutoRecovery", custom_action_param={})
             ok = ar_mod.AutoRecoveryAction().run(context=context, argv=argv)
         self.assertFalse(ok)
         self.assertEqual(emit.call_args.args[1]["metrics"]["failed_stage"], "visit_request")
@@ -1339,7 +1339,7 @@ class TestStructuredTelemetry(unittest.TestCase):
             patch.object(tc_mod, "NetworkReconnectGuard", SimpleNamespace(from_context=lambda *a, **kw: object())),
             patch.object(tc_mod, "run_tree_chopping_loop", return_value=fake_tc_res),
         ):
-            argv = SimpleNamespace(node_name="MaaPetit_TreeChopping", custom_action_param={"route_style": "line"})
+            argv = SimpleNamespace(node_name="DeskHelper_TreeChopping", custom_action_param={"route_style": "line"})
             ok = tc_mod.TreeChoppingAction().run(context=context, argv=argv)
         self.assertTrue(ok)
         tc_m = emit.call_args.args[1]["metrics"]
@@ -1371,7 +1371,7 @@ class TestStructuredTelemetry(unittest.TestCase):
             patch.object(il_mod, "CoastalSampleCollector", return_value=SimpleNamespace(submit=lambda *a, **kw: False)),
             patch.object(il_mod, "ensure_fishing_rod_equipped", return_value=False),
         ):
-            argv = SimpleNamespace(node_name="MaaPetit_InlandLakeFishing", custom_action_param={})
+            argv = SimpleNamespace(node_name="DeskHelper_InlandLakeFishing", custom_action_param={})
             ok = il_mod.InlandLakeFishingAction().run(context=context, argv=argv)
         self.assertFalse(ok)
         il_m = emit.call_args.args[1]["metrics"]

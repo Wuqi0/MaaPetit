@@ -666,8 +666,8 @@ class ValueCookWiringTest(unittest.TestCase):
         names = [item["name"] for item in tasks["task"]]
         task = tasks["task"][names.index("value_cook")]
         self.assertEqual(names.index("value_cook"), names.index("auto_cook") + 1)
-        self.assertEqual((task["entry"], task["group"], task["default_check"]), ("MaaPetit_ValueCook", ["periodic"], False))
-        node = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))["MaaPetit_ValueCook"]
+        self.assertEqual((task["entry"], task["group"], task["default_check"]), ("DeskHelper_ValueCook", ["periodic"], False))
+        node = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))["DeskHelper_ValueCook"]
         self.assertEqual(node["custom_action"], "maapetit.next.value_cook")
         # What each option sets, and that its default is the node's own value.
         options = {name: tasks["option"][name] for name in task["option"]}
@@ -676,7 +676,7 @@ class ValueCookWiringTest(unittest.TestCase):
         for name, option in options.items():
             for case in option.get("cases", [option]):
                 override, = case["pipeline_override"].items()
-                self.assertEqual(override[0], "MaaPetit_ValueCook")
+                self.assertEqual(override[0], "DeskHelper_ValueCook")
                 (param, value), = override[1]["custom_action_param"].items()
                 choices.setdefault(param, {})[case["name"] if "cases" in option else ""] = value
                 if "cases" in option and case["name"] == option["default_case"]:

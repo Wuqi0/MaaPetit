@@ -369,7 +369,7 @@ export async function retryAlbum(): Promise<void> {
 const sync = createReportRun<AlbumSyncReport>({
   instanceId: 'maapetit-album-sync',
   taskName: 'album_sync',
-  entry: 'MaaPetit_AlbumScanNext',
+  entry: 'DeskHelper_AlbumScanNext',
   texts: 'album',
   store: useAlbum,
   read: readAlbumReport,

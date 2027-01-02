@@ -1,7 +1,7 @@
 """小地图实时定点寻路动作（`maapetit.minimap_goto`）。
 
 支持在小地图上任意点击目标坐标（或通过任务参数写入 `cache/runtime/minimap_nav_target.json`）：
-1. 默认入口（`MaaPetit_MinimapGoto`）开启纯缓存直启（`use_game_cache=True`），按当前活跃账号 UID
+1. 默认入口（`DeskHelper_MinimapGoto`）开启纯缓存直启（`use_game_cache=True`），按当前活跃账号 UID
    直读本地只读 BTID+NVDB 缓存并以 8 位哈希隔离多账号，同时完整保留既有拼接底图与实时预览 UI；
 2. 自动打开 `M` 大地图通过 16×16 加载网格相位锁（热定位）/ 缓存地形轮廓（冷启动）闭环定位角色当前位置；
 3. 具备本地 `NVDB` 时优先使用原生 3D 连续多边形对偶图 + SSFA 漏斗拉直 + 动静态空气墙封边绕行（缺失时回退 2.5D 加权 A*）；

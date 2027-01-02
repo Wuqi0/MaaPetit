@@ -42,7 +42,7 @@ const testInterface: ProjectInterface = {
     {
       name: 'start_game',
       label: '启动游戏',
-      entry: 'MaaPetit_StartGame',
+      entry: 'DeskHelper_StartGame',
       group: ['game_control'],
       controller: ['petit_windows', 'petit_macos'],
       option: ['StartGameProgram', 'StartGameTimeout'],
@@ -51,14 +51,14 @@ const testInterface: ProjectInterface = {
     {
       name: 'claim_mail',
       label: '领取飞件箱',
-      entry: 'MaaPetit_ClaimMail',
+      entry: 'DeskHelper_ClaimMail',
       group: ['routine'],
       default_check: true,
     },
     {
       name: 'close_game',
       label: '关闭游戏',
-      entry: 'MaaPetit_CloseGame',
+      entry: 'DeskHelper_CloseGame',
       group: ['game_control'],
       default_check: false,
     },
@@ -72,7 +72,7 @@ const testInterface: ProjectInterface = {
       type: 'input',
       inputs: [{ name: 'seconds', default: '900', pipeline_type: 'int' }],
       pipeline_override: {
-        MaaPetit_StartGame: { custom_action_param: { timeout: '{seconds}' } },
+        DeskHelper_StartGame: { custom_action_param: { timeout: '{seconds}' } },
       },
     },
   },
@@ -322,8 +322,8 @@ describe('startGameTask helpers & legacy migration', () => {
         'petit_windows',
         'default',
       ),
-    ) as Array<{ MaaPetit_StartGame?: { custom_action_param?: { timeout?: unknown } } }>;
-    expect(emptyTimeoutOverride[0]?.MaaPetit_StartGame?.custom_action_param?.timeout).toBe(900);
+    ) as Array<{ DeskHelper_StartGame?: { custom_action_param?: { timeout?: unknown } } }>;
+    expect(emptyTimeoutOverride[0]?.DeskHelper_StartGame?.custom_action_param?.timeout).toBe(900);
 
     const minFilledInterface: ProjectInterface = {
       ...testInterface,

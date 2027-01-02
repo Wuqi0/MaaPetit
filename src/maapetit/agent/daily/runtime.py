@@ -285,8 +285,8 @@ class Runtime:
             content = display if saved else text
             focus = {"content": content, "kind": kind} if kind else content
             self.context.run_task(
-                "MaaPetit_Daily_Message",
-                {"MaaPetit_Daily_Message": {"focus": {"Node.Action.Starting": focus}}},
+                "DeskHelper_Daily_Message",
+                {"DeskHelper_Daily_Message": {"focus": {"Node.Action.Starting": focus}}},
             )
 
     def capture(self, *, stop_on_bad_frame: bool = True) -> Frame:
@@ -881,7 +881,7 @@ class Runtime:
             search = self._search_roi(roi, anchor)
             image, ocr_roi, scale_back = _desquash_ocr_input(source, search, self.capture_horizontal_scale)
         override = {
-            "MaaPetit_Daily_OCR": {
+            "DeskHelper_Daily_OCR": {
                 "roi": ocr_roi,
                 "expected": [".*"],
             }
@@ -890,7 +890,7 @@ class Runtime:
         detail = run_with_metrics(
             "ocr_runtime",
             "maa:ocr",
-            lambda: self.context.run_recognition("MaaPetit_Daily_OCR", image, override),
+            lambda: self.context.run_recognition("DeskHelper_Daily_OCR", image, override),
         )
         record_perf_sample("ocr", (_wall_time.perf_counter() - t0) * 1000.0)
         hits = _extract_ocr_hits(detail, unfiltered=unfiltered)
@@ -991,7 +991,7 @@ class Runtime:
             return None
         image = self.capture() if frame is None else frame
         override = {
-            "MaaPetit_UITemplate": {
+            "DeskHelper_UITemplate": {
                 "custom_recognition_param": {
                     "roi": [int(v) for v in self._search_roi(roi, anchor)],
                     "template": existing,
@@ -1000,7 +1000,7 @@ class Runtime:
                 }
             }
         }
-        detail = self.context.run_recognition("MaaPetit_UITemplate", image, override)
+        detail = self.context.run_recognition("DeskHelper_UITemplate", image, override)
         if detail and detail.hit:
             return _normalize_box(detail.box)
         return None

@@ -114,11 +114,11 @@ describe('daily checklist model', () => {
     expect(isValidExternalUrl('javascript:alert(1)')).toBe(false);
     expect(isValidExternalUrl('not-a-url')).toBe(false);
 
-    expect(findAutoSyncItemIds('MaaPetit_ClaimMail')).toEqual(['check_mailbox']);
-    expect(findAutoSyncItemIds('MaaPetit_ClaimEvents')).toEqual(['event_rewards']);
-    expect(findAutoSyncItemIds('MaaPetit_ClaimFootprints')).toEqual(['daily_footprints']);
-    expect(findAutoSyncItemIds('MaaPetit_ClaimEncyclopedia')).toEqual(['claim_omnidex']);
-    expect(findAutoSyncItemIds('MaaPetit_ClaimBazaarDaily')).toEqual(['galactic_bazaar']);
+    expect(findAutoSyncItemIds('DeskHelper_ClaimMail')).toEqual(['check_mailbox']);
+    expect(findAutoSyncItemIds('DeskHelper_ClaimEvents')).toEqual(['event_rewards']);
+    expect(findAutoSyncItemIds('DeskHelper_ClaimFootprints')).toEqual(['daily_footprints']);
+    expect(findAutoSyncItemIds('DeskHelper_ClaimEncyclopedia')).toEqual(['claim_omnidex']);
+    expect(findAutoSyncItemIds('DeskHelper_ClaimBazaarDaily')).toEqual(['galactic_bazaar']);
     expect(findAutoSyncItemIds('UnknownTask')).toEqual([]);
 
     const sanitized = readDailyChecklistRecord({
@@ -224,13 +224,13 @@ describe('daily checklist store', () => {
     expect(useDailyChecklistStore.getState().hiddenIds).toEqual([]);
 
     // Auto-sync on
-    store.syncTaskCompletion('MaaPetit_ClaimMail', 'cn', day1);
+    store.syncTaskCompletion('DeskHelper_ClaimMail', 'cn', day1);
     expect(useDailyChecklistStore.getState().getItemCount('check_mailbox', 'server_daily', 'cn', day1)).toBe(1);
     expect(useDailyChecklistStore.getState().isAutoSynced('check_mailbox', 'server_daily', 'cn', day1)).toBe(true);
 
     // Auto-sync off ignores task completions
     store.setAutoSyncTasks(false);
-    store.syncTaskCompletion('MaaPetit_ClaimEvents', 'cn', day1);
+    store.syncTaskCompletion('DeskHelper_ClaimEvents', 'cn', day1);
     expect(useDailyChecklistStore.getState().getItemCount('event_rewards', 'server_daily', 'cn', day1)).toBe(0);
 
     store.removeCustomItem(created!.id);

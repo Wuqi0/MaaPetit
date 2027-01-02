@@ -140,7 +140,7 @@ def _run_start_game_action(rt: _StartGameStageRuntime, *, timeout: int = 40):
     ):
         ok = sg_mod.StartGameAction().run(
             fake_ctx,
-            SimpleNamespace(node_name="MaaPetit_StartGame", custom_action_param=f'{{"timeout": {timeout}}}'),
+            SimpleNamespace(node_name="DeskHelper_StartGame", custom_action_param=f'{{"timeout": {timeout}}}'),
         )
     return ok, fake_tasker
 

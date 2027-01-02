@@ -110,7 +110,7 @@ def always[T](value: T) -> Callable[[float], T]:
 class Story:
     """What there is to see, what the player does, and how the computer fares, at every time since the start."""
 
-    on: frozenset[str]  # the switches, as ``MaaPetit_Assist_`` has them
+    on: frozenset[str]  # the switches, as ``DeskHelper_Assist_`` has them
     shows: Callable[[float], Screen]
     until: float  # then the player stops the assist
     settings: Mapping[str, Mapping[str, object]] = field(default_factory=dict)  # by node: {"PickupFilter": {"mode": "hold"}}
@@ -432,13 +432,13 @@ def _context(world: World) -> Any:
 
     story = world.story
     settings: Mapping[str, Mapping[str, object]] = {"Rhythm_Audio": {"value": True}, **story.settings}
-    nodes: dict[str, Mapping[str, object]] = {f"MaaPetit_Assist_{name}": values for name, values in settings.items()}
+    nodes: dict[str, Mapping[str, object]] = {f"DeskHelper_Assist_{name}": values for name, values in settings.items()}
     nodes |= {node_name(name): {"key": key} for name, key in story.keys.items()}
 
     def node(name: str) -> dict[str, object]:
         values = dict(nodes.get(name, {}))
-        if name.startswith("MaaPetit_Assist_"):
-            values.setdefault("value", name.removeprefix("MaaPetit_Assist_") in story.on)
+        if name.startswith("DeskHelper_Assist_"):
+            values.setdefault("value", name.removeprefix("DeskHelper_Assist_") in story.on)
         return {"action": {"param": {"custom_action_param": values}}}
 
     class Tasker:

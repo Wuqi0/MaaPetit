@@ -28,7 +28,7 @@ class InlandPatrolStrategyOptionTests(unittest.TestCase):
         )
         self.assertEqual(
             {
-                c["name"]: c["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["patrol_strategy"]
+                c["name"]: c["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["patrol_strategy"]
                 for c in option["cases"]
             },
             {

@@ -1,5 +1,5 @@
 {
-  "MaaPetit_FocusLost": {
+  "DeskHelper_FocusLost": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.feature_settings",
@@ -7,7 +7,7 @@
       "mode": "pause"
     }
   },
-  "MaaPetit_DisplayProfile": {
+  "DeskHelper_DisplayProfile": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.feature_settings",
@@ -15,7 +15,7 @@
       "profile": "Windowed16x9"
     }
   },
-  "MaaPetit_MouseMotion": {
+  "DeskHelper_MouseMotion": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.feature_settings",
@@ -23,7 +23,7 @@
       "speed": "instant"
     }
   },
-  "MaaPetit_DirectMLAcceleration": {
+  "DeskHelper_DirectMLAcceleration": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.feature_settings",
@@ -32,7 +32,7 @@
       "device": "auto"
     }
   },
-  "MaaPetit_NetworkReconnect": {
+  "DeskHelper_NetworkReconnect": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.feature_settings",
@@ -42,7 +42,7 @@
       "max_wait_seconds": 90
     }
   },
-  "MaaPetit_PlayerPositionCalibration": {
+  "DeskHelper_PlayerPositionCalibration": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.feature_settings",
@@ -50,7 +50,7 @@
       "mode": "image_recognition"
     }
   },
-  "MaaPetit_MapCheckpointDensity": {
+  "DeskHelper_MapCheckpointDensity": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.feature_settings",

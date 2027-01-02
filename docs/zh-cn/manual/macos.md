@@ -25,7 +25,7 @@ MaaPetit 的 macOS 运行包使用原生 ARM64 客户端、Python Agent 和 MaaF
 
 1. 在 `agent/mac/` 下新建模块，继承 `agent/mac/host.py` 的 `MacGameHost`，实现 `resolve`、`owns_pid`、`launch_game`、`close`（需要驱动独立启动器界面时将 `supports_launcher_ui = True` 并实现 `launcher_windows`）。
 2. 调用 `register_provider("<provider_name>", CustomHost, option_key="<OptionKey>")` 并在 `agent/mac/host.py` 中注册加载。
-3. 在 `options/MacOSHost.json` 的 `MacOSHost.cases` 中增加对应选项与子配置，覆盖 `MaaPetit_MacOSHost.custom_action_param.provider`，并补充 `resource/i18n/{zh_cn,en_us}.json` 文案。
+3. 在 `options/MacOSHost.json` 的 `MacOSHost.cases` 中增加对应选项与子配置，覆盖 `DeskHelper_MacOSHost.custom_action_param.provider`，并补充 `resource/i18n/{zh_cn,en_us}.json` 文案。
 
 ## 输入与数据
 

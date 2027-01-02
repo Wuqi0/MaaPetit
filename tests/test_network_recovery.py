@@ -1133,7 +1133,7 @@ class TestFishingAndStartGameNetworkIntegration(unittest.TestCase):
             diagnostic=Mock(),
         )
         action = sg_mod.StartGameAction()
-        argv = SimpleNamespace(node_name="MaaPetit_StartGame", custom_action_param='{"timeout": 60}')
+        argv = SimpleNamespace(node_name="DeskHelper_StartGame", custom_action_param='{"timeout": 60}')
         t_val = {"t": 100.0}
         with (
             patch.object(sg_mod, "Runtime", return_value=fake_rt),
@@ -1253,7 +1253,7 @@ class TestFishingAndStartGameNetworkIntegration(unittest.TestCase):
         ):
             sg_mod.StartGameAction().run(
                 fake_ctx,
-                SimpleNamespace(node_name="MaaPetit_StartGame", custom_action_param='{"timeout": 60}'),
+                SimpleNamespace(node_name="DeskHelper_StartGame", custom_action_param='{"timeout": 60}'),
             )
         self.assertEqual(seen_update_frames, [hb_frame])
         fake_rt0.click_box.assert_called_once()
@@ -1291,7 +1291,7 @@ class TestFishingAndStartGameNetworkIntegration(unittest.TestCase):
         ):
             ok45 = sg_mod.StartGameAction().run(
                 fake_ctx,
-                SimpleNamespace(node_name="MaaPetit_StartGame", custom_action_param='{"timeout": 60}'),
+                SimpleNamespace(node_name="DeskHelper_StartGame", custom_action_param='{"timeout": 60}'),
             )
         self.assertTrue(ok45)
         self.assertEqual(stage45_calls["n"], 3)

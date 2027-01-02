@@ -385,7 +385,7 @@ class CoastalFishingCustomStopTests(unittest.TestCase):
         with ExitStack() as stack:
             for ctx in patches:
                 stack.enter_context(ctx)
-            argv = SimpleNamespace(custom_action_param=json.dumps(params), node_name="MaaPetit_CoastalFishing", task_detail=SimpleNamespace(task_id=101))
+            argv = SimpleNamespace(custom_action_param=json.dumps(params), node_name="DeskHelper_CoastalFishing", task_detail=SimpleNamespace(task_id=101))
             result = action.run(SimpleNamespace(), argv)
 
         return result, runtime, adapter, stats_holder[0] if stats_holder else None
@@ -1123,7 +1123,7 @@ class FishingCustomStopSchemaAndMcpTests(unittest.TestCase):
         option = data["option"][key]
         self.assertEqual(option["default_case"], "No")
         self.assertEqual({
-            c["name"]: c["pipeline_override"]["MaaPetit_CoastalFishing"]["custom_action_param"]
+            c["name"]: c["pipeline_override"]["DeskHelper_CoastalFishing"]["custom_action_param"]
             for c in option["cases"]
         }, {"Yes": {"auto_recover": True}, "No": {"auto_recover": False}})
         cases = {c["name"]: c for c in option["cases"]}
@@ -1133,14 +1133,14 @@ class FishingCustomStopSchemaAndMcpTests(unittest.TestCase):
         choices = {c["name"]: c for c in switch["cases"]}
         self.assertNotIn("option", choices["No"])
         for name, case in choices.items():
-            params = case["pipeline_override"]["MaaPetit_CoastalFishing"]["custom_action_param"]
+            params = case["pipeline_override"]["DeskHelper_CoastalFishing"]["custom_action_param"]
             self.assertEqual(params, {"use_star_code": name == "Yes"})
         self.assertEqual(choices["Yes"]["option"], ["CoastalFishing_StarCode"])
         code = data["option"]["CoastalFishing_StarCode"]
         self.assertEqual(code["type"], "input")
         self.assertTrue(code["inputs"][0]["password"])
         self.assertEqual(code["inputs"][0]["default"], "")
-        self.assertEqual(code["pipeline_override"]["MaaPetit_CoastalFishing"]["custom_action_param"],
+        self.assertEqual(code["pipeline_override"]["DeskHelper_CoastalFishing"]["custom_action_param"],
                          {"star_code": "{star_code}"})
 
     def test_only_coastal_exposes_the_no_catch_timeout_option(self) -> None:
@@ -1149,7 +1149,7 @@ class FishingCustomStopSchemaAndMcpTests(unittest.TestCase):
         self.assertEqual([task["name"] for task in data["task"] if key in task.get("option", [])], ["fishing_coastal"])
         option = data["option"][key]
         self.assertEqual(option["inputs"][0]["default"], "5")
-        self.assertEqual(option["pipeline_override"]["MaaPetit_CoastalFishing"]["custom_action_param"],
+        self.assertEqual(option["pipeline_override"]["DeskHelper_CoastalFishing"]["custom_action_param"],
                          {"no_catch_stop_minutes": "{minutes}"})
 
     def test_mcp_checked_value_validates_custom_stop_limits(self) -> None:

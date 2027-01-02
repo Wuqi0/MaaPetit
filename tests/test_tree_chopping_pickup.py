@@ -1108,7 +1108,7 @@ class SettingsTests(unittest.TestCase):
         params: dict[str, Any] = {}
 
         def add(override: dict, fill=lambda v: v) -> None:
-            for key, value in override.get("MaaPetit_TreeChopping", {}).get("custom_action_param", {}).items():
+            for key, value in override.get("DeskHelper_TreeChopping", {}).get("custom_action_param", {}).items():
                 params[key] = fill(value)
 
         def walk(names) -> None:

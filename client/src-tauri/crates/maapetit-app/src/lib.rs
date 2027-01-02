@@ -22,7 +22,7 @@ pub fn check_entry(project: &AppConfigState, entry: &str, group: bool) -> Result
     if entry == options::START_GAME_ENTRY && !group {
         return Err("启动游戏任务不支持在运行中追加，请停止当前任务后调整顺序重新启动".into());
     }
-    let developer = entry == "MaaPetit_RouteTest"
+    let developer = entry == "DeskHelper_RouteTest"
         || project.project().is_some_and(|pi| {
             pi.tasks
                 .iter()
@@ -435,7 +435,7 @@ mod tests {
         let request = TaskStart {
             instance_id: "inst-1".into(),
             tasks: vec![maapetit_maa::TaskConfig {
-                entry: "MaaPetit_ClaimMail".into(),
+                entry: "DeskHelper_ClaimMail".into(),
                 pipeline_override: "[]".into(),
                 selected_task_id: Some("t1".into()),
                 task_name: Some("claim_mail".into()),

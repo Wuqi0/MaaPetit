@@ -54,7 +54,7 @@ Call first before inspecting or modifying tasks.
 
 #### 2. `list_tasks`
 
-Lists all user-visible tasks and pretasks after filtering out `HIDDEN_GROUPS` (`{"developer", "developer_zhaoxi", "developer_xinghai"}`), `developer_only: true` tasks, and `MaaPetit_RouteTest`.
+Lists all user-visible tasks and pretasks after filtering out `HIDDEN_GROUPS` (`{"developer", "developer_zhaoxi", "developer_xinghai"}`), `developer_only: true` tasks, and `DeskHelper_RouteTest`.
 
 - **Arguments**: `{}`
 - **Returns**: array of task descriptors:

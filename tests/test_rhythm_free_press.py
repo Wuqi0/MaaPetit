@@ -293,7 +293,7 @@ class TestTryingKeysBeforeASong(unittest.TestCase):
     def rhythm(self, vision: _Vision, seed: int = 3, *, wanted: bool = True, **stand_ins: object) -> Rhythm:
         self.logs: list[str] = []
         self.hands = SimpleNamespace(**{
-            "switched_on": lambda node, default=True: wanted if node == "MaaPetit_Assist_Rhythm_FreePress" else default,
+            "switched_on": lambda node, default=True: wanted if node == "DeskHelper_Assist_Rhythm_FreePress" else default,
             "log": lambda message, detail=False: self.logs.append(message),
             "controller": object(), "window": SimpleNamespace(foreground=lambda: True), "pause": lambda seconds: True,
             "stopped": False, "stopped_by_now": False, **stand_ins,

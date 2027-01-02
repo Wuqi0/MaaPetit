@@ -980,7 +980,7 @@ impl TaskGroup {
     /// Bind a tree progress tick to this reservation, selection and native submission.
     pub fn tree_progress_guard(&self, selected: &str, id: i64) -> impl Fn() -> bool + use<> {
         let submitted = self.ids().contains(&id);
-        let current = self.progress_guard(selected, Some(id), "MaaPetit_TreeChopping");
+        let current = self.progress_guard(selected, Some(id), "DeskHelper_TreeChopping");
         move || submitted && current()
     }
 
@@ -1080,19 +1080,19 @@ mod update_activity_tests {
     #[test]
     fn only_fishing_jobs_require_journals_in_a_mixed_segment() {
         let mut runtime = InstanceRuntime::default();
-        let six = "MaaPetit_SixFishing";
-        let route = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":true}}}"#;
-        let normal = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":false}}}"#;
-        let other = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"laps":1}}}"#;
+        let six = "DeskHelper_SixFishing";
+        let route = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":true}}}"#;
+        let normal = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":false}}}"#;
+        let other = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"laps":1}}}"#;
         let tasks = [
             (1, six, "[]".to_owned()),
             (2, six, format!("[{route},{other}]")),
             (3, six, format!("[{route},{normal}]")),
-            (4, "MaaPetit_InlandLakeFishing", route.to_owned()),
-            (5, "MaaPetit_CoastalFishing", "{}".to_owned()),
-            (6, "MaaPetit_BazaarBridgeFishing", "{}".to_owned()),
-            (7, "MaaPetit_SixCalibration", "{}".to_owned()),
-            (8, "MaaPetit_StartGame", "{}".to_owned()),
+            (4, "DeskHelper_InlandLakeFishing", route.to_owned()),
+            (5, "DeskHelper_CoastalFishing", "{}".to_owned()),
+            (6, "DeskHelper_BazaarBridgeFishing", "{}".to_owned()),
+            (7, "DeskHelper_SixCalibration", "{}".to_owned()),
+            (8, "DeskHelper_StartGame", "{}".to_owned()),
         ];
         for (id, entry, pipeline) in &tasks {
             runtime.record_submitted_task(*id, entry, pipeline);
@@ -1198,8 +1198,8 @@ mod update_activity_tests {
         };
         let permit = Reservation::acquire(&state, "i", run, &events).unwrap();
         let entry = crate::FishingScene::SixPond.entry();
-        let route = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":true}}}"#;
-        let fish = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":false}}}"#;
+        let route = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":true}}}"#;
+        let fish = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":false}}}"#;
         let current = permit.owns_progress("ponds", Some(7), entry);
         let edit = |pipeline: &str| {
             let mut instances = state.instances.lock().unwrap();
@@ -1224,13 +1224,13 @@ mod update_activity_tests {
         assert!(current());
         assert!(!permit.owns_progress("ponds", None, entry)());
         assert!(!permit.owns_progress("ponds", Some(8), entry)());
-        edit(r#"{"MaaPetit_SixFishing":{"custom_action_param":{"laps":2}}}"#);
+        edit(r#"{"DeskHelper_SixFishing":{"custom_action_param":{"laps":2}}}"#);
         assert!(current());
         edit(route);
         assert!(!current());
         edit(fish);
         assert!(current());
-        edit(r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":null}}}"#);
+        edit(r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":null}}}"#);
         assert!(!current());
         edit(fish);
         assert!(current());
@@ -1250,8 +1250,8 @@ mod update_activity_tests {
         };
         let permit = Reservation::acquire(&state, "i", run, &events).unwrap();
         let entry = crate::FishingScene::SixPond.entry();
-        let route = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":true}}}"#;
-        let fish = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":false}}}"#;
+        let route = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":true}}}"#;
+        let fish = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":false}}}"#;
         let guard_route = permit.owns_no_catch(7);
         let guard_fish = permit.owns_no_catch(8);
         let guard_pond = permit.owns_no_catch(9);
@@ -1289,7 +1289,7 @@ mod update_activity_tests {
             instances
                 .get_mut("i")
                 .unwrap()
-                .record_submitted_override(7, r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":null}}}"#);
+                .record_submitted_override(7, r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":null}}}"#);
         }
         assert!(!guard_route(Some(crate::FishingScene::SixPond)));
     }
@@ -1599,8 +1599,8 @@ mod update_activity_tests {
             rt.preparing = false;
             rt.record_submitted_task(
                 101,
-                "MaaPetit_SixFishing",
-                r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":true}}}"#,
+                "DeskHelper_SixFishing",
+                r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":true}}}"#,
             );
             assert!(rt.segment_tasks.with_six_fishing(vec![101]).is_empty());
             rt.start_generation

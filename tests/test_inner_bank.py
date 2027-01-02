@@ -278,7 +278,7 @@ def test_option_is_scoped_to_inland_and_defaults_to_white_line():
     assert {"white_line", "inner_bank"} <= {case["name"] for case in option["cases"]}
     for case in option["cases"]:
         assert case["pipeline_override"] == {
-            "MaaPetit_InlandLakeFishing": {"custom_action_param": {"patrol_strategy": case["name"]}}
+            "DeskHelper_InlandLakeFishing": {"custom_action_param": {"patrol_strategy": case["name"]}}
         }
 
 

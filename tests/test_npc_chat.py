@@ -814,7 +814,7 @@ class TestNpcChatRoundChoices(unittest.TestCase):
         cls.mcp = _load_mcp_server_module()
         cls.options = cls.mcp.load_interface()["options"]
         common = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))
-        cls.defaults = common["MaaPetit_NpcChat"]["custom_action_param"]
+        cls.defaults = common["DeskHelper_NpcChat"]["custom_action_param"]
 
     def _typed(self, text: str) -> str:
         """输入框里填的内容，经选项自身的格式检查。"""
@@ -830,7 +830,7 @@ class TestNpcChatRoundChoices(unittest.TestCase):
             overrides.append(json.loads(template.replace('"{rounds}"', self._typed(typed))))
         params = dict(self.defaults)
         for override in filter(None, overrides):
-            params.update(override["MaaPetit_NpcChat"]["custom_action_param"])
+            params.update(override["DeskHelper_NpcChat"]["custom_action_param"])
         return params
 
     def _chats_held(self, params: dict) -> tuple[int, int]:
@@ -892,7 +892,7 @@ class TestNpcChatConfigIntegration(unittest.TestCase):
             self.assertIsInstance(parsed, dict)
 
         common = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))
-        node = common["MaaPetit_NpcChat"]
+        node = common["DeskHelper_NpcChat"]
         self.assertEqual(node["custom_action"], "maapetit.npc_chat")
         self.assertEqual(node["timeout"], 7200000)
         self.assertEqual(node["custom_action_param"]["target_mode"], "云果")

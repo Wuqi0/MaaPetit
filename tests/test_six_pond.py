@@ -36,7 +36,7 @@ def test_six_tasks_are_opt_in_and_translated():
     assert (
         {t["entry"] for t in ui["task"]}
         == set(nodes)
-        == {"MaaPetit_SixFishing", "MaaPetit_SixCalibration"}
+        == {"DeskHelper_SixFishing", "DeskHelper_SixCalibration"}
     )
     for task in ui["task"]:
         assert task["controller"] == ["petit_windows"]
@@ -57,11 +57,11 @@ def test_six_fishing_target_quality_option():
     assert opt["type"] == "select"
     assert (
         opt["default_case"]
-        == nodes["MaaPetit_SixFishing"]["custom_action_param"]["target_quality"]
+        == nodes["DeskHelper_SixFishing"]["custom_action_param"]["target_quality"]
         == "all"
     )
     cases = {
-        c["name"]: c["pipeline_override"]["MaaPetit_SixFishing"]["custom_action_param"]["target_quality"]
+        c["name"]: c["pipeline_override"]["DeskHelper_SixFishing"]["custom_action_param"]["target_quality"]
         for c in opt["cases"]
     }
     assert cases == {
@@ -605,7 +605,7 @@ def test_pool_two_image_limit_and_uid_mask(tmp_path):
 def test_automatic_calibration_and_legacy_modes():
     nodes = json.loads((ROOT / "resource/pipeline/pond_route.json").read_bytes())
     ui = json.loads((ROOT / "tasks/PondRoute.json").read_bytes())
-    node = nodes["MaaPetit_SixCalibration"]
+    node = nodes["DeskHelper_SixCalibration"]
     assert node["timeout"] == 300000
     assert (
         node["custom_action_param"]["calibration"]
@@ -1319,12 +1319,12 @@ def test_unstable_reel_turn_never_drives_blind(tmp_path):
 
 def test_six_recovery_attempts_default_and_bounds():
     manifest = json.loads((ROOT / "tasks/PondRoute.json").read_bytes())
-    node = json.loads((ROOT / "resource/pipeline/pond_route.json").read_bytes())["MaaPetit_SixFishing"]
+    node = json.loads((ROOT / "resource/pipeline/pond_route.json").read_bytes())["DeskHelper_SixFishing"]
     key = "SixFishing_RecoveryAttempts"
-    assert key in next(task for task in manifest["task"] if task["entry"] == "MaaPetit_SixFishing")["option"]
+    assert key in next(task for task in manifest["task"] if task["entry"] == "DeskHelper_SixFishing")["option"]
     settings = manifest["option"][key]
     row, = settings["inputs"]
-    params = settings["pipeline_override"]["MaaPetit_SixFishing"]["custom_action_param"]
+    params = settings["pipeline_override"]["DeskHelper_SixFishing"]["custom_action_param"]
     assert params["recovery_attempts"] == "{" + row["name"] + "}"
     assert row["pipeline_type"] == "int"
     assert int(row["default"]) == node["custom_action_param"]["recovery_attempts"] == 10

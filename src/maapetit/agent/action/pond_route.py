@@ -292,12 +292,12 @@ class PondRouteAction(CustomAction):
             six_water_segmenter,
         )
 
-        if argv.node_name not in ("MaaPetit_SixFishing", "MaaPetit_SixCalibration"):
+        if argv.node_name not in ("DeskHelper_SixFishing", "DeskHelper_SixCalibration"):
             return False
-        calibrating = argv.node_name == "MaaPetit_SixCalibration"
+        calibrating = argv.node_name == "DeskHelper_SixCalibration"
         params = parse_custom_param(argv.custom_action_param)
         context.override_pipeline(
-            {"MaaPetit_Daily_Message": {"pre_delay": 0, "post_delay": 0}}
+            {"DeskHelper_Daily_Message": {"pre_delay": 0, "post_delay": 0}}
         )
         subdir = "six_calibration" if calibrating else "six_runs"
         folder = (

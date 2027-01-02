@@ -743,7 +743,7 @@ mod tests {
             // Unicode escape for 'M' (\u004d)
             r#"{"N":{"action":"Custom","custom_action":"\u004dXU_KILLPROC_ACTION"}}"#,
             // Nested inside an array layer after a benign first layer
-            r#"[{"MaaPetit_ClaimMail":{"custom_action_param":{}}},{"N":{"custom_action":"MXU_LAUNCH_ACTION"}}]"#,
+            r#"[{"DeskHelper_ClaimMail":{"custom_action_param":{}}},{"N":{"custom_action":"MXU_LAUNCH_ACTION"}}]"#,
             // Nested inside an arbitrary sub-object
             r#"{"N":{"attach":{"nested":{"custom_action":"mxu_power_action"}}}}"#,
             // Type confusion on custom_action
@@ -801,12 +801,12 @@ mod tests {
             // Dynamically discovered privileged node from interface/resource/desktop
             r#"{"CustomHostLauncher":{"custom_action_param":{"program":"powershell.exe"}}}"#,
             // Redirection via next / on_error / interrupt / anchor
-            r#"{"MaaPetit_ClaimMail":{"next":["MXU_LAUNCH"]}}"#,
-            r#"{"MaaPetit_ClaimMail":{"next":["[JumpBack]MXU_POWER"]}}"#,
-            r#"{"MaaPetit_ClaimMail":{"next":[{"name":"CustomHostLauncher","jump_back":true}]}}"#,
-            r#"{"MaaPetit_ClaimMail":{"on_error":["mxu_webhook"]}}"#,
-            r#"{"MaaPetit_ClaimMail":{"interrupt":"MXU_KILLPROC"}}"#,
-            r#"{"MaaPetit_ClaimMail":{"anchor":{"escape":"MXU_LAUNCH"}}}"#,
+            r#"{"DeskHelper_ClaimMail":{"next":["MXU_LAUNCH"]}}"#,
+            r#"{"DeskHelper_ClaimMail":{"next":["[JumpBack]MXU_POWER"]}}"#,
+            r#"{"DeskHelper_ClaimMail":{"next":[{"name":"CustomHostLauncher","jump_back":true}]}}"#,
+            r#"{"DeskHelper_ClaimMail":{"on_error":["mxu_webhook"]}}"#,
+            r#"{"DeskHelper_ClaimMail":{"interrupt":"MXU_KILLPROC"}}"#,
+            r#"{"DeskHelper_ClaimMail":{"anchor":{"escape":"MXU_LAUNCH"}}}"#,
         ] {
             assert!(
                 matches!(
@@ -864,25 +864,25 @@ mod tests {
     #[test]
     fn allows_legitimate_game_overrides_and_non_privileged_mxu_actions() {
         for (entry, payload) in [
-            ("MaaPetit_ClaimMail", "[]"),
-            ("MaaPetit_ClaimMail", "{}"),
+            ("DeskHelper_ClaimMail", "[]"),
+            ("DeskHelper_ClaimMail", "{}"),
             (
-                "MaaPetit_StartGame",
-                r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":240}}}]"#,
+                "DeskHelper_StartGame",
+                r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":240}}}]"#,
             ),
             (
-                "MaaPetit_CoastalFishing",
-                r#"[{"MaaPetit_CoastalFishing":{"custom_action_param":{"custom_target_catches":20,"max_duration_minutes":60}}}]"#,
+                "DeskHelper_CoastalFishing",
+                r#"[{"DeskHelper_CoastalFishing":{"custom_action_param":{"custom_target_catches":20,"max_duration_minutes":60}}}]"#,
             ),
             // Steps inside custom_action_param legitimately use an `action` field such as `interact`/`slow_walk`
             (
-                "MaaPetit_ShopItemScan",
-                r#"[{"MaaPetit_ShopItemScan":{"custom_action_param":{"steps":[{"action":"interact"},{"action":"slow_walk"},{"action":"forward"}]}}}]"#,
+                "DeskHelper_ShopItemScan",
+                r#"[{"DeskHelper_ShopItemScan":{"custom_action_param":{"steps":[{"action":"interact"},{"action":"slow_walk"},{"action":"forward"}]}}}]"#,
             ),
             // Regular recognition/click/attach overrides
             (
-                "MaaPetit_AutoCook",
-                r#"{"MaaPetit_AutoCook":{"recognition":"DirectHit","action":"Click","target":[100,200,50,50],"attach":{"note":"MXU_LAUNCH_ACTION"}}}"#,
+                "DeskHelper_AutoCook",
+                r#"{"DeskHelper_AutoCook":{"recognition":"DirectHit","action":"Click","target":[100,200,50,50],"attach":{"note":"MXU_LAUNCH_ACTION"}}}"#,
             ),
             // Non-privileged MXU helpers remain usable
             (
@@ -911,9 +911,9 @@ mod tests {
             "task": [
                 {
                     "name": "benign",
-                    "entry": "MaaPetit_ClaimMail",
+                    "entry": "DeskHelper_ClaimMail",
                     "pipeline_override": {
-                        "MaaPetit_ClaimMail": { "custom_action_param": { "flag": true } }
+                        "DeskHelper_ClaimMail": { "custom_action_param": { "flag": true } }
                     }
                 },
                 {
@@ -985,8 +985,8 @@ mod tests {
         assert!(discovered.contains("desktoplaunch"));
 
         let (benign_priv, benign_nodes) = inspect_submitted_task(
-            "MaaPetit_ClaimMail",
-            r#"[{"MaaPetit_ClaimMail":{"custom_action_param":{}}}]"#,
+            "DeskHelper_ClaimMail",
+            r#"[{"DeskHelper_ClaimMail":{"custom_action_param":{}}}]"#,
             &empty_nodes(),
         );
         assert!(!benign_priv);

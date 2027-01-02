@@ -22,13 +22,13 @@ import {
 
 const PROJECT_INTERFACE: Pick<ProjectInterface, 'task'> = {
   task: [
-    { name: 'claim_mail', label: '领取邮件', entry: 'MaaPetit_ClaimMail' },
-    { name: 'fishing_inland_lake', label: '鱼塘自动钓鱼', entry: 'MaaPetit_InlandLakeFishing' },
-    { name: 'fishing_coastal', label: '海岸巡逻自动钓鱼', entry: 'MaaPetit_CoastalFishing' },
-    { name: 'fishing_bazaar_bridge', label: '星空街市绕桥钓鱼', entry: 'MaaPetit_BazaarBridgeFishing' },
-    { name: 'beachcombing', label: '海岸巡逻自动赶海', entry: 'MaaPetit_Beachcombing' },
-    { name: 'auto_cook', label: '自动做菜', entry: 'MaaPetit_AutoCook' },
-    { name: 'close_game', label: '关闭游戏', entry: 'MaaPetit_CloseGame' },
+    { name: 'claim_mail', label: '领取邮件', entry: 'DeskHelper_ClaimMail' },
+    { name: 'fishing_inland_lake', label: '鱼塘自动钓鱼', entry: 'DeskHelper_InlandLakeFishing' },
+    { name: 'fishing_coastal', label: '海岸巡逻自动钓鱼', entry: 'DeskHelper_CoastalFishing' },
+    { name: 'fishing_bazaar_bridge', label: '星空街市绕桥钓鱼', entry: 'DeskHelper_BazaarBridgeFishing' },
+    { name: 'beachcombing', label: '海岸巡逻自动赶海', entry: 'DeskHelper_Beachcombing' },
+    { name: 'auto_cook', label: '自动做菜', entry: 'DeskHelper_AutoCook' },
+    { name: 'close_game', label: '关闭游戏', entry: 'DeskHelper_CloseGame' },
   ],
 };
 
@@ -606,7 +606,7 @@ describe('native scene ownership', () => {
       activeInstanceId: 'a',
       instances: [{ ...makeInstance('a', true, [task]), activeRunId: 'six' }],
       maaTaskIdMapping: { a: { 11: 'prev', 12: 's' } },
-      projectInterface: { task: [{ name: 'six_fishing', label: '六池', entry: 'MaaPetit_SixFishing' }] },
+      projectInterface: { task: [{ name: 'six_fishing', label: '六池', entry: 'DeskHelper_SixFishing' }] },
     };
     expect(islandTask(current, 'auto')).toMatchObject({ run: 'six', scene: 'fish', taskId: 12 });
     expect(islandTask({ ...current, projectInterface: null }, 'fish')?.scene).toBe('fish');
@@ -652,11 +652,11 @@ describe('native scene ownership', () => {
     expect(resolved.loadResources).toBe(true);
   });
 
-  it('does not treat MaaPetit_DailyRoutine as a resident harvest source', () => {
+  it('does not treat DeskHelper_DailyRoutine as a resident harvest source', () => {
     const dailyInterface: Pick<ProjectInterface, 'task'> = {
       task: [
         ...PROJECT_INTERFACE.task,
-        { name: 'daily_routine', label: '日常一条龙', entry: 'MaaPetit_DailyRoutine' },
+        { name: 'daily_routine', label: '日常一条龙', entry: 'DeskHelper_DailyRoutine' },
       ],
     };
     const dailyState = {

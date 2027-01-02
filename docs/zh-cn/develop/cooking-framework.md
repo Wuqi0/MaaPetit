@@ -49,7 +49,7 @@
 
 ### 自动做菜
 
-已发布的「自动做菜」任务（`auto_cook`、节点 `MaaPetit_AutoCook`）和工作台的「自动做菜」「自动探索」页签都用它。「食材品质范围」、高品质确认框、轮数上限和奇迹盛宴截图都和原来一样；认不出跳过按钮时会补按一次 Esc（#687）。实验期的任务 `auto_cook_next` 并了进来，后台读存档时（`maapetit-config` 的 `renamed_tasks.rs`）和客户端导入分享的自动流时（`client/src/tasks/autoCookMigration.ts`）把它换成 `auto_cook`，选项名 `AutoCookNext_*` 换成 `AutoCook_*`。
+已发布的「自动做菜」任务（`auto_cook`、节点 `DeskHelper_AutoCook`）和工作台的「自动做菜」「自动探索」页签都用它。「食材品质范围」、高品质确认框、轮数上限和奇迹盛宴截图都和原来一样；认不出跳过按钮时会补按一次 Esc（#687）。实验期的任务 `auto_cook_next` 并了进来，后台读存档时（`maapetit-config` 的 `renamed_tasks.rs`）和客户端导入分享的自动流时（`client/src/tasks/autoCookMigration.ts`）把它换成 `auto_cook`，选项名 `AutoCookNext_*` 换成 `AutoCook_*`。
 
 - **做什么**：当前选中的菜，或一份清单上的菜（在菜谱列表里依次找到并选中）。
 - 清单和工作台新增菜品的**目标份数**默认为 5。填 0 跳过该菜，`planParam` 保存为 `"skip"`。填 `-1`、`inf` 或在 0 时按下箭头显示 ∞，保存为 `-1`。`parse_plan` 把它和普通做菜旧方案的数字 `0` 都转换成内部的 0，做到可用食材用完。正数目标每轮最多做 5 份，最后一轮只做剩余份数。「当前选中的菜」用「制作上限」限定：不限、几轮或几份，三者选一，只在这个做菜范围下出现，所以不会和清单里的份数冲突。按轮数时不看每轮几份。熟练度没到「掌握」的菜没有数量条，每轮只做 1 份：连续两帧看到「开始烹饪」可用、没有数量条和「+」才这样认定；账号记录说已经掌握，画面上却没有数量条时停下。调量先按读到的份数算出差几份，在同一位置连点，点完再读一次，最多补三轮、共 12 下。
@@ -76,7 +76,7 @@
 
 ### 性价比做饭
 
-`value_cook` 任务（节点 `MaaPetit_ValueCook`，[#1001](https://github.com/architect9331/MaaPetit/issues/1001)）做灶台上当前选中的「完美」菜，先做售价四舍五入后多卖最多的食材搭配。它自成一个包 `cooking/value/`：只有怎么挑食材是自己的，做菜、能用多少、怎么结束都和自动做菜用同一处。
+`value_cook` 任务（节点 `DeskHelper_ValueCook`，[#1001](https://github.com/architect9331/MaaPetit/issues/1001)）做灶台上当前选中的「完美」菜，先做售价四舍五入后多卖最多的食材搭配。它自成一个包 `cooking/value/`：只有怎么挑食材是自己的，做菜、能用多少、怎么结束都和自动做菜用同一处。
 
 - **搭配**在 `cooking/value/l4/value_plan.py`，不看画面。「完美」的菜售价是 `(12 * S + 5) // 10`，`S` 是各格食材回收价的合计（分星级的按星级），所以凑整只看 `S` 除以 5 的余数。各格放的食材都不同，同一种食材的两个星级也不放在一起：每轮做完由游戏自动续料，两格放同一种食材时，下一轮可能被换成别的。只有几格都只收同一种食材时例外（`only_choice`，例如珍蟹腌笃鲜的两格竹笋）。`best` 取凑整最多的搭配；凑整相同时，依次优先食材最容易得到的（`Unit.tier`，先比搭配里最难得的那一种）、够做满一轮的、不占用窄槽位所需食材的（例如一格只能放淡水鱼、另一格任意鱼都行）、能连着做得最多的。两格的菜还限制每种搭配的份数（`_room`），免得两种鱼先用完，第三种没有搭档。`tests/test_cooking_value_cook.py` 用随机的小库存和穷举比对两格的菜，凑整总额几乎都等于最高值。
 - **食材分档**在 `resource/data/ingredient_tiers.json`，用 `cooking.catalog.load_tiers` 读：水果、蔬菜、鱼和海鲜、花各从最容易得到的一档排到最难的，任务选项决定每类用到哪一档。`allowed` 按它筛每格的食材；格子不收放开的食材时用它收的最低一档，比较难易也从这一档算起，不会连带放开别的格子。加了新食材就按来源补进表里，`tests/test_ingredient_tiers.py` 拿槽位资料和图鉴数据核对，漏了或放错档会报出来。
@@ -208,7 +208,7 @@
 
 | 旧代码 | 被什么取代 | 删除前要做的事 |
 | --- | --- | --- |
-| 「菜谱探索与配方提示」的「只显示浮窗」：`action/recipe_hint.py`（`maapetit.recipe_hint`）、`recipe_survey.py` | 没有替代：工作台能看菜谱详情，但不在游戏画面上提示 | 保留 `recipe_explore` 任务、`MaaPetit_RecipeExplore` 和 `RecipeExplore_Mode`（默认就是只显示浮窗）。以后要去掉浮窗，先定下这个已发布的任务怎么下线。新代码不用这两个文件，`tests/test_zh_tw_ocr.py` 里有它们的用例 |
+| 「菜谱探索与配方提示」的「只显示浮窗」：`action/recipe_hint.py`（`maapetit.recipe_hint`）、`recipe_survey.py` | 没有替代：工作台能看菜谱详情，但不在游戏画面上提示 | 保留 `recipe_explore` 任务、`DeskHelper_RecipeExplore` 和 `RecipeExplore_Mode`（默认就是只显示浮窗）。以后要去掉浮窗，先定下这个已发布的任务怎么下线。新代码不用这两个文件，`tests/test_zh_tw_ocr.py` 里有它们的用例 |
 | 「菜谱探索与配方提示」的三个自动模式（自动解锁本道菜谱、批量解锁菜谱、批量自由烹饪）：`action/recipe_explore.py` 的 `_ExploreSession` 等，`recipe_result.py`、`recipe_history.py`，以及 `recipe_vision.py`、`recipe_inventory.py` 的其余部分 | 自动做菜的探索步骤，由「自动探索」页签发起 | 原来缺的三样（四格的菜、不在菜谱列表里的自由烹饪专属菜、批量探索）都由「自动探索」页签补上：四格菜在它的「探索菜肴」页做，什锦类直接到自由烹饪试做，菜谱页筛「可探索」后可以一次全加进清单。自动探索已经合入，三格、四格和什锦类都在实机上跑过。删的时候 `RecipeExplore_Mode` 去掉这三个选项值，用户存的值迁到默认的「只显示浮窗」并写进更新说明；只给自动模式用的另外五个 `RecipeExplore_*` 选项和文案一起去掉。`config/recipe_history/` 不迁移：重构版的菜谱扫描直接从游戏读解锁状态和熟练度 |
 | `cooking/vision/`、`cooking/after_start.py` | 不会被取代，是料理的识别和过场 | 重构版的烹饪台识别建在它们上面，几乎整份在用，常驻辅助「辅助做菜」也在用。它们只说一张图上有什么，所以在层的旁边 |
 | `recipe_hint_window.py` | 不会被取代，是共用的 Windows 浮窗 | 重构版的 `layers/l1/overlay.py`、`progress_overlay.py`（菜谱探索和果园砍树用）和「只显示浮窗」都用它。以后可以改个不带菜谱的名字，不删 |

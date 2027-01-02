@@ -173,7 +173,7 @@ def test_visit_options_are_opt_in():
     assert data["option"]["NpcVisit_Chat"]["default_case"] == "Yes"
     choices = data["option"]["NpcVisit_Target"]["cases"]
     names = {
-        c["pipeline_override"]["MaaPetit_NpcVisit"]["custom_action_param"]["target_mode"] for c in choices
+        c["pipeline_override"]["DeskHelper_NpcVisit"]["custom_action_param"]["target_mode"] for c in choices
     }
     options = data["option"]
     assert len(choices) == len(names) == 10
@@ -189,7 +189,7 @@ def test_visit_options_are_opt_in():
         name, alias = (zh[c["label"].removeprefix("$")] for c in (real_name, nickname))
         assert RESIDENT_ADDRESS[name][0] == alias
         for entry, expected in ((real_name, name), (nickname, alias)):
-            params = entry["pipeline_override"]["MaaPetit_NpcVisit"]["custom_action_param"]
+            params = entry["pipeline_override"]["DeskHelper_NpcVisit"]["custom_action_param"]
             assert params["visit_call_names"] == {case["name"]: expected}
         row = options["NpcVisit_Row_" + case["name"]]
         available = any(c["name"] == "special" for c in row["cases"])
@@ -197,7 +197,7 @@ def test_visit_options_are_opt_in():
         assert ("NpcVisit_NoAbility" in case["option"]) != available
     assert {"NpcVisit_TableAction", "NpcVisit_RunAfterSave"}.isdisjoint(options)
     table = next(c for c in options["NpcVisit_EditMatrix"]["cases"] if c["name"] == "Yes")
-    assert table["pipeline_override"]["MaaPetit_NpcVisit"]["custom_action_param"]["target_mode"] == "inline"
+    assert table["pipeline_override"]["DeskHelper_NpcVisit"]["custom_action_param"]["target_mode"] == "inline"
     assert all("NpcVisit_Nicknames" in case["option"] for case in options["NpcVisit_EditMatrix"]["cases"])
     assert [field["name"] for field in options["NpcVisit_Nicknames"]["inputs"]] == [c["name"] for c in choices]
     assert table["option"] == ["NpcVisit_Nicknames"] + [

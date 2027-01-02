@@ -278,7 +278,7 @@ class GlennSellVisionFixtureTests(unittest.TestCase):
 
             def run_recognition(self, entry: str, image, override: dict[str, object]):
                 del entry
-                node_cfg = override["MaaPetit_Daily_OCR"]
+                node_cfg = override["DeskHelper_Daily_OCR"]
                 assert isinstance(node_cfg, dict)
                 self.calls.append({"shape": image.shape, "override": node_cfg})
                 # Both inputs are now cropped. The preprocessed badge is monochrome.

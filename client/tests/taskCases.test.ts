@@ -71,11 +71,11 @@ it('has a page for every task, and a case for every page that starts one', () =>
 /** Started by a page of ours, and nothing holds the page and the agent to the same words. A line goes with its case */
 const WITHOUT_A_CASE = {
   // The two runs of the dish shop (`foodScan`, `foodSelect`): another author's, and not open to players yet (#1542)
-  MaaPetit_GlennFood: ['dishShop.ts'],
+  DeskHelper_GlennFood: ['dishShop.ts'],
   // The visit beside a star code, which goes by itself and reports nothing. What the code looks like is in `starCode.test.ts`, as in the agent's `star_visit.py`
-  MaaPetit_StarVisit: ['starVisitService.ts'],
+  DeskHelper_StarVisit: ['starVisitService.ts'],
   // Setting out a garden, and counting the flowers in the storage. The agent's side is none of the layered tasks
-  MaaPetit_FlowerPlacement: ['flowerRun.ts'],
+  DeskHelper_FlowerPlacement: ['flowerRun.ts'],
 };
 
 /** The modules under `src` that a file imports, without their extension: by `@/` or beside it, all the same */
@@ -110,18 +110,18 @@ it('has a case for every task that these pages start', () => {
   expect(without(client), 'tests/fixtures/tasks').toEqual(WITHOUT_A_CASE);
   expect([...tasksStarted(client).keys()], 'who starts these is not looked at any more').toEqual(expect.arrayContaining([...cases]));
   const adding = (source: string, more: Record<string, string> = {}, file = 'flows/mail.ts') => Object.keys(without(new Map(Object.entries({ [file]: source, ...more }))));
-  const START = "const run = createReportRun({ entry: 'MaaPetit_Mail' });";
+  const START = "const run = createReportRun({ entry: 'DeskHelper_Mail' });";
   // However it is written, the page and the agent may mean two things by a word, and the player finds out
-  expect(adding(START)).toEqual(['MaaPetit_Mail']);
-  expect(adding("const ENTRY = `MaaPetit_Mail`;\nconst run = createReportRun({ entry: ENTRY, read });")).toEqual(['MaaPetit_Mail']);
-  expect(adding("import { MAIL } from './nodes';\nconst run = createReportRun({ entry: MAIL });", { 'flows/nodes.ts': "export const MAIL = 'MaaPetit_Mail';" })).toEqual(['MaaPetit_Mail']);
+  expect(adding(START)).toEqual(['DeskHelper_Mail']);
+  expect(adding("const ENTRY = `DeskHelper_Mail`;\nconst run = createReportRun({ entry: ENTRY, read });")).toEqual(['DeskHelper_Mail']);
+  expect(adding("import { MAIL } from './nodes';\nconst run = createReportRun({ entry: MAIL });", { 'flows/nodes.ts': "export const MAIL = 'DeskHelper_Mail';" })).toEqual(['DeskHelper_Mail']);
   // Started from a service instead, it is ours by what it knows
   const SERVICE = 'services/mailService.ts';
-  expect(adding(`import { mailOf } from '@/records/mail';\n${START}`, {}, SERVICE)).toEqual(['MaaPetit_Mail']);
-  expect(adding(`import { mailOf } from '../records/mail';\n${START}`, {}, SERVICE)).toEqual(['MaaPetit_Mail']);
+  expect(adding(`import { mailOf } from '@/records/mail';\n${START}`, {}, SERVICE)).toEqual(['DeskHelper_Mail']);
+  expect(adding(`import { mailOf } from '../records/mail';\n${START}`, {}, SERVICE)).toEqual(['DeskHelper_Mail']);
   // A task that has a case, a word that only looks like it, and a task of others, who have cases of their own or none
-  expect(adding("const run = createReportRun({ entry: 'MaaPetit_NeighborScan' });")).toEqual([]);
-  expect(adding("const last = lines.at(-1);\nconst entry = lines[0];\nif (report.entry === 'MaaPetit_Mail') show();")).toEqual([]);
+  expect(adding("const run = createReportRun({ entry: 'DeskHelper_NeighborScan' });")).toEqual([]);
+  expect(adding("const last = lines.at(-1);\nconst entry = lines[0];\nif (report.entry === 'DeskHelper_Mail') show();")).toEqual([]);
   expect(adding(START, {}, SERVICE)).toEqual([]);
 });
 

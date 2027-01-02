@@ -27,7 +27,7 @@ def test_shared_request_switch_is_opt_in():
     option = data["option"]["NpcVisit_AcceptRequests"]
     assert option["default_case"] == "No"
     for case in option["cases"]:
-        params = case["pipeline_override"]["MaaPetit_NpcVisit"]["custom_action_param"]
+        params = case["pipeline_override"]["DeskHelper_NpcVisit"]["custom_action_param"]
         assert params["visit_accept_requests"] is (case["name"] == "Yes")
         ledger = NS(data={"plan": {"缇卡": ["chat"], "云果": []}})
         for settings in [dict(target_mode="matrix"), dict(target_mode="缇卡", visit_chat=True)]:

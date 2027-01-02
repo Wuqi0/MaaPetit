@@ -1982,7 +1982,7 @@ class TreeChoppingLoopTests(unittest.TestCase):
         task_cfg = json.loads((ROOT / "tasks" / "TreeChopping.json").read_text(encoding="utf-8-sig"))
         task_map = {item["name"]: item for item in task_cfg["task"]}
         self.assertIn("tree_chopping", task_map)
-        self.assertEqual(task_map["tree_chopping"]["entry"], "MaaPetit_TreeChopping")
+        self.assertEqual(task_map["tree_chopping"]["entry"], "DeskHelper_TreeChopping")
         # White-line routes by default; legacy colored-tile and detector-toggle options have been pruned.
         self.assertIn("TreeChopping_Route", task_map["tree_chopping"]["option"])
         for removed in (
@@ -2000,7 +2000,7 @@ class TreeChoppingLoopTests(unittest.TestCase):
         self.assertEqual(set(route_cases.keys()), {"line", "low_angle_backward", "blind", "orchard_select"})
         for name, case in route_cases.items():
             self.assertEqual(
-                case["pipeline_override"]["MaaPetit_TreeChopping"]["custom_action_param"]["route_style"], name
+                case["pipeline_override"]["DeskHelper_TreeChopping"]["custom_action_param"]["route_style"], name
             )
             self.assertIn("TreeChopping_AutoEat", case["option"])
         # One setting: how long the one press of the attack button lasts per tree (it replaced the tap spacing).
@@ -2009,21 +2009,21 @@ class TreeChoppingLoopTests(unittest.TestCase):
         hold_input = task_cfg["option"]["TreeChopping_ChopHold"]["inputs"][0]
         self.assertEqual(hold_input["default"], "3.5")
         self.assertEqual(
-            task_cfg["option"]["TreeChopping_ChopHold"]["pipeline_override"]["MaaPetit_TreeChopping"][
+            task_cfg["option"]["TreeChopping_ChopHold"]["pipeline_override"]["DeskHelper_TreeChopping"][
                 "custom_action_param"
             ]["chop_hold_s"],
             "{seconds}",
         )
 
         common = json.loads((ROOT / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8-sig"))
-        self.assertIn("MaaPetit_TreeChopping", common)
-        self.assertEqual(common["MaaPetit_TreeChopping"]["custom_action"], "maapetit.tree_chopping")
-        self.assertEqual(common["MaaPetit_TreeChopping"]["custom_action_param"]["chop_hits"], 3)
-        self.assertEqual(common["MaaPetit_TreeChopping"]["custom_action_param"]["chop_interval_s"], 1.7)
-        self.assertEqual(common["MaaPetit_TreeChopping"]["custom_action_param"]["chop_hold_s"], 3.5)
-        self.assertEqual(common["MaaPetit_TreeChopping"]["custom_action_param"]["path_tile"], "square_stone")
-        self.assertEqual(common["MaaPetit_TreeChopping"]["custom_action_param"]["chop_tile"], "tan_square")
-        self.assertEqual(common["MaaPetit_TreeChopping"]["custom_action_param"]["route_style"], "line")
+        self.assertIn("DeskHelper_TreeChopping", common)
+        self.assertEqual(common["DeskHelper_TreeChopping"]["custom_action"], "maapetit.tree_chopping")
+        self.assertEqual(common["DeskHelper_TreeChopping"]["custom_action_param"]["chop_hits"], 3)
+        self.assertEqual(common["DeskHelper_TreeChopping"]["custom_action_param"]["chop_interval_s"], 1.7)
+        self.assertEqual(common["DeskHelper_TreeChopping"]["custom_action_param"]["chop_hold_s"], 3.5)
+        self.assertEqual(common["DeskHelper_TreeChopping"]["custom_action_param"]["path_tile"], "square_stone")
+        self.assertEqual(common["DeskHelper_TreeChopping"]["custom_action_param"]["chop_tile"], "tan_square")
+        self.assertEqual(common["DeskHelper_TreeChopping"]["custom_action_param"]["route_style"], "line")
 
         main_src = (ROOT / "src" / "maapetit" / "agent" / "main.py").read_text(encoding="utf-8")
         self.assertIn("import maapetit.agent.action.tree_chopping", main_src)
@@ -2049,7 +2049,7 @@ class TreeChoppingLoopTests(unittest.TestCase):
             get_node_data=lambda name: {},  # No display-profile node: windowed.
         )
         fake_argv = SimpleNamespace(
-            node_name="MaaPetit_TreeChopping",
+            node_name="DeskHelper_TreeChopping",
             custom_action_param=json.dumps(
                 {
                     "route_style": "tiles",
@@ -2098,7 +2098,7 @@ class TreeChoppingLoopTests(unittest.TestCase):
 
         # The pipeline's own defaults: the white-line route, no tile preset.
         captured.clear()
-        fake_argv.custom_action_param = json.dumps(common["MaaPetit_TreeChopping"]["custom_action_param"])
+        fake_argv.custom_action_param = json.dumps(common["DeskHelper_TreeChopping"]["custom_action_param"])
         with (
             patch("maapetit.agent.action.tree_chopping.Runtime", return_value=fake_runtime),
             patch("maapetit.agent.action.tree_chopping.run_tree_chopping_loop", side_effect=_fake_loop),
@@ -2109,7 +2109,7 @@ class TreeChoppingLoopTests(unittest.TestCase):
         self.assertEqual(captured["pickup_hold_s"], 1.0)
         self.assertIs(captured["pickup_on_move"], False)
         # The pipeline leaves the step budget per tree to the code's default.
-        self.assertNotIn("max_steps_without_tree", common["MaaPetit_TreeChopping"]["custom_action_param"])
+        self.assertNotIn("max_steps_without_tree", common["DeskHelper_TreeChopping"]["custom_action_param"])
         self.assertEqual(captured["max_steps_without_tree"], tc.DEFAULT_MAX_STEPS_WITHOUT_TREE)
 
         for route in ("line", "low_angle_backward", "tiles"):

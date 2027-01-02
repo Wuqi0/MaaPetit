@@ -1553,8 +1553,8 @@ mod privileged_task_tracking_tests {
             let runtime = instances.entry("inst-1".to_owned()).or_default();
             runtime.record_submitted_task(
                 10,
-                "MaaPetit_ClaimMail",
-                r#"[{"MaaPetit_ClaimMail":{"custom_action_param":{}}}]"#,
+                "DeskHelper_ClaimMail",
+                r#"[{"DeskHelper_ClaimMail":{"custom_action_param":{}}}]"#,
             );
             runtime.record_submitted_task(
                 11,

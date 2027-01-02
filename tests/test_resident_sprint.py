@@ -38,8 +38,8 @@ class TestResidentAutoSprint(unittest.TestCase):
         self.assertEqual(
             {case["name"]: case["pipeline_override"] for case in option["cases"]},
             {
-                "Yes": {"MaaPetit_Assist_AutoSprint": {"custom_action_param": {"value": True}}},
-                "No": {"MaaPetit_Assist_AutoSprint": {"custom_action_param": {"value": False}}},
+                "Yes": {"DeskHelper_Assist_AutoSprint": {"custom_action_param": {"value": True}}},
+                "No": {"DeskHelper_Assist_AutoSprint": {"custom_action_param": {"value": False}}},
             },
         )
 

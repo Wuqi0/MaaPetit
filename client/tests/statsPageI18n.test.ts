@@ -518,7 +518,7 @@ describe('TaskStatsPage navigation', () => {
     });
     expect(runWorkbenchTask).toHaveBeenCalledWith(expect.objectContaining({
       instanceId: 'maapetit-neighbor-daily-sync', taskName: 'neighbor_daily_scan',
-      entry: 'MaaPetit_NpcVisit', params: { target_mode: 'sync_daily' },
+      entry: 'DeskHelper_NpcVisit', params: { target_mode: 'sync_daily' },
     }));
     expect(buttonByText(dom, '停止同步')).toBeTruthy();
     await React.act(async () => { dom.document.dispatchEvent(new WorkbenchEvent('mxu-stop-tasks')); });

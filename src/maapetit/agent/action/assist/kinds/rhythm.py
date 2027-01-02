@@ -23,7 +23,7 @@ class Rhythm(Help):
     """The first bar of a song is timed by the picture that shows its banner. So this one looks before those who may take their
     time, and says nothing that the player would have to be shown before the song is over."""
 
-    name, switch = "rhythm", "MaaPetit_Assist_Rhythm"
+    name, switch = "rhythm", "DeskHelper_Assist_Rhythm"
     counts = ("rhythm_runs", "rhythm_rounds", "rhythm_notes", "rhythm_failures")
     front, behind, cooldown = 0.10, 0.40, 2.0
     hush = None
@@ -40,8 +40,8 @@ class Rhythm(Help):
             raise Missing("缺少节奏挑战识别模板（resource/image/rhythm/），自动节奏挑战将跳过。")
         self.charts = self._load_charts()
         self.card = None if self.charts is None else self._open_card_reader(self.charts)
-        self.free_press = self._open_free_press() if hands.switched_on("MaaPetit_Assist_Rhythm_FreePress", False) else None
-        self.by_ear = hands.switched_on("MaaPetit_Assist_Rhythm_Audio", True)
+        self.free_press = self._open_free_press() if hands.switched_on("DeskHelper_Assist_Rhythm_FreePress", False) else None
+        self.by_ear = hands.switched_on("DeskHelper_Assist_Rhythm_Audio", True)
         self.audio: RhythmAudioRuntime | None = None
         self.said = f"自动节奏挑战（阿莱舞台对局中{'音频识别动作（不可用时改用视觉）' if self.by_ear else '视觉识别动作'}并按节拍按键）"
         self.rhythm_runs = self.rhythm_rounds = self.rhythm_notes = self.rhythm_failures = 0

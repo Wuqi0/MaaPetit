@@ -158,8 +158,8 @@ def agent_action(
                         profile.succeeded = False
                     traceback.print_exc()
                     try:
-                        context.run_task("MaaPetit_Daily_Message", {
-                            "MaaPetit_Daily_Message": {"focus": {
+                        context.run_task("DeskHelper_Daily_Message", {
+                            "DeskHelper_Daily_Message": {"focus": {
                                 "Node.Action.Starting": f"{argv.node_name} 未完成：{error}。"}}})
                     except Exception:
                         pass

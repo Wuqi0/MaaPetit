@@ -9,7 +9,7 @@ import { cookingRunAvailable, scanHere } from './cookingRun';
 const inventory = createScanRun({
   ...scanHere({ name: 'inventory', running: 'inventoryScan.connecting' }),
   taskName: 'cooking_inventory_scan_next',
-  entry: 'MaaPetit_CookingInventoryScanNext',
+  entry: 'DeskHelper_CookingInventoryScanNext',
   texts: 'inventoryScan',
   report: 'inventory-scan',
 });
@@ -17,7 +17,7 @@ const inventory = createScanRun({
 const recipes = createScanRun({
   ...scanHere({ name: 'recipes', running: 'recipeScan.connecting' }),
   taskName: 'cooking_recipe_scan_next',
-  entry: 'MaaPetit_CookingRecipeScanNext',
+  entry: 'DeskHelper_CookingRecipeScanNext',
   texts: 'recipeScan',
   report: 'recipe-scan',
 });

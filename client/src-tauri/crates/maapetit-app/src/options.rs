@@ -71,7 +71,7 @@ fn substitute(value: &mut Value, inputs: &HashMap<String, Value>) {
 
 /// Canonical task name and entry point for launching/re-entering the game.
 pub(crate) const START_GAME_TASK_NAME: &str = "start_game";
-pub(crate) const START_GAME_ENTRY: &str = "MaaPetit_StartGame";
+pub(crate) const START_GAME_ENTRY: &str = "DeskHelper_StartGame";
 
 pub(crate) fn canonical_task_name(name: &str) -> &str {
     match name {
@@ -412,7 +412,7 @@ mod tests {
                     continue;
                 }
                 result.unwrap();
-                let params = &nodes[0][format!("MaaPetit_{prefix}")]["custom_action_param"];
+                let params = &nodes[0][format!("DeskHelper_{prefix}")]["custom_action_param"];
                 assert_eq!(
                     params["custom_target_catches"],
                     count.parse::<u64>().unwrap_or(0)
@@ -444,7 +444,7 @@ mod tests {
             let queue = options.compile(&instance, None).unwrap();
             let task = queue.all_tasks().next().unwrap();
             let overrides: Vec<Value> = serde_json::from_str(&task.pipeline_override).unwrap();
-            overrides.iter().rev().find_map(|node| node.get("MaaPetit_DirectMLAcceleration"))
+            overrides.iter().rev().find_map(|node| node.get("DeskHelper_DirectMLAcceleration"))
                 .unwrap()["custom_action_param"].clone()
         };
         let mut global = json!({"DirectMLAcceleration":{"type":"switch","value":true}});
@@ -497,7 +497,7 @@ mod tests {
             )
             .unwrap();
         assert_eq!(legacy_pretask.segments.len(), 1);
-        assert_eq!(legacy_pretask.segments[0].tasks[0].entry, "MaaPetit_StartGame");
+        assert_eq!(legacy_pretask.segments[0].tasks[0].entry, "DeskHelper_StartGame");
         assert_eq!(legacy_pretask.segments[0].tasks[0].task_name.as_deref(), Some("start_game"));
         assert_eq!(legacy_pretask.first_launch().map(|l| l.timeout), Some(900));
         let custom = options

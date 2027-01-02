@@ -137,7 +137,7 @@ export function MusicAutoPlayPanel({
         await perform({
           taskName: 'music_play',
           label: t('music.autoPlay.titleDynamic', { instrument: instrumentName }),
-          entry: 'MaaPetit_MusicPlay',
+          entry: 'DeskHelper_MusicPlay',
           params,
           onStarted: () => {
             if (!signal.aborted) setPhase('playing');

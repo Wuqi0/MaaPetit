@@ -248,7 +248,7 @@ class AdaptiveFlickTests(unittest.TestCase):
                 self.assertEqual(key in case.get('option', []), case['name'] == 'adaptive_flick')
             self.assertEqual(opts[key]['default_case'], 'No')
             for case in opts[key]['cases']:
-                params = case['pipeline_override']['MaaPetit_'+action]['custom_action_param']
+                params = case['pipeline_override']['DeskHelper_'+action]['custom_action_param']
                 self.assertIs(params['motion_lead'], case['name'] == 'Yes')
 
     def test_background_pan_and_unreliable_texture(self):

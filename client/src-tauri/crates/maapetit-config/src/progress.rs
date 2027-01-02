@@ -23,10 +23,10 @@ impl FishingScene {
 
     pub const fn entry(self) -> &'static str {
         match self {
-            Self::Coast => "MaaPetit_CoastalFishing",
-            Self::Pond => "MaaPetit_InlandLakeFishing",
-            Self::Bazaar => "MaaPetit_BazaarBridgeFishing",
-            Self::SixPond => "MaaPetit_SixFishing",
+            Self::Coast => "DeskHelper_CoastalFishing",
+            Self::Pond => "DeskHelper_InlandLakeFishing",
+            Self::Bazaar => "DeskHelper_BazaarBridgeFishing",
+            Self::SixPond => "DeskHelper_SixFishing",
         }
     }
 

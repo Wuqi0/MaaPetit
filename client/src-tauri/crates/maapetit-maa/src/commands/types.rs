@@ -252,7 +252,7 @@ pub(super) struct SegmentTasks {
 }
 
 impl SegmentTasks {
-    const SIX_POND_ENTRY: &'static str = "MaaPetit_SixFishing";
+    const SIX_POND_ENTRY: &'static str = "DeskHelper_SixFishing";
 
     fn record(&mut self, id: i64, entry: &str, pipeline: &str) {
         self.ids.push(id);
@@ -643,16 +643,16 @@ mod segment_tests {
     fn only_explicit_boolean_route_flags_establish_a_mode_after_ambiguous_input() {
         let mut segment = SegmentTasks::default();
         let six = SegmentTasks::SIX_POND_ENTRY;
-        let route = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":true}}}"#;
-        let other = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"laps":2}}}"#;
-        let fishing = r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":false}}}"#;
+        let route = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":true}}}"#;
+        let other = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"laps":2}}}"#;
+        let fishing = r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":false}}}"#;
         segment.record(1, six, "");
         assert_eq!(segment.six_route_only(1), Some(false));
         assert_eq!(segment.six_route_only(2), None);
         for invalid in [
             "{", "null", "[false]",
-            r#"{"MaaPetit_SixFishing":{"custom_action_param":false}}"#,
-            r#"{"MaaPetit_SixFishing":{"custom_action_param":{"route_only":"false"}}}"#,
+            r#"{"DeskHelper_SixFishing":{"custom_action_param":false}}"#,
+            r#"{"DeskHelper_SixFishing":{"custom_action_param":{"route_only":"false"}}}"#,
         ] {
             segment.apply_override(1, route);
             segment.apply_override(1, other);

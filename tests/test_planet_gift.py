@@ -23,7 +23,7 @@ def scene(*keys, vertical=1.0):
 def test_opt_in():
     options = json.loads((ROOT / "tasks/Exploration.json").read_text("utf8"))["option"]
     pipeline = json.loads((ROOT / "resource/pipeline/exploration.json").read_text("utf8"))
-    key = "MaaPetit_Assist_PlanetGift"
+    key = "DeskHelper_Assist_PlanetGift"
     option = options["AssistPlanetGift"]
     assert option["default_case"] == "No"
     assert pipeline[key]["custom_action_param"]["value"] is False

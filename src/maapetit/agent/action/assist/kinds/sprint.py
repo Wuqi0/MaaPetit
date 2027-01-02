@@ -17,7 +17,7 @@ class Sprint(Help):
     """After three pictures in a row on which the player walks. Shift also stops a player who runs, and the light of the button can
     go out for a moment while he does."""
 
-    name, switch = "auto_sprint", "MaaPetit_Assist_AutoSprint"
+    name, switch = "auto_sprint", "DeskHelper_Assist_AutoSprint"
     front, cooldown = 0.20, 1.80
     said = "自动疾跑（前台移动时识别右下角跑步图标并按 Shift）"
 

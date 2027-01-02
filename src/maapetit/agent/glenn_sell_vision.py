@@ -492,7 +492,7 @@ def recognize_line(context: object, image: Frame) -> list[tuple[str, float]]:
     h, w = image.shape[:2]
     roi_list = [0, 0, int(w), int(h)]
     override = {
-        "MaaPetit_Daily_OCR": {
+        "DeskHelper_Daily_OCR": {
             "recognition": "OCR",
             "only_rec": True,
             "roi": roi_list,
@@ -500,7 +500,7 @@ def recognize_line(context: object, image: Frame) -> list[tuple[str, float]]:
         }
     }
     try:
-        detail = run_recognition("MaaPetit_Daily_OCR", image, override)
+        detail = run_recognition("DeskHelper_Daily_OCR", image, override)
     except TaskStopped:
         raise
     except Exception:

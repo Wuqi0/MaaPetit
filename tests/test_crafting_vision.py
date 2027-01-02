@@ -239,8 +239,8 @@ class TestCraftingVision(unittest.TestCase):
 
         self.assertIn("AssistCrafting", tasks["option"])
         self.assertEqual(tasks["option"]["AssistCrafting"]["default_case"], "No")
-        self.assertIn("MaaPetit_Assist_Crafting", pipeline)
-        self.assertIs(pipeline["MaaPetit_Assist_Crafting"]["custom_action_param"]["value"], False)
+        self.assertIn("DeskHelper_Assist_Crafting", pipeline)
+        self.assertIs(pipeline["DeskHelper_Assist_Crafting"]["custom_action_param"]["value"], False)
         self.assertIn("option.AssistCrafting.label", zh)
         self.assertIn("option.AssistCrafting.description", zh)
         self.assertIn("option.AssistCrafting.label", en)

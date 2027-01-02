@@ -351,8 +351,8 @@ def test_prepare_game_allows_minimum_timeout_30_after_setup_overhead(monkeypatch
     start_game.prepare_game(30, record)
     assert len(posted) == 1
     entry, override = posted[0]
-    assert entry == "MaaPetit_StartGame"
-    param = override["MaaPetit_StartGame"]["custom_action_param"]
+    assert entry == "DeskHelper_StartGame"
+    param = override["DeskHelper_StartGame"]["custom_action_param"]
     assert param == {"timeout": 28, "bootstrap": True, "allow_restart": True}
     assert record["success"] is True
     assert record["stage"] == "ready"
@@ -380,7 +380,7 @@ def test_prepare_game_uses_sub_30s_remaining_budget_instead_of_aborting(
     record = {"remaining_seconds": remaining_seconds}
     start_game.prepare_game(900, record)
     assert len(posted) == 1
-    param = posted[0][1]["MaaPetit_StartGame"]["custom_action_param"]
+    param = posted[0][1]["DeskHelper_StartGame"]["custom_action_param"]
     assert param["timeout"] == expected_timeout
     assert param["bootstrap"] is True
     assert record["success"] is True
@@ -433,9 +433,9 @@ def test_prepare_game_reconnects_after_hot_update_restart_with_under_30s_left(mo
     record = {}
     start_game.prepare_game(30, record)
     assert len(posted) == 2
-    assert posted[0][1]["MaaPetit_StartGame"]["custom_action_param"]["timeout"] == 29
+    assert posted[0][1]["DeskHelper_StartGame"]["custom_action_param"]["timeout"] == 29
     # 30 - 1 (setup1) - 18 (action1) - 0.5 (2 sleeps waiting restart) - 1 (setup2) = 9.5 -> 9
-    assert posted[1][1]["MaaPetit_StartGame"]["custom_action_param"]["timeout"] == 9
+    assert posted[1][1]["DeskHelper_StartGame"]["custom_action_param"]["timeout"] == 9
     assert record["success"] is True
     assert record["restarts"] == 1
     assert record["game_hwnd"] == 2002
@@ -478,7 +478,7 @@ def test_start_game_action_bootstrap_allows_sub_30s_timeout_while_standalone_cla
     monkeypatch.setattr(sg_action.wall_time, "monotonic", lambda: clock["t"])
 
     action = sg_action.StartGameAction()
-    argv = SimpleNamespace(node_name="MaaPetit_StartGame", custom_action_param=param_json)
+    argv = SimpleNamespace(node_name="DeskHelper_StartGame", custom_action_param=param_json)
     ok = action.run(fake_ctx, argv)
 
     assert ok is False

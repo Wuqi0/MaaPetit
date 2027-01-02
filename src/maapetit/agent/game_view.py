@@ -53,7 +53,7 @@ from maapetit.agent.client_config import node_action_params
 from maapetit.agent.navigation.models import NavigationError
 
 
-DISPLAY_PROFILE_NODE = "MaaPetit_DisplayProfile"
+DISPLAY_PROFILE_NODE = "DeskHelper_DisplayProfile"
 REFERENCE_SIZE = (1280, 720)
 REFERENCE_ASPECT = REFERENCE_SIZE[0] / REFERENCE_SIZE[1]
 

@@ -4,7 +4,7 @@
       "name": "six_fishing",
       "label": "$task.six_fishing.label",
       "description": "$task.six_fishing.description",
-      "entry": "MaaPetit_SixFishing",
+      "entry": "DeskHelper_SixFishing",
       "group": [
         "periodic"
       ],
@@ -35,7 +35,7 @@
       "name": "six_calibration",
       "label": "$task.six_calibration.label",
       "description": "$task.six_calibration.description",
-      "entry": "MaaPetit_SixCalibration",
+      "entry": "DeskHelper_SixCalibration",
       "group": [
         "periodic"
       ],
@@ -60,7 +60,7 @@
           "name": "Yes",
           "label": "$option.SixFishing_RouteOnly.case.Yes.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "route_only": true
               }
@@ -71,7 +71,7 @@
           "name": "No",
           "label": "$option.SixFishing_RouteOnly.case.No.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "route_only": false
               }
@@ -119,7 +119,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_SixFishing": {
+        "DeskHelper_SixFishing": {
           "custom_action_param": {
             "max_catches": "{max_catches}",
             "laps": "{laps}",
@@ -144,7 +144,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_SixFishing": {
+        "DeskHelper_SixFishing": {
           "custom_action_param": {
             "recovery_attempts": "{attempts}"
           }
@@ -161,7 +161,7 @@
           "name": "Yes",
           "label": "$option.SixFishing_Eat.case.Yes.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_eat": true
               }
@@ -172,7 +172,7 @@
           "name": "No",
           "label": "$option.SixFishing_Eat.case.No.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_eat": false
               }
@@ -191,7 +191,7 @@
           "name": "Yes",
           "label": "$option.SixFishing_TravelFood.case.Yes.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "travel_food": true
               }
@@ -202,7 +202,7 @@
           "name": "No",
           "label": "$option.SixFishing_TravelFood.case.No.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "travel_food": false
               }
@@ -220,7 +220,7 @@
           "name": "all",
           "label": "$option.Fishing_TargetQuality.case.all",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "target_quality": "all"
               }
@@ -231,7 +231,7 @@
           "name": "gold_priority",
           "label": "$option.Fishing_TargetQuality.case.gold_priority",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "target_quality": "gold_priority"
               }
@@ -242,7 +242,7 @@
           "name": "gold_only",
           "label": "$option.CoastalFishing_TargetQuality.case.gold_only",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "target_quality": "gold_only"
               }
@@ -266,7 +266,7 @@
             "SixFishing_RadiantScreenshotMaskUid"
           ],
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_radiant_screenshot": true
               }
@@ -277,7 +277,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_radiant_screenshot": false
               }
@@ -300,7 +300,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_SixFishing": {
+        "DeskHelper_SixFishing": {
           "custom_action_param": {
             "radiant_screenshot_dir": "{directory}"
           }
@@ -317,7 +317,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "radiant_screenshot_mask_uid": true
               }
@@ -328,7 +328,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "radiant_screenshot_mask_uid": false
               }
@@ -346,7 +346,7 @@
           "name": "flick_cast",
           "label": "$option.SixFishing_Strategy.case.flick_cast.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "cast_strategy": "predictive_flick"
               }
@@ -357,7 +357,7 @@
           "name": "center_recheck",
           "label": "$option.SixFishing_Strategy.case.center_recheck.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "cast_strategy": "center_recheck"
               }
@@ -368,7 +368,7 @@
           "name": "adaptive_flick",
           "label": "$option.SixFishing_Strategy.case.adaptive_flick.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "cast_strategy": "adaptive_flick"
               }
@@ -387,7 +387,7 @@
           "name": "Yes",
           "label": "$option.SixFishing_FastBite.case.Yes.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "fast_bite": true
               }
@@ -398,7 +398,7 @@
           "name": "No",
           "label": "$option.SixFishing_FastBite.case.No.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "fast_bite": false
               }
@@ -452,7 +452,7 @@
           "name": "Yes",
           "label": "$option.common.on_recommended",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "record_harvest": true
               }
@@ -463,7 +463,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "record_harvest": false
               }
@@ -486,7 +486,7 @@
             "SixFishing_AutoClaimFootprintsMode"
           ],
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_claim_footprints": true
               }
@@ -497,7 +497,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_claim_footprints": false
               }
@@ -516,7 +516,7 @@
           "name": "realtime",
           "label": "$option.Fishing_AutoClaimFootprintsMode.case.realtime",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_claim_footprints_mode": "realtime"
               }
@@ -530,7 +530,7 @@
             "SixFishing_AutoClaimFootprintsTime"
           ],
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_claim_footprints_mode": "scheduled"
               }
@@ -544,7 +544,7 @@
             "SixFishing_AutoClaimFootprintsInterval"
           ],
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_claim_footprints_mode": "periodic"
               }
@@ -570,7 +570,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_SixFishing": {
+        "DeskHelper_SixFishing": {
           "custom_action_param": {
             "auto_claim_footprints_time": "{time}"
           }
@@ -587,7 +587,7 @@
           "name": "hourly",
           "label": "$option.Fishing_AutoClaimFootprintsInterval.case.hourly",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_claim_footprints_interval_minutes": 60
               }
@@ -598,7 +598,7 @@
           "name": "half_hourly",
           "label": "$option.Fishing_AutoClaimFootprintsInterval.case.half_hourly",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_claim_footprints_interval_minutes": 30
               }
@@ -621,7 +621,7 @@
             "SixFishing_VisitWhitelist"
           ],
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_accept_visit": true
               }
@@ -632,7 +632,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "auto_accept_visit": false
               }
@@ -654,7 +654,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_SixFishing": {
+        "DeskHelper_SixFishing": {
           "custom_action_param": {
             "visit_whitelist": "{keywords}"
           }
@@ -675,7 +675,7 @@
             "SixFishing_KnockSoundWait"
           ],
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "knock_sound_gate": true
               }
@@ -686,7 +686,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "knock_sound_gate": false
               }
@@ -711,7 +711,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_SixFishing": {
+        "DeskHelper_SixFishing": {
           "custom_action_param": {
             "knock_silence_seconds": "{seconds}"
           }
@@ -728,7 +728,7 @@
           "name": "Yes",
           "label": "$option.SixFishing_Debug.case.Yes.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "six_debug": true
               }
@@ -739,7 +739,7 @@
           "name": "No",
           "label": "$option.SixFishing_Debug.case.No.label",
           "pipeline_override": {
-            "MaaPetit_SixFishing": {
+            "DeskHelper_SixFishing": {
               "custom_action_param": {
                 "six_debug": false
               }
@@ -758,7 +758,7 @@
           "name": "auto_all",
           "label": "$option.SixCalibration_Mode.case.auto_all.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "calibration": "auto_all"
               }
@@ -769,7 +769,7 @@
           "name": "both",
           "label": "$option.SixCalibration_Mode.case.both.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "calibration": "both"
               }
@@ -780,7 +780,7 @@
           "name": "camera",
           "label": "$option.SixCalibration_Mode.case.camera.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "calibration": "camera"
               }
@@ -791,7 +791,7 @@
           "name": "aim",
           "label": "$option.SixCalibration_Mode.case.aim.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "calibration": "aim"
               }
@@ -802,7 +802,7 @@
           "name": "pool1",
           "label": "$option.SixCalibration_Mode.case.pool1.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "calibration": "pool1"
               }
@@ -813,7 +813,7 @@
           "name": "pool2",
           "label": "$option.SixCalibration_Mode.case.pool2.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "calibration": "pool2"
               }
@@ -824,7 +824,7 @@
           "name": "pool3",
           "label": "$option.SixCalibration_Mode.case.pool3.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "calibration": "pool3"
               }
@@ -843,7 +843,7 @@
           "name": "Yes",
           "label": "$option.SixCalibration_Debug.case.Yes.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "six_debug": true
               }
@@ -854,7 +854,7 @@
           "name": "No",
           "label": "$option.SixCalibration_Debug.case.No.label",
           "pipeline_override": {
-            "MaaPetit_SixCalibration": {
+            "DeskHelper_SixCalibration": {
               "custom_action_param": {
                 "six_debug": false
               }

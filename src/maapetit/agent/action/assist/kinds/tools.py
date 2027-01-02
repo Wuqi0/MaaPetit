@@ -43,7 +43,7 @@ class _Tool(Help):
 
 
 class Tongs(_Tool):
-    name, switch, counts = "auto_catch", "MaaPetit_Assist_AutoCatch", ("catches",)
+    name, switch, counts = "auto_catch", "DeskHelper_Assist_AutoCatch", ("catches",)
     scene, title = "shore", "自动赶海"
     said = "自动赶海（出现黄色赶海捕捉提示时自动按左键）"
 
@@ -52,7 +52,7 @@ class Tongs(_Tool):
 
 
 class BugNet(_Tool):
-    name, switch, counts = "auto_bug", "MaaPetit_Assist_AutoBug", ("bugs",)
+    name, switch, counts = "auto_bug", "DeskHelper_Assist_AutoBug", ("bugs",)
     scene, title = "insect", "自动捕虫"
     said = "自动捕虫（出现黄色蝴蝶捕捉提示时自动按左键）"
 

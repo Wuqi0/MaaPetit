@@ -106,7 +106,7 @@ import maapetit.agent.recognition.demo_badge
 在 `resource/pipeline/common.json` 中添加任务入口节点，填入默认参数与毫秒级 `timeout`：
 
 ```json
-"MaaPetit_ClaimDemo": {
+"DeskHelper_ClaimDemo": {
   "recognition": "DirectHit",
   "action": "Custom",
   "custom_action": "maapetit.claim_demo",
@@ -134,7 +134,7 @@ import maapetit.agent.recognition.demo_badge
           "name": "3",
           "label": "$option.Demo_MaxRetries.case.3",
           "pipeline_override": {
-            "MaaPetit_ClaimDemo": {
+            "DeskHelper_ClaimDemo": {
               "custom_action_param": { "max_retries": 3 }
             }
           }
@@ -143,7 +143,7 @@ import maapetit.agent.recognition.demo_badge
           "name": "5",
           "label": "$option.Demo_MaxRetries.case.5",
           "pipeline_override": {
-            "MaaPetit_ClaimDemo": {
+            "DeskHelper_ClaimDemo": {
               "custom_action_param": { "max_retries": 5 }
             }
           }
@@ -158,7 +158,7 @@ import maapetit.agent.recognition.demo_badge
       "description": "$task.claim_demo.description",
       "group": ["routine"],
       "default_check": false,
-      "entry": "MaaPetit_ClaimDemo",
+      "entry": "DeskHelper_ClaimDemo",
       "controller": ["petit_windows"],
       "option": ["Demo_MaxRetries"]
     }

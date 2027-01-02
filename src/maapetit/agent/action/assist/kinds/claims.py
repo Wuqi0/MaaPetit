@@ -117,7 +117,7 @@ class _Claim(Help):
 
 
 class Footprints(_Claim):
-    name, switch, counts = "footprints", "MaaPetit_Assist_Footprints", ("footprints_claims",)
+    name, switch, counts = "footprints", "DeskHelper_Assist_Footprints", ("footprints_claims",)
     leaves = Gap.BUSY
     said = "足迹手册自动领取（打开足迹手册时自动领取常驻与每日绕圈奖励）"
     HEADER, BODY = claim_assist.FOOTPRINTS_HEADER_ROI, (40, 68, 1200, 632)
@@ -141,7 +141,7 @@ class Footprints(_Claim):
 
 
 class Album(_Claim):
-    name, switch, counts = "encyclopedia", "MaaPetit_Assist_Encyclopedia", ("encyclopedia_claims",)
+    name, switch, counts = "encyclopedia", "DeskHelper_Assist_Encyclopedia", ("encyclopedia_claims",)
     said = "万象收藏自动领取（打开万象收藏或子页时自动领取橙色礼物角标奖励）"
     HEADER, BODY = (20, 15, 270, 75), claim_assist.BADGE_SCAN_ROI
 

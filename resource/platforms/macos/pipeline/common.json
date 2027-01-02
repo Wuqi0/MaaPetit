@@ -1,18 +1,18 @@
 {
-  "MaaPetit_ReturnMain": {
+  "DeskHelper_ReturnMain": {
     "action": "Custom",
     "custom_action": "maapetit.game_key",
     "custom_action_param": {"key": 27}
   },
-  "MaaPetit_StartGame_Enter": {
+  "DeskHelper_StartGame_Enter": {
     "action": "Custom",
     "custom_action": "maapetit.click_recognized"
   },
-  "MaaPetit_StartGame_UpdateConfirm": {
+  "DeskHelper_StartGame_UpdateConfirm": {
     "action": "Custom",
     "custom_action": "maapetit.click_recognized"
   },
-  "MaaPetit_StartGame_Login": {
+  "DeskHelper_StartGame_Login": {
     "action": "Custom",
     "custom_action": "maapetit.click_recognized"
   }

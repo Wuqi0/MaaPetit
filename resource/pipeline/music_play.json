@@ -1,5 +1,5 @@
 {
-  "MaaPetit_MusicPlay": {
+  "DeskHelper_MusicPlay": {
     "action": "Custom",
     "custom_action": "maapetit.music_play"
   }

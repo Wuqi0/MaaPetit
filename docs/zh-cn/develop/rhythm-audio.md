@@ -26,7 +26,7 @@
 | `src/maapetit/agent/rhythm_vision.py` | `run_rhythm_session` 的相位机与按键调度，`RhythmAudioSource` 接口，谱面回放与逐键定向，视觉对齐谱面（`_VisionChart`），自由按键提示识别（`detect_free_press`）与单键点击 `tap_rhythm_key` |
 | `src/maapetit/agent/rhythm_free_press.py` | 自由按键阶段的试按状态机：连续确认、随机间隔、随机按键与退出 |
 | `src/maapetit/agent/rhythm_report.py` | 一场的失败报告：会话运行时记录的类别、计数与时长，出错时生成匿名事件 `rhythm_session`（见「失败遥测」） |
-| `src/maapetit/agent/action/assist/kinds/rhythm.py` | 读取 `MaaPetit_Assist_Rhythm_Audio`，按游戏窗口所属进程启动和停止采集，读取谱库，在截屏循环里读曲目卡并交给会话（音频与视觉都用），检测自由按键阶段并随机试按，记录降级日志，为出错的一场发送失败遥测 |
+| `src/maapetit/agent/action/assist/kinds/rhythm.py` | 读取 `DeskHelper_Assist_Rhythm_Audio`，按游戏窗口所属进程启动和停止采集，读取谱库，在截屏循环里读曲目卡并交给会话（音频与视觉都用），检测自由按键阶段并随机试按，记录降级日志，为出错的一场发送失败遥测 |
 | `resource/audio/rhythm/` | `a.npy`、`w.npy`、`d.npy`、`whoosh.npy`、`countdown_beep.npy`、曲目卡音效 `song_card.npy`，以及 24 张预编码谱面 `charts.json` |
 | `resource/image/rhythm/song_card_header.png` | 曲目卡标题「本场曲目」的模板 |
 | `resource/image/rhythm/free_press_w.png` | 自由按键阶段 W 按键提示条「按W键，做向上动作」的模板（透明背景，只保留提示条与文字） |
@@ -218,13 +218,13 @@ whoosh 或倒数给出的起点精确到几毫秒，但 banner 看得晚时，�
 - 它不计入「至少开启一个辅助功能」的判断，只开这一项不会启动空任务。
 - 关闭后不启动音频采集，节奏挑战走视觉识别，同样读曲目卡、对齐谱库（见「视觉对齐谱面」）。
 
-任务侧由 `AssistRhythmAudio` 的 `Yes` / `No` 写入 `MaaPetit_Assist_Rhythm_Audio` 的 `custom_action_param.value`。该节点在 `resource/pipeline/exploration.json` 中默认为 `true`，agent 用 `switched_on("MaaPetit_Assist_Rhythm_Audio", True)` 读取。
+任务侧由 `AssistRhythmAudio` 的 `Yes` / `No` 写入 `DeskHelper_Assist_Rhythm_Audio` 的 `custom_action_param.value`。该节点在 `resource/pipeline/exploration.json` 中默认为 `true`，agent 用 `switched_on("DeskHelper_Assist_Rhythm_Audio", True)` 读取。
 
 同一张卡片里还有「自由按键阶段随机试按」开关（`AssistRhythmFreePress`，默认关闭）：
 
 - 默认关闭，只有显式开启才创建 `RhythmFreePress` 并检测自由按键阶段；关闭时不做该阶段的模板匹配，也不试按。
 - 同样属于 `tasks/Exploration.json` 的全局选项，和音频识别一起放在「设置 → 运行与快捷键 → 自动节奏挑战」分组里；不计入「至少开启一个辅助功能」的判断。
-- 写入 `MaaPetit_Assist_Rhythm_FreePress` 的 `custom_action_param.value`，该节点在 `resource/pipeline/exploration.json` 中默认为 `false`，agent 用 `switched_on("MaaPetit_Assist_Rhythm_FreePress", False)` 读取。它只依赖自动节奏挑战本身开启，与音频/视觉识别方式无关。
+- 写入 `DeskHelper_Assist_Rhythm_FreePress` 的 `custom_action_param.value`，该节点在 `resource/pipeline/exploration.json` 中默认为 `false`，agent 用 `switched_on("DeskHelper_Assist_Rhythm_FreePress", False)` 读取。它只依赖自动节奏挑战本身开启，与音频/视觉识别方式无关。
 
 降级顺序：
 

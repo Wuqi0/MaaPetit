@@ -1,5 +1,5 @@
 {
-  "MaaPetit_Beachcombing": {
+  "DeskHelper_Beachcombing": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.beachcombing",

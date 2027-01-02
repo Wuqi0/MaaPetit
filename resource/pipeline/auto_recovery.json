@@ -1,5 +1,5 @@
 {
-  "MaaPetit_AutoRecovery": {
+  "DeskHelper_AutoRecovery": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.auto_recovery"

@@ -19,7 +19,7 @@ class Eating(Help):
     """When to press the key, when again and what became of it, ``stamina`` knows. This one asks it, at its own turn or because
     somebody is about to use a tool. All who use one ask, by way of ``assist.strength``, so it comes before them."""
 
-    name, switch, counts = "auto_eat", "MaaPetit_Assist_AutoEat", ("eats",)
+    name, switch, counts = "auto_eat", "DeskHelper_Assist_AutoEat", ("eats",)
     front, away, cooldown = 0.60, 1.20, 4.20
     hush = None
     said = "自动吃食物（力气为 0 且已配置食物时按 Z）"

@@ -12,7 +12,7 @@ def test_update_beachcombing_emits_category_and_critical_claw_warning(tmp_path):
     with (
         patch("maapetit.agent.debug_hud.is_active", return_value=True),
         patch("maapetit.agent.debug_hud._send_packet", side_effect=lambda p, **_: sent.append(p) or True),
-        debug_hud.debug_hud_scope("maapetit.beachcombing", "MaaPetit_Beachcombing", root=tmp_path),
+        debug_hud.debug_hud_scope("maapetit.beachcombing", "DeskHelper_Beachcombing", root=tmp_path),
     ):
         debug_hud.update_beachcombing(
             phase="patrolling",

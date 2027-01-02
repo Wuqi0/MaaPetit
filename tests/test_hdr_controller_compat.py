@@ -100,7 +100,7 @@ class TestHdrControllerInfoCompat(unittest.TestCase):
     @mock.patch.object(cg_mod, "sys", SimpleNamespace(platform="win32"))
     def test_close_game_accepts_custom_proxy_and_skips_invalid_custom(self) -> None:
         action = cg_mod.CloseGameAction()
-        argv = SimpleNamespace(node_name="MaaPetit_CloseGame", custom_action_param="{}")
+        argv = SimpleNamespace(node_name="DeskHelper_CloseGame", custom_action_param="{}")
 
         logs_bad: list[str] = []
         rt_bad = SimpleNamespace(

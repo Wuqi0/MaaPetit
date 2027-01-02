@@ -712,10 +712,10 @@ def prepare_game(timeout, record):
         record["stage"] = "enter_game"
         save_record(record)
         try:
-            result = tasker.post_task("MaaPetit_StartGame", {
+            result = tasker.post_task("DeskHelper_StartGame", {
                 DISPLAY_PROFILE_NODE: {"custom_action_param": {"profile": profile}},
                 NETWORK_RECONNECT_NODE: {"custom_action_param": reconnect_param},
-                "MaaPetit_StartGame": {"custom_action_param": {
+                "DeskHelper_StartGame": {"custom_action_param": {
                     "timeout": max(1, min(900, int(remaining))), "bootstrap": True,
                     "allow_restart": restarts < 3,
                 }},

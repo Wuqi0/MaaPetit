@@ -7,7 +7,7 @@ from .shared import ToolError, read_json
 
 # Not safe to turn on for users: they exist for development and need manual setup.
 HIDDEN_GROUPS = {"developer", "developer_zhaoxi", "developer_xinghai"}
-ROUTE_TEST_ENTRY = "MaaPetit_RouteTest"
+ROUTE_TEST_ENTRY = "DeskHelper_RouteTest"
 
 
 def load_interface():

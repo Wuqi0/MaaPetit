@@ -2,7 +2,7 @@
 
 对应 `docs/analysis/map-metric-review.md` §6 P0 与 `implementation-contract.md` §2.5 的 D 组任务：
 1. `run_island_map_init` 写盘前不得用默认回退覆盖历史有效标定；
-2. 5 个 `MaaPetit_Key_*` 静态节点补齐（不动受保护的 `options/GameKeys.json` / `resource/pipeline/game_keys.json`）；
+2. 5 个 `DeskHelper_Key_*` 静态节点补齐（不动受保护的 `options/GameKeys.json` / `resource/pipeline/game_keys.json`）；
 3. `_zoom_out_to_min` 由固定 0.32s 改为「最小 0.35s + 中心 640×360 ROI 帧差落稳」。
 """
 from __future__ import annotations
@@ -40,11 +40,11 @@ from maapetit.agent.navigation.map_objects import MapObjectResult
 from maapetit.agent.navigation.map_panorama import ISLAND_2D_CONFIG, MAP_ZOOM_OUT_PT, IslandPanoramaCache
 
 _KEY_NODES = {
-    "MaaPetit_Key_Forward": ("forward", "w"),
-    "MaaPetit_Key_Backward": ("backward", "s"),
-    "MaaPetit_Key_Left": ("left", "a"),
-    "MaaPetit_Key_Right": ("right", "d"),
-    "MaaPetit_Key_Sprint": ("sprint", "MouseRight"),
+    "DeskHelper_Key_Forward": ("forward", "w"),
+    "DeskHelper_Key_Backward": ("backward", "s"),
+    "DeskHelper_Key_Left": ("left", "a"),
+    "DeskHelper_Key_Right": ("right", "d"),
+    "DeskHelper_Key_Sprint": ("sprint", "MouseRight"),
 }
 
 
@@ -248,7 +248,7 @@ class GatheringKeyNodesTests(unittest.TestCase):
 
     def test_calibrate_motion_params_enable_auto_turn(self) -> None:
         # GUI 任务参数会覆盖 Python 默认值；仍写 720/0.8 会让双轴联立永远凑不满 75°（Carbon B1）。
-        params = self._nodes()["MaaPetit_CalibrateMotion"]["custom_action_param"]
+        params = self._nodes()["DeskHelper_CalibrateMotion"]["custom_action_param"]
         self.assertEqual(int(params.get("turn_mouse_dx")), 0)
         self.assertGreaterEqual(float(params.get("turn_walk_sec")), 1.0)
 

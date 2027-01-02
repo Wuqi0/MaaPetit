@@ -602,7 +602,7 @@ describe('multi-client config sync stability (WebUI + Desktop)', () => {
     setTauriEnv(true);
     useAppStore.setState({ projectInterface: {
       ...TEST_INTERFACE,
-      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'MaaPetit_CloseGame' }],
+      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'DeskHelper_CloseGame' }],
     } });
     const config = makeConfig();
     const flow = config.instances[0];
@@ -699,7 +699,7 @@ describe('multi-client config sync stability (WebUI + Desktop)', () => {
   ])('migrates schedules using the active controller (spot=$spotOn, work=$workOn)', ({ savedSpot, spotOn, workOn, keep }) => {
     useAppStore.setState({ projectInterface: {
       ...TEST_INTERFACE,
-      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'MaaPetit_CloseGame' }],
+      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'DeskHelper_CloseGame' }],
     } });
     const config = makeConfig();
     const flow = config.instances[0];
@@ -729,7 +729,7 @@ describe('multi-client config sync stability (WebUI + Desktop)', () => {
     config.instances[0].schedulePolicies = [policy];
     useAppStore.setState({ projectInterface: {
       ...TEST_INTERFACE,
-      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'MaaPetit_CloseGame' }],
+      task: [...TEST_INTERFACE.task, { name: 'close_game', entry: 'DeskHelper_CloseGame' }],
     } });
     useAppStore.getState().importConfig(config);
     const migrated = useAppStore.getState().instances[0];

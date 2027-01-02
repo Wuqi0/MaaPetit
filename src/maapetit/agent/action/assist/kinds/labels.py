@@ -23,7 +23,7 @@ def make_labels(info: object, pairs: bool) -> ResidentLabels:
 
 
 class ItemLabels(Help):
-    name, switch = "item_labels", "MaaPetit_Assist_ItemLabels"
+    name, switch = "item_labels", "DeskHelper_Assist_ItemLabels"
     front, cooldown = 0.20, 0.20
     hush = None  # Glenn names the item in a dialogue. No keys are sent.
     said = "物品名浮窗"
@@ -32,7 +32,7 @@ class ItemLabels(Help):
     def __init__(self, assist: Assist) -> None:
         super().__init__(assist)
         self.labels: ResidentLabels | None = None
-        if self.pairs or not self.hands.switched_on("MaaPetit_Assist_FlowerPairs", False):
+        if self.pairs or not self.hands.switched_on("DeskHelper_Assist_FlowerPairs", False):
             self.labels = make_labels(self.hands.controller.info, self.pairs)
 
     def begin(self) -> None:
@@ -67,6 +67,6 @@ class ItemLabels(Help):
 
 
 class FlowerPairs(ItemLabels):
-    name, switch = "flower_pairs", "MaaPetit_Assist_FlowerPairs"
+    name, switch = "flower_pairs", "DeskHelper_Assist_FlowerPairs"
     said = "花卉杂交助手"
     pairs = True

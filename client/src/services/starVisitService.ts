@@ -34,7 +34,7 @@ import { stopInstanceTasks, type RunCleanup } from '@/services/taskStopService';
 
 export const STAR_VISIT_INSTANCE_ID = 'maapetit-star-visit';
 export const STAR_VISIT_TASK_NAME = 'star_visit';
-export const STAR_VISIT_ENTRY = 'MaaPetit_StarVisit';
+export const STAR_VISIT_ENTRY = 'DeskHelper_StarVisit';
 
 /**
  * Python `visit_by_star_code` waits up to 90s for arrival after opening the panel

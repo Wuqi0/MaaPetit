@@ -1360,7 +1360,7 @@ class TestNpcChatRealGameRegressions(unittest.TestCase):
             mock.patch.object(npc_chat, "run_npc_chat", side_effect=fake_run_npc_chat),
         ):
             argv = types.SimpleNamespace(
-                node_name="MaaPetit_NpcChat",
+                node_name="DeskHelper_NpcChat",
                 custom_action_param='{"target_mode":"云果","max_rounds":1}',
             )
             ok = npc_chat.NpcChatAction().run(object(), argv)

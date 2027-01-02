@@ -155,7 +155,7 @@ def chopping_params(context) -> tuple[dict[str, Any], bool]:
     ran, tc.last_run = tc.last_run, None
     if ran is not None:
         return ran, True
-    params = node_action_params(context, "MaaPetit_TreeChopping")
+    params = node_action_params(context, "DeskHelper_TreeChopping")
     try:
         params = {**params, **saved_walk(mxu_config(app_root()) or {}, os.environ.get("MAAPETIT_DEBUG_INSTANCE"))}
     except (OSError, ValueError, TypeError, AttributeError):

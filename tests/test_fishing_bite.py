@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_switch_is_pond_only_and_defaults_off():
     cfg = json.loads((ROOT / "tasks/Fishing.json").read_text(encoding="utf-8"))
     pipeline = json.loads((ROOT / "resource/pipeline/common.json").read_text(encoding="utf-8"))
-    key, node = "InlandLakeFishing_FastBite", "MaaPetit_InlandLakeFishing"
+    key, node = "InlandLakeFishing_FastBite", "DeskHelper_InlandLakeFishing"
     assert [t["entry"] for t in cfg["task"] if key in t.get("option", [])] == [node]
     assert pipeline[node]["custom_action_param"]["fast_bite"] is False
     switch = cfg["option"][key]

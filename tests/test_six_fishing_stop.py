@@ -18,10 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_six_timer_options_map_to_disabled_defaults():
     options = json.loads((ROOT / "tasks/PondRoute.json").read_bytes())["option"]
-    node = json.loads((ROOT / "resource/pipeline/pond_route.json").read_bytes())["MaaPetit_SixFishing"]
+    node = json.loads((ROOT / "resource/pipeline/pond_route.json").read_bytes())["DeskHelper_SixFishing"]
     settings = options["SixFishing_Settings"]
     inputs = {row["name"]: row for row in settings["inputs"]}
-    params = settings["pipeline_override"]["MaaPetit_SixFishing"]["custom_action_param"]
+    params = settings["pipeline_override"]["DeskHelper_SixFishing"]["custom_action_param"]
     for name, param, limit in (
         ("no_catch_stop_minutes", "no_catch_stop_minutes", 999),
         ("max_duration_minutes", "custom_max_duration_minutes", 9999),

@@ -587,7 +587,7 @@ mod tests {
                 serde_json::json!({
                     "run_id": "run-1",
                     "tasks": [{
-                        "entry": "MaaPetit_ClaimMail",
+                        "entry": "DeskHelper_ClaimMail",
                         "pipeline_override": override_str
                     }]
                 }),
@@ -604,7 +604,7 @@ mod tests {
                 serde_json::json!({
                     "run_id": "run-1",
                     "tasks": [{
-                        "entry": "MaaPetit_ClaimMail",
+                        "entry": "DeskHelper_ClaimMail",
                         "pipeline_override": override_str
                     }]
                 }),
@@ -711,7 +711,7 @@ mod tests {
                 uri,
                 serde_json::json!({
                     "run_id": "run-1",
-                    "tasks": [{ "entry": "MaaPetit_ClaimMail", "pipeline_override": dup }]
+                    "tasks": [{ "entry": "DeskHelper_ClaimMail", "pipeline_override": dup }]
                 }),
             )
             .await;
@@ -727,7 +727,7 @@ mod tests {
 
         let benign_override = serde_json::json!([
             {
-                "MaaPetit_CoastalFishing": {
+                "DeskHelper_CoastalFishing": {
                     "custom_action_param": {
                         "custom_target_catches": 15,
                         "max_duration_minutes": 30
@@ -735,7 +735,7 @@ mod tests {
                 }
             },
             {
-                "MaaPetit_ShopItemScan": {
+                "DeskHelper_ShopItemScan": {
                     "custom_action_param": {
                         "steps": [{ "action": "interact" }, { "action": "slow_walk" }]
                     }
@@ -753,7 +753,7 @@ mod tests {
             serde_json::json!({
                 "run_id": "nonexistent-run",
                 "tasks": [{
-                    "entry": "MaaPetit_CoastalFishing",
+                    "entry": "DeskHelper_CoastalFishing",
                     "pipeline_override": &benign_override
                 }]
             }),
@@ -770,7 +770,7 @@ mod tests {
             serde_json::json!({
                 "run_id": "nonexistent-run",
                 "tasks": [{
-                    "entry": "MaaPetit_CoastalFishing",
+                    "entry": "DeskHelper_CoastalFishing",
                     "pipeline_override": &benign_override
                 }]
             }),
@@ -795,8 +795,8 @@ mod tests {
         // StartGame timeout override and benign MXU_SLEEP helper also pass the sandbox.
         for (entry, override_str) in [
             (
-                "MaaPetit_StartGame",
-                r#"[{"MaaPetit_StartGame":{"custom_action_param":{"timeout":240}}}]"#,
+                "DeskHelper_StartGame",
+                r#"[{"DeskHelper_StartGame":{"custom_action_param":{"timeout":240}}}]"#,
             ),
             (
                 "MXU_SLEEP",

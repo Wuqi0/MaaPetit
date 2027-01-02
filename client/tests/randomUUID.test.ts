@@ -8,7 +8,7 @@ const { apiGetMock, apiPostMock } = vi.hoisted(() => ({
 vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn() }));
 vi.mock('@tauri-apps/api/event', () => ({ listen: vi.fn() }));
 vi.mock('@/tasks/developerTasks', () => ({
-  ROUTE_TEST_ENTRY: 'MaaPetit_RouteTest',
+  ROUTE_TEST_ENTRY: 'DeskHelper_RouteTest',
   isDeveloperTask: () => false,
 }));
 vi.mock('@/utils/backendApi', () => ({
@@ -27,7 +27,7 @@ vi.mock('@/stores/appStore', () => ({
       devMode: false,
       projectInterface: {
         version: '0.2.2',
-        task: [{ name: 'fishing_coastal', entry: 'MaaPetit_CoastalFishing' }],
+        task: [{ name: 'fishing_coastal', entry: 'DeskHelper_CoastalFishing' }],
       },
       helpImproveRouteTelemetry: false,
       helpImproveCoastalSamples: false,
@@ -131,7 +131,7 @@ describe('randomUUID non-secure context compatibility', () => {
 
     const taskIds = await maaService.startTasks(
       'inst-lan',
-      [{ entry: 'MaaPetit_CoastalFishing', pipeline_override: '{}' }],
+      [{ entry: 'DeskHelper_CoastalFishing', pipeline_override: '{}' }],
       [{ child_exec: './python/python.exe', child_args: ['-u', '-m', 'maapetit.agent'] }],
       'D:\\MaaPetit',
     );

@@ -145,7 +145,7 @@ describe('running a scan', () => {
     toggleBackpackSection('clothing');
     await startBackpackScan();
     const run = mocks.runWorkbenchTask.mock.calls[0][0] as Run;
-    expect(run.entry).toBe('MaaPetit_BagScanNext');
+    expect(run.entry).toBe('DeskHelper_BagScanNext');
     expect(run.params.tabs).toEqual(['clothing', 'furniture']);
     expect(run.params.session).toMatch(/^[a-f0-9]{32}$/);
     expect(mocks.apiGet).toHaveBeenCalledWith(`/scan-report?report=bag-scan&session=${run.params.session}`);

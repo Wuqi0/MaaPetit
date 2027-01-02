@@ -955,7 +955,7 @@ class TestShopBulkBuy(unittest.TestCase):
         rt_spy = self._make_runtime(grid, reward, modals)
         argv = SimpleNamespace(
             custom_action_param='{"from_ui": true, "items": {"meat": true}, "loops": 1}',
-            node_name="MaaPetit_ShopBulkBuy",
+            node_name="DeskHelper_ShopBulkBuy",
         )
         action = ShopBulkBuyAction()
         with (
@@ -1405,7 +1405,7 @@ class TestShopBulkBuy(unittest.TestCase):
         rt_action = _UltrawideRuntime()
         argv = SimpleNamespace(
             custom_action_param='{"from_ui": true, "items": {"egg": true}, "loops": 1}',
-            node_name="MaaPetit_ShopBulkBuy",
+            node_name="DeskHelper_ShopBulkBuy",
         )
         with (
             patch("maapetit.agent.action.shop_bulk_buy.Runtime", return_value=rt_action),

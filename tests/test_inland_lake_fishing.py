@@ -1128,7 +1128,7 @@ def test_patrol_jump_option_defaults_off():
     option = fishing["option"]["InlandLakeFishing_AutoJump"]
     assert option["default_case"] == "No"
     assert {
-        case["name"]: case["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["auto_jump"]
+        case["name"]: case["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["auto_jump"]
         for case in option["cases"]
     } == {"Yes": True, "No": False}
 
@@ -3295,7 +3295,7 @@ class InlandLakeFishingLoopTests(unittest.TestCase):
         en_i18n = json.loads((ROOT / "resource" / "i18n" / "en_us.json").read_text(encoding="utf-8"))
         tasks_by_name = {t["name"]: t for t in fishing_cfg["task"]}
         self.assertIn("fishing_inland_lake", tasks_by_name)
-        self.assertEqual(tasks_by_name["fishing_inland_lake"]["entry"], "MaaPetit_InlandLakeFishing")
+        self.assertEqual(tasks_by_name["fishing_inland_lake"]["entry"], "DeskHelper_InlandLakeFishing")
         self.assertIn("InlandLakeFishing_CastStrategy", tasks_by_name["fishing_inland_lake"]["option"])
         self.assertIn("InlandLakeFishing_IntervalNotify", tasks_by_name["fishing_inland_lake"]["option"])
         self.assertIn("InlandLakeFishing_EnableSprint", tasks_by_name["fishing_inland_lake"]["option"])
@@ -3329,11 +3329,11 @@ class InlandLakeFishingLoopTests(unittest.TestCase):
         self.assertEqual(sprint_opt["default_case"], "Yes")
         sprint_cases = {c["name"]: c for c in sprint_opt["cases"]}
         self.assertIs(
-            sprint_cases["Yes"]["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["enable_sprint"],
+            sprint_cases["Yes"]["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["enable_sprint"],
             True,
         )
         self.assertIs(
-            sprint_cases["No"]["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["enable_sprint"],
+            sprint_cases["No"]["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["enable_sprint"],
             False,
         )
         for ref in (sprint_opt["label"], sprint_opt["description"]):
@@ -3351,11 +3351,11 @@ class InlandLakeFishingLoopTests(unittest.TestCase):
             ["InlandLakeFishing_RadiantScreenshotDir", "InlandLakeFishing_RadiantScreenshotMaskUid"],
         )
         self.assertIs(
-            shot_cases["Yes"]["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["auto_radiant_screenshot"],
+            shot_cases["Yes"]["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["auto_radiant_screenshot"],
             True,
         )
         self.assertIs(
-            shot_cases["No"]["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["auto_radiant_screenshot"],
+            shot_cases["No"]["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["auto_radiant_screenshot"],
             False,
         )
 
@@ -3364,7 +3364,7 @@ class InlandLakeFishingLoopTests(unittest.TestCase):
         self.assertEqual(dir_opt["inputs"][0]["input_type"], "directory")
         self.assertEqual(dir_opt["inputs"][0]["placeholder"], "screenshots/fishing")
         self.assertEqual(
-            dir_opt["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["radiant_screenshot_dir"],
+            dir_opt["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["radiant_screenshot_dir"],
             "{directory}",
         )
 
@@ -3373,11 +3373,11 @@ class InlandLakeFishingLoopTests(unittest.TestCase):
         self.assertEqual(mask_opt["default_case"], "Yes")
         mask_cases = {c["name"]: c for c in mask_opt["cases"]}
         self.assertIs(
-            mask_cases["Yes"]["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["radiant_screenshot_mask_uid"],
+            mask_cases["Yes"]["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["radiant_screenshot_mask_uid"],
             True,
         )
         self.assertIs(
-            mask_cases["No"]["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]["radiant_screenshot_mask_uid"],
+            mask_cases["No"]["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]["radiant_screenshot_mask_uid"],
             False,
         )
 
@@ -3397,7 +3397,7 @@ class InlandLakeFishingLoopTests(unittest.TestCase):
             name = case["name"]
             case_names.append(name)
             self.assertIn(name, INLAND_CAST_STRATEGY_SPECS)
-            override = case["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]
+            override = case["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]
             self.assertEqual(override["cast_strategy"], name)
             i18n_refs.append(case["label"])
         self.assertEqual(case_names, list(INLAND_CAST_STRATEGY_SPECS))
@@ -3416,7 +3416,7 @@ class InlandLakeFishingLoopTests(unittest.TestCase):
         self.assertEqual(lm_names, list(INLAND_LINE_MODEL_KEYS))
         lm_i18n_refs = [line_model_opt["label"], line_model_opt["description"]]
         for case in line_model_opt["cases"]:
-            override = case["pipeline_override"]["MaaPetit_InlandLakeFishing"]["custom_action_param"]
+            override = case["pipeline_override"]["DeskHelper_InlandLakeFishing"]["custom_action_param"]
             self.assertEqual(override["line_model"], case["name"])
             lm_i18n_refs.append(case["label"])
         for ref in lm_i18n_refs:
@@ -3426,9 +3426,9 @@ class InlandLakeFishingLoopTests(unittest.TestCase):
             self.assertIn(key, en_i18n)
 
         common_pipe = json.loads((ROOT / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8"))
-        self.assertIn("MaaPetit_InlandLakeFishing", common_pipe)
-        param = common_pipe["MaaPetit_InlandLakeFishing"]["custom_action_param"]
-        self.assertEqual(common_pipe["MaaPetit_InlandLakeFishing"]["custom_action"], "maapetit.inland_lake_fishing")
+        self.assertIn("DeskHelper_InlandLakeFishing", common_pipe)
+        param = common_pipe["DeskHelper_InlandLakeFishing"]["custom_action_param"]
+        self.assertEqual(common_pipe["DeskHelper_InlandLakeFishing"]["custom_action"], "maapetit.inland_lake_fishing")
         self.assertEqual(param["cast_strategy"], DEFAULT_INLAND_CAST_STRATEGY)
         self.assertEqual(param["line_model"], DEFAULT_INLAND_LINE_MODEL)
         self.assertIs(param["enable_sprint"], True)

@@ -1032,8 +1032,8 @@ class HarvestLedgerTests(unittest.TestCase):
         exp_pipe = json.loads((ROOT / "resource" / "pipeline" / "exploration.json").read_text(encoding="utf-8"))
         self.assertIn("AssistHarvestStats", exp_opts["option"])
         self.assertEqual(exp_opts["option"]["AssistHarvestStats"]["default_case"], "Yes")
-        self.assertIn("MaaPetit_Assist_HarvestStats", exp_pipe)
-        self.assertEqual(exp_pipe["MaaPetit_Assist_HarvestStats"]["custom_action_param"], {"value": True})
+        self.assertIn("DeskHelper_Assist_HarvestStats", exp_pipe)
+        self.assertEqual(exp_pipe["DeskHelper_Assist_HarvestStats"]["custom_action_param"], {"value": True})
 
     def test_try_detect_account_and_coordinator_use_uid_resolver(self) -> None:
         from maapetit.agent.action.assist.harvest_ledgers import ResidentHarvestCoordinator

@@ -37,7 +37,7 @@ class Neighbor:
 
 
 def _action_params(case):
-    return case["pipeline_override"]["MaaPetit_NpcVisit"]["custom_action_param"]
+    return case["pipeline_override"]["DeskHelper_NpcVisit"]["custom_action_param"]
 
 
 def _load_roster():

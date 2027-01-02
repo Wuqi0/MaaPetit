@@ -317,7 +317,7 @@ mod tests {
     fn portable_events_exclude_user_content() {
         let mut report = Report::default();
         let e = json!({"cursor":1,"at":50,"instance":"private","source":"Maa","task_id":7,
-            "error":"private","message":"Tasker.Task.Failed","node":"MaaPetit_CoastalFishing",
+            "error":"private","message":"Tasker.Task.Failed","node":"DeskHelper_CoastalFishing",
             "detail":"private","uid":234,"code":"private"});
         report.push(&e, 0);
         let row: Value = serde_json::from_slice(&report.rows).unwrap();

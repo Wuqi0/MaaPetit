@@ -10,7 +10,7 @@
           "name": "keep",
           "label": "$option.Mail_DeleteRead.case.keep",
           "pipeline_override": {
-            "MaaPetit_ClaimMail": {
+            "DeskHelper_ClaimMail": {
               "custom_action_param": {
                 "delete_read_mail": false
               }
@@ -21,7 +21,7 @@
           "name": "delete",
           "label": "$option.Mail_DeleteRead.case.delete",
           "pipeline_override": {
-            "MaaPetit_ClaimMail": {
+            "DeskHelper_ClaimMail": {
               "custom_action_param": {
                 "delete_read_mail": true
               }
@@ -40,7 +40,7 @@
           "name": "Yes",
           "label": "$option.common.on_recommended",
           "pipeline_override": {
-            "MaaPetit_RedeemCodes": {
+            "DeskHelper_RedeemCodes": {
               "custom_action_param": {
                 "use_builtin": true
               }
@@ -51,7 +51,7 @@
           "name": "No",
           "label": "$option.Redeem_UseBuiltin.case.No",
           "pipeline_override": {
-            "MaaPetit_RedeemCodes": {
+            "DeskHelper_RedeemCodes": {
               "custom_action_param": {
                 "use_builtin": false
               }
@@ -73,7 +73,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_StarVisit": {
+        "DeskHelper_StarVisit": {
           "custom_action_param": {
             "star_code": "{star_code}"
           }
@@ -92,7 +92,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_RedeemCodes": {
+        "DeskHelper_RedeemCodes": {
           "custom_action_param": {
             "codes": "{codes}"
           }
@@ -109,7 +109,7 @@
           "name": "bazaar",
           "label": "$option.Nav_Mode.case.bazaar",
           "pipeline_override": {
-            "MaaPetit_AutoNavigate": {
+            "DeskHelper_AutoNavigate": {
               "custom_action_param": {
                 "mode": "bazaar"
               }
@@ -120,7 +120,7 @@
           "name": "aisashani",
           "label": "$option.Nav_Mode.case.aisashani",
           "pipeline_override": {
-            "MaaPetit_AutoNavigate": {
+            "DeskHelper_AutoNavigate": {
               "custom_action_param": {
                 "mode": "aisashani"
               }
@@ -132,7 +132,7 @@
           "label": "$option.Nav_Mode.case.custom",
           "option": ["Nav_CustomNpc"],
           "pipeline_override": {
-            "MaaPetit_AutoNavigate": {
+            "DeskHelper_AutoNavigate": {
               "custom_action_param": {
                 "mode": "custom"
               }
@@ -153,7 +153,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_AutoNavigate": {
+        "DeskHelper_AutoNavigate": {
           "custom_action_param": {
             "npc_name": "{npc_name}"
           }
@@ -170,7 +170,7 @@
           "name": "yunguo",
           "label": "$option.NpcChat_Target.case.yunguo",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "云果"
               }
@@ -187,7 +187,7 @@
           "name": "mianduoli",
           "label": "$option.NpcChat_Target.case.mianduoli",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "绵朵莉"
               }
@@ -204,7 +204,7 @@
           "name": "yizuoqi",
           "label": "$option.NpcChat_Target.case.yizuoqi",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "伊佐奇"
               }
@@ -221,7 +221,7 @@
           "name": "duojielang",
           "label": "$option.NpcChat_Target.case.duojielang",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "多杰朗"
               }
@@ -238,7 +238,7 @@
           "name": "manman",
           "label": "$option.NpcChat_Target.case.manman",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "蛮蛮"
               }
@@ -255,7 +255,7 @@
           "name": "rebeier",
           "label": "$option.NpcChat_Target.case.rebeier",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "热贝尔"
               }
@@ -272,7 +272,7 @@
           "name": "heyu",
           "label": "$option.NpcChat_Target.case.heyu",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "鹤玉"
               }
@@ -289,7 +289,7 @@
           "name": "safeili",
           "label": "$option.NpcChat_Target.case.safeili",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "萨飞里"
               }
@@ -306,7 +306,7 @@
           "name": "hapeinuo",
           "label": "$option.NpcChat_Target.case.hapeinuo",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "哈佩诺"
               }
@@ -323,7 +323,7 @@
           "name": "tika",
           "label": "$option.NpcChat_Target.case.tika",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "缇卡"
               }
@@ -348,7 +348,7 @@
           "name": "auto",
           "label": "$option.NpcVisit_NavMode.auto",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "nav_mode": "auto"
               }
@@ -359,7 +359,7 @@
           "name": "manual",
           "label": "$option.NpcVisit_NavMode.manual",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "nav_mode": "manual"
               }
@@ -370,7 +370,7 @@
           "name": "nearby_only",
           "label": "$option.NpcVisit_NavMode.nearby",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "nav_mode": "nearby_only"
               }
@@ -389,7 +389,7 @@
           "name": "pause",
           "label": "$option.NpcVisit_Unknown.pause",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_unknown_last": false
               }
@@ -400,7 +400,7 @@
           "name": "last",
           "label": "$option.NpcVisit_Unknown.last",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_unknown_last": true
               }
@@ -411,7 +411,7 @@
           "name": "manual",
           "label": "$option.NpcVisit_Unknown.manual",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_unknown_last": "manual"
               }
@@ -430,7 +430,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_accept_requests": true
               }
@@ -441,7 +441,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_accept_requests": false
               }
@@ -460,7 +460,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_special": true
               }
@@ -471,7 +471,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_special": false
               }
@@ -489,7 +489,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_invite": true
               }
@@ -500,7 +500,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_invite": false
               }
@@ -519,7 +519,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_chat": true
               }
@@ -530,7 +530,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_chat": false
               }
@@ -548,7 +548,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -562,7 +562,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -580,7 +580,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -591,7 +591,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "裁荷长凳"
@@ -603,7 +603,7 @@
           "name": "building_暖黄新草盆栽",
           "label": "$option.NpcVisit_Gift.item_1680",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "暖黄新草盆栽"
@@ -615,7 +615,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -626,7 +626,7 @@
           "name": "love_苹果",
           "label": "$option.NpcVisit_Gift.item_30161",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "苹果"
@@ -638,7 +638,7 @@
           "name": "love_竹子",
           "label": "$option.NpcVisit_Gift.item_30109",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "竹子"
@@ -650,7 +650,7 @@
           "name": "love_竹香苹果冰",
           "label": "$option.NpcVisit_Gift.item_2010056",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "竹香苹果冰"
@@ -662,7 +662,7 @@
           "name": "love_外婆菜饭",
           "label": "$option.NpcVisit_Gift.item_2010062",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "外婆菜饭"
@@ -674,7 +674,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -695,7 +695,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -709,7 +709,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -727,7 +727,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -738,7 +738,7 @@
           "name": "building_朱顶红盆栽",
           "label": "$option.NpcVisit_Gift.item_1925",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "朱顶红盆栽"
@@ -750,7 +750,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "凉草编织地板"
@@ -762,7 +762,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -773,7 +773,7 @@
           "name": "love_杂草",
           "label": "$option.NpcVisit_Gift.item_50000",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "杂草"
@@ -785,7 +785,7 @@
           "name": "love_云朵小饼干",
           "label": "$option.NpcVisit_Gift.item_2010322",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "云朵小饼干"
@@ -797,7 +797,7 @@
           "name": "love_毛绒天空玩偶",
           "label": "$option.NpcVisit_Gift.item_1861",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "毛绒天空玩偶"
@@ -809,7 +809,7 @@
           "name": "love_眠月睡袍",
           "label": "$option.NpcVisit_Gift.item_1160515",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "眠月睡袍"
@@ -821,7 +821,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -842,7 +842,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -856,7 +856,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -874,7 +874,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -885,7 +885,7 @@
           "name": "building_旷野木栅栏",
           "label": "$option.NpcVisit_Gift.item_1836",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "旷野木栅栏"
@@ -897,7 +897,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "裁荷长凳"
@@ -909,7 +909,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -920,7 +920,7 @@
           "name": "love_独角仙米面包",
           "label": "$option.NpcVisit_Gift.item_2010057",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "独角仙米面包"
@@ -932,7 +932,7 @@
           "name": "love_独角仙",
           "label": "$option.NpcVisit_Gift.item_44052",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "独角仙"
@@ -944,7 +944,7 @@
           "name": "love_黄金大兜丸雕像",
           "label": "$option.NpcVisit_Gift.item_1599",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "黄金大兜丸雕像"
@@ -956,7 +956,7 @@
           "name": "love_野趣犬屋",
           "label": "$option.NpcVisit_Gift.item_1413",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "野趣犬屋"
@@ -968,7 +968,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -989,7 +989,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -1003,7 +1003,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -1021,7 +1021,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -1032,7 +1032,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "凉草编织地板"
@@ -1044,7 +1044,7 @@
           "name": "building_暖黄新草盆栽",
           "label": "$option.NpcVisit_Gift.item_1680",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "暖黄新草盆栽"
@@ -1056,7 +1056,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -1067,7 +1067,7 @@
           "name": "love_冬虫夏草煲",
           "label": "$option.NpcVisit_Gift.item_2010059",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "冬虫夏草煲"
@@ -1079,7 +1079,7 @@
           "name": "love_牧流云制帽箱",
           "label": "$option.NpcVisit_Gift.item_1629",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "牧流云制帽箱"
@@ -1091,7 +1091,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -1112,7 +1112,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -1126,7 +1126,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -1144,7 +1144,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -1155,7 +1155,7 @@
           "name": "building_朱顶红盆栽",
           "label": "$option.NpcVisit_Gift.item_1925",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "朱顶红盆栽"
@@ -1167,7 +1167,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "凉草编织地板"
@@ -1179,7 +1179,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -1190,7 +1190,7 @@
           "name": "love_专业放映机",
           "label": "$option.NpcVisit_Gift.item_2532",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "专业放映机"
@@ -1202,7 +1202,7 @@
           "name": "love_桃林侠风木人桩",
           "label": "$option.NpcVisit_Gift.item_2235",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "桃林侠风木人桩"
@@ -1214,7 +1214,7 @@
           "name": "love_桃林侠风梅花桩",
           "label": "$option.NpcVisit_Gift.item_2236",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "桃林侠风梅花桩"
@@ -1226,7 +1226,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -1247,7 +1247,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -1261,7 +1261,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -1279,7 +1279,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -1290,7 +1290,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "裁荷长凳"
@@ -1302,7 +1302,7 @@
           "name": "building_暖黄新草盆栽",
           "label": "$option.NpcVisit_Gift.item_1680",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "暖黄新草盆栽"
@@ -1314,7 +1314,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -1325,7 +1325,7 @@
           "name": "love_轰炸大菇肉",
           "label": "$option.NpcVisit_Gift.item_2010058",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "轰炸大菇肉"
@@ -1337,7 +1337,7 @@
           "name": "love_流金石",
           "label": "$option.NpcVisit_Gift.item_30131",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "流金石"
@@ -1349,7 +1349,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -1370,7 +1370,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -1384,7 +1384,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -1402,7 +1402,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -1413,7 +1413,7 @@
           "name": "building_朱顶红盆栽",
           "label": "$option.NpcVisit_Gift.item_1925",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "朱顶红盆栽"
@@ -1425,7 +1425,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "凉草编织地板"
@@ -1437,7 +1437,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -1448,7 +1448,7 @@
           "name": "love_得闲茶炉",
           "label": "$option.NpcVisit_Gift.item_2289",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "得闲茶炉"
@@ -1460,7 +1460,7 @@
           "name": "love_地三鲜",
           "label": "$option.NpcVisit_Gift.item_2010075",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "地三鲜"
@@ -1472,7 +1472,7 @@
           "name": "love_鹤长生书法组",
           "label": "$option.NpcVisit_Gift.item_2417",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "鹤长生书法组"
@@ -1484,7 +1484,7 @@
           "name": "love_迎客松种子",
           "label": "$option.NpcVisit_Gift.item_50367",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "迎客松种子"
@@ -1496,7 +1496,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -1517,7 +1517,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -1531,7 +1531,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -1549,7 +1549,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -1560,7 +1560,7 @@
           "name": "building_旷野木栅栏",
           "label": "$option.NpcVisit_Gift.item_1836",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "旷野木栅栏"
@@ -1572,7 +1572,7 @@
           "name": "building_朱顶红盆栽",
           "label": "$option.NpcVisit_Gift.item_1925",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "朱顶红盆栽"
@@ -1584,7 +1584,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "凉草编织地板"
@@ -1596,7 +1596,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -1607,7 +1607,7 @@
           "name": "love_手作虎斑猫玩偶",
           "label": "$option.NpcVisit_Gift.item_1666",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "手作虎斑猫玩偶"
@@ -1619,7 +1619,7 @@
           "name": "love_黄花仙人球盆栽",
           "label": "$option.NpcVisit_Gift.item_1528",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "黄花仙人球盆栽"
@@ -1631,7 +1631,7 @@
           "name": "love_落日原风滚草",
           "label": "$option.NpcVisit_Gift.item_2121",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "落日原风滚草"
@@ -1643,7 +1643,7 @@
           "name": "love_拾穗麦草垛",
           "label": "$option.NpcVisit_Gift.item_1584",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "拾穗麦草垛"
@@ -1655,7 +1655,7 @@
           "name": "love_骄阳橙运动鞋",
           "label": "$option.NpcVisit_Gift.item_1160371",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "骄阳橙运动鞋"
@@ -1667,7 +1667,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -1688,7 +1688,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -1702,7 +1702,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -1720,7 +1720,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -1731,7 +1731,7 @@
           "name": "building_旷野木栅栏",
           "label": "$option.NpcVisit_Gift.item_1836",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "旷野木栅栏"
@@ -1743,7 +1743,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "裁荷长凳"
@@ -1755,7 +1755,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -1766,7 +1766,7 @@
           "name": "love_卡拉红汁炖肉",
           "label": "$option.NpcVisit_Gift.item_2010068",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "卡拉红汁炖肉"
@@ -1778,7 +1778,7 @@
           "name": "love_有电充电桩",
           "label": "$option.NpcVisit_Gift.item_1829",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "有电充电桩"
@@ -1790,7 +1790,7 @@
           "name": "love_泊光充能书柜",
           "label": "$option.NpcVisit_Gift.item_2128",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "泊光充能书柜"
@@ -1802,7 +1802,7 @@
           "name": "love_泊光启航氛围灯",
           "label": "$option.NpcVisit_Gift.item_2129",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "泊光启航氛围灯"
@@ -1814,7 +1814,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -1835,7 +1835,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": true
               }
@@ -1849,7 +1849,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_gift": false
               }
@@ -1867,7 +1867,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "budget"
               }
@@ -1878,7 +1878,7 @@
           "name": "building_旷野木栅栏",
           "label": "$option.NpcVisit_Gift.item_1836",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "旷野木栅栏"
@@ -1890,7 +1890,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "裁荷长凳"
@@ -1902,7 +1902,7 @@
           "name": "building_暖黄新草盆栽",
           "label": "$option.NpcVisit_Gift.item_1680",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "building",
                 "gift_name": "暖黄新草盆栽"
@@ -1914,7 +1914,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "love"
               }
@@ -1925,7 +1925,7 @@
           "name": "love_牛油果",
           "label": "$option.NpcVisit_Gift.item_30265",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "牛油果"
@@ -1937,7 +1937,7 @@
           "name": "love_百果甜甜圈",
           "label": "$option.NpcVisit_Gift.item_2010323",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "百果甜甜圈"
@@ -1949,7 +1949,7 @@
           "name": "love_果果乐实验箱",
           "label": "$option.NpcVisit_Gift.item_2244",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "果果乐实验箱"
@@ -1961,7 +1961,7 @@
           "name": "love_时尚黑猫眼墨镜",
           "label": "$option.NpcVisit_Gift.item_1160575",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "favorite",
                 "gift_name": "时尚黑猫眼墨镜"
@@ -1973,7 +1973,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "gift_strategy": "custom"
               }
@@ -1996,7 +1996,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "gift_name": "{gift_name}"
           }
@@ -2012,7 +2012,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -2034,7 +2034,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -2049,7 +2049,7 @@
           "name": "special",
           "label": "$option.NpcVisit_Activity.mianduoli",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -2071,7 +2071,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -2093,7 +2093,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -2108,7 +2108,7 @@
           "name": "special",
           "label": "$option.NpcVisit_Activity.duojielang",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -2130,7 +2130,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -2152,7 +2152,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -2167,7 +2167,7 @@
           "name": "special",
           "label": "$option.NpcVisit_Activity.rebeier",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -2189,7 +2189,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -2211,7 +2211,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -2233,7 +2233,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -2248,7 +2248,7 @@
           "name": "special",
           "label": "$option.NpcVisit_Activity.hapeinuo",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -2270,7 +2270,7 @@
           "name": "chat",
           "label": "$option.NpcVisit_Mode.chat",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -2296,7 +2296,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.yunguo",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "yunguo": "云果"
@@ -2309,7 +2309,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.yunguo",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "yunguo": "闷果儿"
@@ -2333,7 +2333,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.mianduoli",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "mianduoli": "绵朵莉"
@@ -2346,7 +2346,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.mianduoli",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "mianduoli": "卷卷儿"
@@ -2370,7 +2370,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.yizuoqi",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "yizuoqi": "伊佐奇"
@@ -2383,7 +2383,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.yizuoqi",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "yizuoqi": "小虎郎"
@@ -2407,7 +2407,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.duojielang",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "duojielang": "多杰朗"
@@ -2420,7 +2420,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.duojielang",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "duojielang": "阿朗"
@@ -2444,7 +2444,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.manman",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "manman": "蛮蛮"
@@ -2457,7 +2457,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.manman",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "manman": "阿蛮"
@@ -2481,7 +2481,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.rebeier",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "rebeier": "热贝尔"
@@ -2494,7 +2494,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.rebeier",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "rebeier": "叛逆小石头"
@@ -2518,7 +2518,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.heyu",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "heyu": "鹤玉"
@@ -2531,7 +2531,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.heyu",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "heyu": "小鹤儿"
@@ -2555,7 +2555,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.safeili",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "safeili": "萨飞里"
@@ -2568,7 +2568,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.safeili",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "safeili": "飞耳多"
@@ -2592,7 +2592,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.hapeinuo",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "hapeinuo": "哈佩诺"
@@ -2605,7 +2605,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.hapeinuo",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "hapeinuo": "哈尔"
@@ -2629,7 +2629,7 @@
           "name": "name",
           "label": "$option.NpcChat_Target.case.tika",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "tika": "缇卡"
@@ -2642,7 +2642,7 @@
           "name": "nickname",
           "label": "$option.NpcVisit_Call.nickname.tika",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_call_names": {
                   "tika": "毛坨坨"
@@ -2709,7 +2709,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_nicknames": {
               "yunguo": "{yunguo}",
@@ -2783,7 +2783,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_levels": {
               "yunguo": "{yunguo}",
@@ -2862,7 +2862,7 @@
             "NpcVisit_EditLevels"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "target_mode": "inline"
               }
@@ -2902,7 +2902,7 @@
             "NpcVisit_Pick_yunguo"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -2928,7 +2928,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -2943,7 +2943,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -2958,7 +2958,7 @@
           "name": "building_暖黄新草盆栽",
           "label": "$option.NpcVisit_Gift.item_1680",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -2973,7 +2973,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -2988,7 +2988,7 @@
           "name": "love_苹果",
           "label": "$option.NpcVisit_Gift.item_30161",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -3003,7 +3003,7 @@
           "name": "love_竹子",
           "label": "$option.NpcVisit_Gift.item_30109",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -3018,7 +3018,7 @@
           "name": "love_竹香苹果冰",
           "label": "$option.NpcVisit_Gift.item_2010056",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -3033,7 +3033,7 @@
           "name": "love_外婆菜饭",
           "label": "$option.NpcVisit_Gift.item_2010062",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -3048,7 +3048,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yunguo": {
@@ -3075,7 +3075,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "yunguo": {
@@ -3098,7 +3098,7 @@
             "NpcVisit_Pick_mianduoli"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3124,7 +3124,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3139,7 +3139,7 @@
           "name": "building_朱顶红盆栽",
           "label": "$option.NpcVisit_Gift.item_1925",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3154,7 +3154,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3169,7 +3169,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3184,7 +3184,7 @@
           "name": "love_杂草",
           "label": "$option.NpcVisit_Gift.item_50000",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3199,7 +3199,7 @@
           "name": "love_云朵小饼干",
           "label": "$option.NpcVisit_Gift.item_2010322",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3214,7 +3214,7 @@
           "name": "love_毛绒天空玩偶",
           "label": "$option.NpcVisit_Gift.item_1861",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3229,7 +3229,7 @@
           "name": "love_眠月睡袍",
           "label": "$option.NpcVisit_Gift.item_1160515",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3244,7 +3244,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "mianduoli": {
@@ -3271,7 +3271,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "mianduoli": {
@@ -3294,7 +3294,7 @@
             "NpcVisit_Pick_yizuoqi"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3320,7 +3320,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3335,7 +3335,7 @@
           "name": "building_旷野木栅栏",
           "label": "$option.NpcVisit_Gift.item_1836",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3350,7 +3350,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3365,7 +3365,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3380,7 +3380,7 @@
           "name": "love_独角仙米面包",
           "label": "$option.NpcVisit_Gift.item_2010057",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3395,7 +3395,7 @@
           "name": "love_独角仙",
           "label": "$option.NpcVisit_Gift.item_44052",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3410,7 +3410,7 @@
           "name": "love_黄金大兜丸雕像",
           "label": "$option.NpcVisit_Gift.item_1599",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3425,7 +3425,7 @@
           "name": "love_野趣犬屋",
           "label": "$option.NpcVisit_Gift.item_1413",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3440,7 +3440,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "yizuoqi": {
@@ -3467,7 +3467,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "yizuoqi": {
@@ -3490,7 +3490,7 @@
             "NpcVisit_Pick_duojielang"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -3516,7 +3516,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -3531,7 +3531,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -3546,7 +3546,7 @@
           "name": "building_暖黄新草盆栽",
           "label": "$option.NpcVisit_Gift.item_1680",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -3561,7 +3561,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -3576,7 +3576,7 @@
           "name": "love_冬虫夏草煲",
           "label": "$option.NpcVisit_Gift.item_2010059",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -3591,7 +3591,7 @@
           "name": "love_牧流云制帽箱",
           "label": "$option.NpcVisit_Gift.item_1629",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -3606,7 +3606,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "duojielang": {
@@ -3633,7 +3633,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "duojielang": {
@@ -3656,7 +3656,7 @@
             "NpcVisit_Pick_manman"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3682,7 +3682,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3697,7 +3697,7 @@
           "name": "building_朱顶红盆栽",
           "label": "$option.NpcVisit_Gift.item_1925",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3712,7 +3712,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3727,7 +3727,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3742,7 +3742,7 @@
           "name": "love_专业放映机",
           "label": "$option.NpcVisit_Gift.item_2532",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3757,7 +3757,7 @@
           "name": "love_桃林侠风木人桩",
           "label": "$option.NpcVisit_Gift.item_2235",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3772,7 +3772,7 @@
           "name": "love_桃林侠风梅花桩",
           "label": "$option.NpcVisit_Gift.item_2236",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3787,7 +3787,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "manman": {
@@ -3814,7 +3814,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "manman": {
@@ -3837,7 +3837,7 @@
             "NpcVisit_Pick_rebeier"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -3863,7 +3863,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -3878,7 +3878,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -3893,7 +3893,7 @@
           "name": "building_暖黄新草盆栽",
           "label": "$option.NpcVisit_Gift.item_1680",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -3908,7 +3908,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -3923,7 +3923,7 @@
           "name": "love_轰炸大菇肉",
           "label": "$option.NpcVisit_Gift.item_2010058",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -3938,7 +3938,7 @@
           "name": "love_流金石",
           "label": "$option.NpcVisit_Gift.item_30131",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -3953,7 +3953,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "rebeier": {
@@ -3980,7 +3980,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "rebeier": {
@@ -4003,7 +4003,7 @@
             "NpcVisit_Pick_heyu"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4029,7 +4029,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4044,7 +4044,7 @@
           "name": "building_朱顶红盆栽",
           "label": "$option.NpcVisit_Gift.item_1925",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4059,7 +4059,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4074,7 +4074,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4089,7 +4089,7 @@
           "name": "love_得闲茶炉",
           "label": "$option.NpcVisit_Gift.item_2289",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4104,7 +4104,7 @@
           "name": "love_地三鲜",
           "label": "$option.NpcVisit_Gift.item_2010075",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4119,7 +4119,7 @@
           "name": "love_鹤长生书法组",
           "label": "$option.NpcVisit_Gift.item_2417",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4134,7 +4134,7 @@
           "name": "love_迎客松种子",
           "label": "$option.NpcVisit_Gift.item_50367",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4149,7 +4149,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "heyu": {
@@ -4176,7 +4176,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "heyu": {
@@ -4199,7 +4199,7 @@
             "NpcVisit_Pick_safeili"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4225,7 +4225,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4240,7 +4240,7 @@
           "name": "building_旷野木栅栏",
           "label": "$option.NpcVisit_Gift.item_1836",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4255,7 +4255,7 @@
           "name": "building_朱顶红盆栽",
           "label": "$option.NpcVisit_Gift.item_1925",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4270,7 +4270,7 @@
           "name": "building_凉草编织地板",
           "label": "$option.NpcVisit_Gift.item_1815",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4285,7 +4285,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4300,7 +4300,7 @@
           "name": "love_手作虎斑猫玩偶",
           "label": "$option.NpcVisit_Gift.item_1666",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4315,7 +4315,7 @@
           "name": "love_黄花仙人球盆栽",
           "label": "$option.NpcVisit_Gift.item_1528",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4330,7 +4330,7 @@
           "name": "love_落日原风滚草",
           "label": "$option.NpcVisit_Gift.item_2121",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4345,7 +4345,7 @@
           "name": "love_拾穗麦草垛",
           "label": "$option.NpcVisit_Gift.item_1584",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4360,7 +4360,7 @@
           "name": "love_骄阳橙运动鞋",
           "label": "$option.NpcVisit_Gift.item_1160371",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4375,7 +4375,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "safeili": {
@@ -4402,7 +4402,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "safeili": {
@@ -4425,7 +4425,7 @@
             "NpcVisit_Pick_hapeinuo"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4451,7 +4451,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4466,7 +4466,7 @@
           "name": "building_旷野木栅栏",
           "label": "$option.NpcVisit_Gift.item_1836",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4481,7 +4481,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4496,7 +4496,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4511,7 +4511,7 @@
           "name": "love_卡拉红汁炖肉",
           "label": "$option.NpcVisit_Gift.item_2010068",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4526,7 +4526,7 @@
           "name": "love_有电充电桩",
           "label": "$option.NpcVisit_Gift.item_1829",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4541,7 +4541,7 @@
           "name": "love_泊光充能书柜",
           "label": "$option.NpcVisit_Gift.item_2128",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4556,7 +4556,7 @@
           "name": "love_泊光启航氛围灯",
           "label": "$option.NpcVisit_Gift.item_2129",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4571,7 +4571,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "hapeinuo": {
@@ -4598,7 +4598,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "hapeinuo": {
@@ -4621,7 +4621,7 @@
             "NpcVisit_Pick_tika"
           ],
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4647,7 +4647,7 @@
           "name": "budget",
           "label": "$option.NpcVisit_Strategy.budget",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4662,7 +4662,7 @@
           "name": "building_旷野木栅栏",
           "label": "$option.NpcVisit_Gift.item_1836",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4677,7 +4677,7 @@
           "name": "building_裁荷长凳",
           "label": "$option.NpcVisit_Gift.item_1969",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4692,7 +4692,7 @@
           "name": "building_暖黄新草盆栽",
           "label": "$option.NpcVisit_Gift.item_1680",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4707,7 +4707,7 @@
           "name": "love",
           "label": "$option.NpcVisit_Strategy.love",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4722,7 +4722,7 @@
           "name": "love_牛油果",
           "label": "$option.NpcVisit_Gift.item_30265",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4737,7 +4737,7 @@
           "name": "love_百果甜甜圈",
           "label": "$option.NpcVisit_Gift.item_2010323",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4752,7 +4752,7 @@
           "name": "love_果果乐实验箱",
           "label": "$option.NpcVisit_Gift.item_2244",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4767,7 +4767,7 @@
           "name": "love_时尚黑猫眼墨镜",
           "label": "$option.NpcVisit_Gift.item_1160575",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4782,7 +4782,7 @@
           "name": "custom",
           "label": "$option.NpcVisit_Strategy.custom",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_rows": {
                   "tika": {
@@ -4809,7 +4809,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcVisit": {
+        "DeskHelper_NpcVisit": {
           "custom_action_param": {
             "visit_rows": {
               "tika": {
@@ -4829,7 +4829,7 @@
           "name": "Yes",
           "label": "$option.common.on",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_special": false
               }
@@ -4840,7 +4840,7 @@
           "name": "No",
           "label": "$option.common.off",
           "pipeline_override": {
-            "MaaPetit_NpcVisit": {
+            "DeskHelper_NpcVisit": {
               "custom_action_param": {
                 "visit_special": false
               }
@@ -4859,7 +4859,7 @@
           "name": "yunguo",
           "label": "$option.NpcChat_Target.case.yunguo",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "云果"
               }
@@ -4870,7 +4870,7 @@
           "name": "mianduoli",
           "label": "$option.NpcChat_Target.case.mianduoli",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "绵朵莉"
               }
@@ -4881,7 +4881,7 @@
           "name": "huanxue",
           "label": "$option.NpcChat_Target.case.huanxue",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "幻雪"
               }
@@ -4892,7 +4892,7 @@
           "name": "yizuoqi",
           "label": "$option.NpcChat_Target.case.yizuoqi",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "伊佐奇"
               }
@@ -4903,7 +4903,7 @@
           "name": "duojielang",
           "label": "$option.NpcChat_Target.case.duojielang",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "多杰朗"
               }
@@ -4914,7 +4914,7 @@
           "name": "manman",
           "label": "$option.NpcChat_Target.case.manman",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "蛮蛮"
               }
@@ -4925,7 +4925,7 @@
           "name": "rebeier",
           "label": "$option.NpcChat_Target.case.rebeier",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "热贝尔"
               }
@@ -4936,7 +4936,7 @@
           "name": "heyu",
           "label": "$option.NpcChat_Target.case.heyu",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "鹤玉"
               }
@@ -4947,7 +4947,7 @@
           "name": "safeili",
           "label": "$option.NpcChat_Target.case.safeili",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "萨飞里"
               }
@@ -4958,7 +4958,7 @@
           "name": "hapeinuo",
           "label": "$option.NpcChat_Target.case.hapeinuo",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "哈佩诺"
               }
@@ -4969,7 +4969,7 @@
           "name": "tika",
           "label": "$option.NpcChat_Target.case.tika",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "缇卡"
               }
@@ -4980,7 +4980,7 @@
           "name": "naleina",
           "label": "$option.NpcChat_Target.case.naleina",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "纳蕾娜"
               }
@@ -4991,7 +4991,7 @@
           "name": "bayan",
           "label": "$option.NpcChat_Target.case.bayan",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "巴彦"
               }
@@ -5002,7 +5002,7 @@
           "name": "aisashani",
           "label": "$option.NpcChat_Target.case.aisashani",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "艾莎莎尼"
               }
@@ -5013,7 +5013,7 @@
           "name": "mobai",
           "label": "$option.NpcChat_Target.case.mobai",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "莫白"
               }
@@ -5024,7 +5024,7 @@
           "name": "gelian",
           "label": "$option.NpcChat_Target.case.gelian",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "格连"
               }
@@ -5035,7 +5035,7 @@
           "name": "moersi",
           "label": "$option.NpcChat_Target.case.moersi",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "墨尔斯"
               }
@@ -5047,7 +5047,7 @@
           "label": "$option.NpcChat_Target.case.custom",
           "option": ["NpcChat_CustomName"],
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "target_mode": "custom"
               }
@@ -5068,7 +5068,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcChat": {
+        "DeskHelper_NpcChat": {
           "custom_action_param": {
             "custom_name": "{custom_name}"
           }
@@ -5085,7 +5085,7 @@
           "name": "rounds_1",
           "label": "$option.NpcChat_Rounds.case.rounds_1",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 1
               }
@@ -5096,7 +5096,7 @@
           "name": "rounds_3",
           "label": "$option.NpcChat_Rounds.case.rounds_3",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 3
               }
@@ -5107,7 +5107,7 @@
           "name": "rounds_5",
           "label": "$option.NpcChat_Rounds.case.rounds_5",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 5
               }
@@ -5118,7 +5118,7 @@
           "name": "rounds_10",
           "label": "$option.NpcChat_Rounds.case.rounds_10",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 10
               }
@@ -5129,7 +5129,7 @@
           "name": "rounds_20",
           "label": "$option.NpcChat_Rounds.case.rounds_20",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 20
               }
@@ -5140,7 +5140,7 @@
           "name": "rounds_50",
           "label": "$option.NpcChat_Rounds.case.rounds_50",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 50
               }
@@ -5151,7 +5151,7 @@
           "name": "rounds_150",
           "label": "$option.NpcChat_Rounds.case.rounds_150",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 150
               }
@@ -5162,7 +5162,7 @@
           "name": "rounds_250",
           "label": "$option.NpcChat_Rounds.case.rounds_250",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 250
               }
@@ -5178,7 +5178,7 @@
           "name": "rounds_0",
           "label": "$option.NpcChat_Rounds.case.rounds_0",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "max_rounds": 0
               }
@@ -5204,7 +5204,7 @@
         }
       ],
       "pipeline_override": {
-        "MaaPetit_NpcChat": { "custom_action_param": { "max_rounds": "{rounds}" } }
+        "DeskHelper_NpcChat": { "custom_action_param": { "max_rounds": "{rounds}" } }
       }
     },
     "NpcChat_NavMode": {
@@ -5217,7 +5217,7 @@
           "name": "auto",
           "label": "$option.NpcChat_NavMode.case.auto",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "nav_mode": "auto"
               }
@@ -5228,7 +5228,7 @@
           "name": "nearby_only",
           "label": "$option.NpcChat_NavMode.case.nearby_only",
           "pipeline_override": {
-            "MaaPetit_NpcChat": {
+            "DeskHelper_NpcChat": {
               "custom_action_param": {
                 "nav_mode": "nearby_only"
               }
@@ -5247,7 +5247,7 @@
           "name": "all",
           "label": "$option.Meteor_Types.case.all",
           "pipeline_override": {
-            "MaaPetit_OpenMeteors": {
+            "DeskHelper_OpenMeteors": {
               "custom_action_param": {
                 "meteor_types": "all"
               }
@@ -5258,7 +5258,7 @@
           "name": "flying",
           "label": "$option.Meteor_Types.case.flying",
           "pipeline_override": {
-            "MaaPetit_OpenMeteors": {
+            "DeskHelper_OpenMeteors": {
               "custom_action_param": {
                 "meteor_types": "flying"
               }
@@ -5269,7 +5269,7 @@
           "name": "drifting",
           "label": "$option.Meteor_Types.case.drifting",
           "pipeline_override": {
-            "MaaPetit_OpenMeteors": {
+            "DeskHelper_OpenMeteors": {
               "custom_action_param": {
                 "meteor_types": "drifting"
               }
@@ -5288,7 +5288,7 @@
           "name": "0",
           "label": "$option.Meteor_MaxOpen.case.0",
           "pipeline_override": {
-            "MaaPetit_OpenMeteors": {
+            "DeskHelper_OpenMeteors": {
               "custom_action_param": {
                 "max_open": 0
               }
@@ -5299,7 +5299,7 @@
           "name": "10",
           "label": "$option.Meteor_MaxOpen.case.10",
           "pipeline_override": {
-            "MaaPetit_OpenMeteors": {
+            "DeskHelper_OpenMeteors": {
               "custom_action_param": {
                 "max_open": 10
               }
@@ -5310,7 +5310,7 @@
           "name": "20",
           "label": "$option.Meteor_MaxOpen.case.20",
           "pipeline_override": {
-            "MaaPetit_OpenMeteors": {
+            "DeskHelper_OpenMeteors": {
               "custom_action_param": {
                 "max_open": 20
               }
@@ -5321,7 +5321,7 @@
           "name": "50",
           "label": "$option.Meteor_MaxOpen.case.50",
           "pipeline_override": {
-            "MaaPetit_OpenMeteors": {
+            "DeskHelper_OpenMeteors": {
               "custom_action_param": {
                 "max_open": 50
               }
@@ -5332,7 +5332,7 @@
           "name": "100",
           "label": "$option.Meteor_MaxOpen.case.100",
           "pipeline_override": {
-            "MaaPetit_OpenMeteors": {
+            "DeskHelper_OpenMeteors": {
               "custom_action_param": {
                 "max_open": 100
               }
@@ -5351,7 +5351,7 @@
         "routine"
       ],
       "default_check": true,
-      "entry": "MaaPetit_ClaimMail",
+      "entry": "DeskHelper_ClaimMail",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5370,7 +5370,7 @@
         "routine"
       ],
       "default_check": true,
-      "entry": "MaaPetit_ClaimEvents",
+      "entry": "DeskHelper_ClaimEvents",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5386,7 +5386,7 @@
         "routine"
       ],
       "default_check": true,
-      "entry": "MaaPetit_ClaimFootprints",
+      "entry": "DeskHelper_ClaimFootprints",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5402,7 +5402,7 @@
         "routine"
       ],
       "default_check": true,
-      "entry": "MaaPetit_ClaimEncyclopedia",
+      "entry": "DeskHelper_ClaimEncyclopedia",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5418,7 +5418,7 @@
         "routine"
       ],
       "default_check": false,
-      "entry": "MaaPetit_ClaimBazaarDaily",
+      "entry": "DeskHelper_ClaimBazaarDaily",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5434,7 +5434,7 @@
         "routine"
       ],
       "default_check": false,
-      "entry": "MaaPetit_AutoNavigate",
+      "entry": "DeskHelper_AutoNavigate",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5453,7 +5453,7 @@
         "routine"
       ],
       "default_check": false,
-      "entry": "MaaPetit_NpcChat",
+      "entry": "DeskHelper_NpcChat",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5474,7 +5474,7 @@
         "routine"
       ],
       "default_check": false,
-      "entry": "MaaPetit_NpcVisit",
+      "entry": "DeskHelper_NpcVisit",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5494,7 +5494,7 @@
       "description": "$task.star_visit.description",
       "group": ["experimental"],
       "default_check": false,
-      "entry": "MaaPetit_StarVisit",
+      "entry": "DeskHelper_StarVisit",
       "controller": ["petit_windows"],
       "option": ["StarVisit_Code"]
     },
@@ -5506,7 +5506,7 @@
         "routine"
       ],
       "default_check": false,
-      "entry": "MaaPetit_RedeemCodes",
+      "entry": "DeskHelper_RedeemCodes",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",
@@ -5526,7 +5526,7 @@
         "routine"
       ],
       "default_check": false,
-      "entry": "MaaPetit_OpenMeteors",
+      "entry": "DeskHelper_OpenMeteors",
       "controller": [
         "petit_windows",
         "petit_linux_gamescope",

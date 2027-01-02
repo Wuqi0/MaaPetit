@@ -11,7 +11,7 @@ from maapetit.agent.action import pond_six as six
 from maapetit.agent.task_control import TaskStopped
 
 
-@pytest.mark.parametrize("node", ["MaaPetit_SixCalibration", "MaaPetit_SixFishing"])
+@pytest.mark.parametrize("node", ["DeskHelper_SixCalibration", "DeskHelper_SixFishing"])
 @pytest.mark.parametrize("size", [(1920, 1200), (2560, 1080)])
 def test_wrong_aspect_stops_before_input(node, size, tmp_path, monkeypatch):
     rt = Mock(stopped=False, frame_viewport=NS(content_size=size))
@@ -107,7 +107,7 @@ def test_route_log_omits_whitelist_and_screenshot_dir(tmp_path, monkeypatch):
         "visit_whitelist": "private-player",
         "radiant_screenshot_dir": "C:/Users/private-folder/screenshots",
     }
-    argv = NS(node_name="MaaPetit_SixFishing", custom_action_param=params)
+    argv = NS(node_name="DeskHelper_SixFishing", custom_action_param=params)
     monkeypatch.setattr(route, "data_directory", lambda _: tmp_path)
     monkeypatch.setattr(six, "SixRuntime", Mock())
     monkeypatch.setattr(six.SixPatrol, "focus_on_start", lambda self: None)

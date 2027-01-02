@@ -285,7 +285,7 @@ pub(in super::super) async fn start_tasks(
                     info!("[start_tasks] post_task returned task_id: {}", job.id);
                     #[cfg(windows)]
                     {
-                        regular |= task.entry != "MaaPetit_Exploration";
+                        regular |= task.entry != "DeskHelper_Exploration";
                     }
                     submitted.accepted(job.id, idx + 1, &task.entry, task.task_name.as_deref());
                     instance.record_submitted_task(job.id, &task.entry, &pipeline_override);

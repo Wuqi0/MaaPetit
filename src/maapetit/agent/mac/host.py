@@ -10,7 +10,7 @@ Registered providers:
 Extension point for future providers:
 1. Subclass :class:`MacGameHost` and call :func:`register_provider`.
 2. Add a case and provider sub-option to ``options/MacOSHost.json`` that sets
-   ``MaaPetit_MacOSHost.custom_action_param.provider``.
+   ``DeskHelper_MacOSHost.custom_action_param.provider``.
 """
 from __future__ import annotations
 

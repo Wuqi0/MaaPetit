@@ -190,10 +190,10 @@ describe('the editor context', () => {
       ...input('AutoCook_Plan', planOptionValue(plan.entries)),
       ...input('AutoCook_Reserve', reserveOptionValue(plan.reserve)),
     };
-    const params = nodeParams(task(values), projectInterface, 'MaaPetit_AutoCook', 'petit_windows', 'default');
+    const params = nodeParams(task(values), projectInterface, 'DeskHelper_AutoCook', 'petit_windows', 'default');
     expect(params).toMatchObject({ max_quality: 'purple', max_stars: 2 });
     expect(planFromOption(params.plan as string)).toEqual(plan.entries);
     expect(reserveFromOption(params.reserve as string)).toEqual(plan.reserve);
-    expect(nodeParams(undefined, projectInterface, 'MaaPetit_AutoCook')).toEqual({});
+    expect(nodeParams(undefined, projectInterface, 'DeskHelper_AutoCook')).toEqual({});
   });
 });

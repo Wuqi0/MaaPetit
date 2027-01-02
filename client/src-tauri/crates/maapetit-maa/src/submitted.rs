@@ -12,97 +12,97 @@ pub struct BuiltinTask {
 const ORDINARY: &[BuiltinTask] = &[
     BuiltinTask {
         key: "start_game",
-        entry: "MaaPetit_StartGame",
+        entry: "DeskHelper_StartGame",
         zh: "启动游戏",
         en: "Launch Game",
     },
     BuiltinTask {
         key: "claim_mail",
-        entry: "MaaPetit_ClaimMail",
+        entry: "DeskHelper_ClaimMail",
         zh: "领取飞件箱",
         en: "Claim Mailbox",
     },
     BuiltinTask {
         key: "claim_events",
-        entry: "MaaPetit_ClaimEvents",
+        entry: "DeskHelper_ClaimEvents",
         zh: "活动中心签到与领奖",
         en: "Event Center Check-In & Rewards",
     },
     BuiltinTask {
         key: "claim_footprints",
-        entry: "MaaPetit_ClaimFootprints",
+        entry: "DeskHelper_ClaimFootprints",
         zh: "领取络米足迹",
         en: "Claim Loomix Footprints",
     },
     BuiltinTask {
         key: "claim_encyclopedia",
-        entry: "MaaPetit_ClaimEncyclopedia",
+        entry: "DeskHelper_ClaimEncyclopedia",
         zh: "领取万象收藏",
         en: "Claim Omnidex Rewards",
     },
     BuiltinTask {
         key: "claim_bazaar_daily",
-        entry: "MaaPetit_ClaimBazaarDaily",
+        entry: "DeskHelper_ClaimBazaarDaily",
         zh: "星空街市 · 每日交游领奖",
         en: "Galactic Bazaar · Daily Social",
     },
     BuiltinTask {
         key: "open_meteors",
-        entry: "MaaPetit_OpenMeteors",
+        entry: "DeskHelper_OpenMeteors",
         zh: "自动打开流星",
         en: "Auto Open Meteors",
     },
     BuiltinTask {
         key: "auto_recovery",
-        entry: "MaaPetit_AutoRecovery",
+        entry: "DeskHelper_AutoRecovery",
         zh: "自动复位",
         en: "Auto-Recovery",
     },
     BuiltinTask {
         key: "close_game",
-        entry: "MaaPetit_CloseGame",
+        entry: "DeskHelper_CloseGame",
         zh: "关闭游戏",
         en: "Close Game",
     },
     BuiltinTask {
         key: "recipe_explore",
-        entry: "MaaPetit_RecipeExplore",
+        entry: "DeskHelper_RecipeExplore",
         zh: "菜谱探索与配方提示",
         en: "Recipe discovery and hints",
     },
     BuiltinTask {
         key: "auto_cook",
-        entry: "MaaPetit_AutoCook",
+        entry: "DeskHelper_AutoCook",
         zh: "自动做菜",
         en: "Auto-Cooking",
     },
     BuiltinTask {
         key: "value_cook",
-        entry: "MaaPetit_ValueCook",
+        entry: "DeskHelper_ValueCook",
         zh: "性价比做饭",
         en: "Best-Value Cooking",
     },
     BuiltinTask {
         key: "cooking_inventory_scan_next",
-        entry: "MaaPetit_CookingInventoryScanNext",
+        entry: "DeskHelper_CookingInventoryScanNext",
         zh: "扫描料理库存（重构版）",
         en: "Scan Cooking Inventory (Refactored)",
     },
     BuiltinTask {
         key: "cooking_recipe_scan_next",
-        entry: "MaaPetit_CookingRecipeScanNext",
+        entry: "DeskHelper_CookingRecipeScanNext",
         zh: "扫描料理菜谱（重构版）",
         en: "Scan Cooking Recipes (Refactored)",
     },
     BuiltinTask {
         key: "shop_bulk_buy",
-        entry: "MaaPetit_ShopBulkBuy",
+        entry: "DeskHelper_ShopBulkBuy",
         zh: "商店批量购买食材",
         en: "Shop Bulk Buy Ingredients",
     },
     BuiltinTask {
         key: "custom_movement",
-        entry: "MaaPetit_CustomMovement",
+        entry: "DeskHelper_CustomMovement",
         zh: "自定义移动",
         en: "Custom Movement",
     },
@@ -126,49 +126,49 @@ const ORDINARY: &[BuiltinTask] = &[
     },
     BuiltinTask {
         key: "island_map_init",
-        entry: "MaaPetit_IslandMapInit",
+        entry: "DeskHelper_IslandMapInit",
         zh: "岛屿地图初始化 / 重建（自动化扫图）",
         en: "Island Map Init / Rebuild (Automated Scan)",
     },
     BuiltinTask {
         key: "island_map_update",
-        entry: "MaaPetit_IslandMapUpdate",
+        entry: "DeskHelper_IslandMapUpdate",
         zh: "岛屿地图更新（自动化增量扫图）",
         en: "Island Map Update (Automated Incremental Scan)",
     },
     BuiltinTask {
         key: "auto_navigate",
-        entry: "MaaPetit_AutoNavigate",
+        entry: "DeskHelper_AutoNavigate",
         zh: "自动寻路（前往星空街市 / 找友邻）",
         en: "Auto-Navigate (Galactic Bazaar / Neighbors)",
     },
     BuiltinTask {
         key: "npc_chat",
-        entry: "MaaPetit_NpcChat",
+        entry: "DeskHelper_NpcChat",
         zh: "自动找友邻聊天",
         en: "Auto-Chat with Neighbor",
     },
     BuiltinTask {
         key: "npc_visit",
-        entry: "MaaPetit_NpcVisit",
+        entry: "DeskHelper_NpcVisit",
         zh: "友邻任务",
         en: "Neighbor visit",
     },
     BuiltinTask {
         key: "star_visit",
-        entry: "MaaPetit_StarVisit",
+        entry: "DeskHelper_StarVisit",
         zh: "星空码拜访",
         en: "Visit by Star Code",
     },
     BuiltinTask {
         key: "redeem_codes",
-        entry: "MaaPetit_RedeemCodes",
+        entry: "DeskHelper_RedeemCodes",
         zh: "兑换码兑换",
         en: "Redeem Gift Codes",
     },
     BuiltinTask {
         key: "shop_item_scan",
-        entry: "MaaPetit_ShopItemScan",
+        entry: "DeskHelper_ShopItemScan",
         zh: "格连商店物品识别",
         en: "Scan Items at Glenn's Goods",
     },
@@ -180,31 +180,31 @@ const ORDINARY: &[BuiltinTask] = &[
     },
     BuiltinTask {
         key: "six_calibration",
-        entry: "MaaPetit_SixCalibration",
+        entry: "DeskHelper_SixCalibration",
         zh: "双排六池校准（一键 / 原地）",
         en: "Six-pond calibration (automatic or stationary)",
     },
     BuiltinTask {
         key: "glen_auto_select_daily_fish",
-        entry: "MaaPetit_GlenAutoSelectDailyFish",
+        entry: "DeskHelper_GlenAutoSelectDailyFish",
         zh: "格连自动勾选当日钓获鱼",
         en: "Select Today's Catch at Glenn's Goods",
     },
     BuiltinTask {
         key: "tree_chopping",
-        entry: "MaaPetit_TreeChopping",
+        entry: "DeskHelper_TreeChopping",
         zh: "自动砍树",
         en: "Auto Tree Chopping",
     },
     BuiltinTask {
         key: "tree_chopping_pickup",
-        entry: "MaaPetit_TreeChoppingPickup",
+        entry: "DeskHelper_TreeChoppingPickup",
         zh: "拾取砍树掉落物",
         en: "Pick Up Tree Drops",
     },
     BuiltinTask {
         key: "beachcombing",
-        entry: "MaaPetit_Beachcombing",
+        entry: "DeskHelper_Beachcombing",
         zh: "海岸巡逻自动赶海",
         en: "Coastal Patrol Auto-Beachcombing",
     },
@@ -327,7 +327,7 @@ mod tests {
     #[test]
     fn appended_jobs_do_not_reuse_positions_after_partial_submission() {
         let mut jobs = SubmittedJobs::default();
-        jobs.accepted(91, 2, "MaaPetit_ClaimMail", Some("claim_mail"));
+        jobs.accepted(91, 2, "DeskHelper_ClaimMail", Some("claim_mail"));
         let expected = jobs.append(2, &[92, 93]);
         assert_eq!(expected, 4);
         assert_eq!(jobs.lookup(91), Some((2, BuiltinTask::named("claim_mail"))));
@@ -340,8 +340,8 @@ mod tests {
     fn native_ids_are_scoped_and_do_not_follow_queue_edits() {
         let mut first = SubmittedJobs::default();
         let mut queue = [
-            ("MaaPetit_ClaimMail", "claim_mail"),
-            ("MaaPetit_TreeChopping", "tree_chopping"),
+            ("DeskHelper_ClaimMail", "claim_mail"),
+            ("DeskHelper_TreeChopping", "tree_chopping"),
         ];
         first.accepted(91, 2, queue[1].0, Some(queue[1].1));
         queue.reverse();
@@ -352,17 +352,17 @@ mod tests {
             first.lookup(91),
             Some((2, BuiltinTask::named("tree_chopping")))
         );
-        first.accepted(91, 3, "MaaPetit_ClaimMail", None);
+        first.accepted(91, 3, "DeskHelper_ClaimMail", None);
         assert!(first.lookup(91).is_none());
         assert!(first.lookup(999).is_none());
         for (id, entry, key) in [
             (1, "AccountBatch", "claim_mail"),
-            (2, "MaaPetit_ClaimMail", "custom-private"),
-            (3, "MaaPetit_ClaimEvents", "claim_mail"),
-            (4, "MaaPetit_ClaimMail", "batch/claim_mail"),
-            (5, "MaaPetit_ClaimMail\nhttps://example.invalid", "claim_mail"),
-            (6, "MaaPetit_ClaimMail", "claim_mail\ntoken=secret123456"),
-            (7, "C:\\Private\\MaaPetit_ClaimMail", "claim_mail"),
+            (2, "DeskHelper_ClaimMail", "custom-private"),
+            (3, "DeskHelper_ClaimEvents", "claim_mail"),
+            (4, "DeskHelper_ClaimMail", "batch/claim_mail"),
+            (5, "DeskHelper_ClaimMail\nhttps://example.invalid", "claim_mail"),
+            (6, "DeskHelper_ClaimMail", "claim_mail\ntoken=secret123456"),
+            (7, "C:\\Private\\DeskHelper_ClaimMail", "claim_mail"),
         ] {
             first.accepted(id, 1, entry, Some(key));
             assert_eq!(first.lookup(id), Some((1, None)));
@@ -373,12 +373,12 @@ mod tests {
     fn extend_shifted_preserves_multi_segment_positions_and_invalidates_collisions() {
         let mut all = SubmittedJobs::default();
         let mut seg0 = SubmittedJobs::default();
-        seg0.accepted(11, 1, "MaaPetit_CloseGame", Some("close_game"));
+        seg0.accepted(11, 1, "DeskHelper_CloseGame", Some("close_game"));
         all.extend_shifted(0, &seg0);
 
         let mut seg1 = SubmittedJobs::default();
-        seg1.accepted(21, 1, "MaaPetit_StartGame", Some("start_game"));
-        seg1.accepted(22, 2, "MaaPetit_ClaimMail", Some("claim_mail"));
+        seg1.accepted(21, 1, "DeskHelper_StartGame", Some("start_game"));
+        seg1.accepted(22, 2, "DeskHelper_ClaimMail", Some("claim_mail"));
         all.extend_shifted(2, &seg1);
 
         assert_eq!(all.lookup(11), Some((1, BuiltinTask::named("close_game"))));
@@ -386,7 +386,7 @@ mod tests {
         assert_eq!(all.lookup(22), Some((4, BuiltinTask::named("claim_mail"))));
 
         let mut colliding = SubmittedJobs::default();
-        colliding.accepted(21, 1, "MaaPetit_ClaimMail", Some("claim_mail"));
+        colliding.accepted(21, 1, "DeskHelper_ClaimMail", Some("claim_mail"));
         all.extend_shifted(4, &colliding);
         assert!(all.lookup(21).is_none());
     }

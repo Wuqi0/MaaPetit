@@ -568,7 +568,7 @@ class RecipeHintTests(unittest.TestCase):
         self.assertEqual([case["name"] for case in quality["cases"]], ["white","blue","purple","gold"])
         for case in quality["cases"]:
             self.assertEqual(case["pipeline_override"], {
-                "MaaPetit_RecipeExplore": {"attach": {"max_quality": case["name"]}}
+                "DeskHelper_RecipeExplore": {"attach": {"max_quality": case["name"]}}
             })
         mode = cooking["option"]["RecipeExplore_Mode"]
         self.assertEqual(mode["default_case"], "hint")
@@ -731,7 +731,7 @@ class RecipeHintTests(unittest.TestCase):
     def test_quality_does_not_replace_mode(self, runtime, overlay):
         task, context = Mock(), Mock()
         context.get_node_data.return_value = {"attach": {"max_quality": "purple"}}
-        argv = SimpleNamespace(node_name="MaaPetit_RecipeExplore", custom_action_param='{"mode":"pending"}')
+        argv = SimpleNamespace(node_name="DeskHelper_RecipeExplore", custom_action_param='{"mode":"pending"}')
         RecipeExploreAction.run.__wrapped__(task, context, argv)
         self.assertEqual(task.explore.call_args.args[1], {"mode":"pending", "max_quality":"purple"})
         settings = dict(max_quality="gold", max_runs=3, reserve=2, confirm_rare=False, rescan=True)
@@ -1584,13 +1584,13 @@ class RecipeHintTests(unittest.TestCase):
         session.selected(frame)
         title, fallback = recognize.call_args_list
         # At 720p the natural panel is centred in 1720 px, with 220 px on either side.
-        x, y, w, h = title.args[2]["MaaPetit_Daily_OCR"]["roi"]
+        x, y, w, h = title.args[2]["DeskHelper_Daily_OCR"]["roi"]
         self.assertAlmostEqual(x, 220 + 450, delta=1)
         self.assertAlmostEqual(w, 230, delta=1)
         self.assertEqual((y, h), (173, 51))
         self.assertAlmostEqual(fallback.args[1].shape[1], 460, delta=2)
         session.appliance(frame)
-        x, y, w, h = recognize.call_args.args[2]["MaaPetit_Daily_OCR"]["roi"]
+        x, y, w, h = recognize.call_args.args[2]["DeskHelper_Daily_OCR"]["roi"]
         self.assertAlmostEqual(x, 220 + 776, delta=1)
         self.assertAlmostEqual(w, 100, delta=1)
         self.assertEqual((y, h), (650, 43))
@@ -1608,7 +1608,7 @@ class RecipeHintTests(unittest.TestCase):
                     actual_h, actual_w = call.args[1].shape[:2]
                     self.assertAlmostEqual(actual_w, w, delta=1)
                     self.assertEqual(actual_h, h)
-                    self.assertEqual(call.args[2]["MaaPetit_Daily_OCR"]["roi"], [0, 0, actual_w, h])
+                    self.assertEqual(call.args[2]["DeskHelper_Daily_OCR"]["roi"], [0, 0, actual_w, h])
 
     def test_inventory_panel_samples_the_same_coordinates_as_clicks(self):
         from maapetit.agent.action.recipe_explore import inventory_point, inventory_view
@@ -1635,7 +1635,7 @@ class RecipeHintTests(unittest.TestCase):
                                                vertical_scale_fn=lambda: vp.vertical_scale)
                 session.portions(frame)
                 main, fallback = recognize.call_args_list
-                x, y, w, h = main.args[2]["MaaPetit_Daily_OCR"]["roi"]
+                x, y, w, h = main.args[2]["DeskHelper_Daily_OCR"]["roi"]
                 self.assertAlmostEqual(main.args[1].shape[1] - x - w, 40, delta=1)
                 self.assertAlmostEqual(w, 240, delta=1)
                 self.assertLessEqual(y, 575)

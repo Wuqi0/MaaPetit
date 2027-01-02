@@ -77,7 +77,7 @@ export function NeighborReport({ today, monthKey, day, onDayChange, refresh, onT
           writesRecords: true,
           taskName: 'neighbor_daily_scan',
           label: tr('sync'),
-          entry: 'MaaPetit_NpcVisit',
+          entry: 'DeskHelper_NpcVisit',
           params: { target_mode: 'sync_daily' },
           allowWeb: true,
           failureDetail: async () => tr('syncPartial'),

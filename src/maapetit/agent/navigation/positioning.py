@@ -4,7 +4,7 @@
 1. 外放位置查询默认**真正打开实时 M 地图查看**，按全局设置 `PlayerPositionCalibration`
    （`ImageRecognition` 图像识别 / `AxisIntersection` 两线相交校准 / 后续自定义注册算法）
    实时解算统一世界三维坐标 `PlayerPosition3D(x, y, z)`；
-2. 校准模式解析优先级：显式参数 → MaaFW `context` 载体节点 `MaaPetit_PlayerPositionCalibration`
+2. 校准模式解析优先级：显式参数 → MaaFW `context` 载体节点 `DeskHelper_PlayerPositionCalibration`
    → `config/mxu-MaaPetit.json` 的 `globalOptionValues.PlayerPositionCalibration` → 默认 `image_recognition`；
 3. 预留 `register_position_calibrator` / `unregister_position_calibrator` 注册表与 `PositioningService`，
    便于后续无缝扩展新算法而无需修改外放接口。
@@ -50,9 +50,9 @@ class PositionCalibrationMode(StrEnum):
     GRID_DIFF = "grid_diff"
 
 
-POSITION_CALIBRATION_NODE: str = "MaaPetit_PlayerPositionCalibration"
+POSITION_CALIBRATION_NODE: str = "DeskHelper_PlayerPositionCalibration"
 POSITION_CALIBRATION_OPTION: str = "PlayerPositionCalibration"
-MAP_CHECKPOINT_DENSITY_NODE: str = "MaaPetit_MapCheckpointDensity"
+MAP_CHECKPOINT_DENSITY_NODE: str = "DeskHelper_MapCheckpointDensity"
 MAP_CHECKPOINT_DENSITY_OPTION: str = "MapCheckpointDensity"
 
 _MODE_ALIASES: dict[str, str] = {
@@ -111,7 +111,7 @@ def resolve_position_calibration_mode(
 ) -> str:
     """解析当前生效的实时位置校准模式。
 
-    优先级：显式 `explicit_mode` → MaaFW `context` 载体节点 `MaaPetit_PlayerPositionCalibration`
+    优先级：显式 `explicit_mode` → MaaFW `context` 载体节点 `DeskHelper_PlayerPositionCalibration`
     → `config/mxu-MaaPetit.json` 中 `globalOptionValues.PlayerPositionCalibration` → 默认 `image_recognition`。
     """
     norm_explicit = _normalize_mode(explicit_mode)
@@ -182,7 +182,7 @@ def resolve_map_checkpoint_density(
 ) -> MapCheckpointDensity:
     """解析当前生效的寻路检查点密度（控制中途开 M 图校准频率）。
 
-    优先级：显式 `explicit_density`（非 `inherit`）→ MaaFW `context` 载体节点 `MaaPetit_MapCheckpointDensity`
+    优先级：显式 `explicit_density`（非 `inherit`）→ MaaFW `context` 载体节点 `DeskHelper_MapCheckpointDensity`
     → `config/mxu-MaaPetit.json` 中 `globalOptionValues.MapCheckpointDensity` → 默认 `medium`。
     """
     norm_explicit = _normalize_density(explicit_density)

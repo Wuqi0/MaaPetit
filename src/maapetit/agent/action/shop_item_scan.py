@@ -1,6 +1,6 @@
 """格连商店识别任务的 MaaFramework 自定义动作。
 
-``tasks/ShopItemScan.json`` 通过 ``MaaPetit_ShopItemScan`` 节点把 ``steps``、
+``tasks/ShopItemScan.json`` 通过 ``DeskHelper_ShopItemScan`` 节点把 ``steps``、
 ``pipeline_name`` 以及发布身份字段放进 ``custom_action_param``；本模块只负责
 读取这些参数、调用 ``ShopItemScanRunner``，并把任务结果写入运行日志。
 """

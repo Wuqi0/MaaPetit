@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 class GiftStand(Help):
-    name, switch = "planet_gift", "MaaPetit_Assist_PlanetGift"
+    name, switch = "planet_gift", "DeskHelper_Assist_PlanetGift"
     front, cooldown = 0.25, PANEL_DELAY
     said = "自动赠礼（友情惊喜礼盒）"
 

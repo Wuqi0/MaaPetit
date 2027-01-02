@@ -15,7 +15,7 @@ class Jump(Help):
     """Once for each prompt, however long it stays: with the chat open every further press would write into it. After two
     pictures in a row without the prompt it may jump again. One alone can be the recognition that flickers."""
 
-    name, switch, counts = "auto_jump", "MaaPetit_Assist_AutoJump", ("jumps",)
+    name, switch, counts = "auto_jump", "DeskHelper_Assist_AutoJump", ("jumps",)
     front, cooldown = 0.10, 0.55
     said = "自动跳跃（右侧黄色跳跃提示出现时自动按空格）"
     GONE = 2

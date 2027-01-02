@@ -18,7 +18,7 @@ class LogMessageAction(CustomAction):
 
 @agent_action("maapetit.feature_settings")
 class FeatureSettingsAction(CustomAction):
-    """Settings carrier node (e.g., MaaPetit_FocusLost) read by task_control."""
+    """Settings carrier node (e.g., DeskHelper_FocusLost) read by task_control."""
 
     def run(self, context, argv):
         del context, argv

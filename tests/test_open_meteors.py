@@ -604,12 +604,12 @@ def test_routine_pipeline_and_agent_registration_consistency() -> None:
     main_src = (ROOT / "src" / "maapetit" / "agent" / "main.py").read_text(encoding="utf-8")
 
     task = next(item for item in routine["task"] if item["name"] == "open_meteors")
-    assert task["entry"] == "MaaPetit_OpenMeteors"
+    assert task["entry"] == "DeskHelper_OpenMeteors"
     assert task["group"] == ["routine"]
     assert task["default_check"] is False
     assert task["option"] == ["Meteor_Types", "Meteor_MaxOpen"]
 
-    node = common["MaaPetit_OpenMeteors"]
+    node = common["DeskHelper_OpenMeteors"]
     assert node["action"] == "Custom"
     assert node["custom_action"] == "maapetit.open_meteors"
     assert node["custom_action_param"] == {"meteor_types": "all", "max_open": 0}
@@ -619,7 +619,7 @@ def test_routine_pipeline_and_agent_registration_consistency() -> None:
         cases = routine["option"][opt_name]["cases"]
         assert cases
         for case in cases:
-            assert "MaaPetit_OpenMeteors" in case["pipeline_override"]
+            assert "DeskHelper_OpenMeteors" in case["pipeline_override"]
 
     assert "import maapetit.agent.action.open_meteors" in main_src
     assert isinstance(OpenMeteorsAction(), OpenMeteorsAction)

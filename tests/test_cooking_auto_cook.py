@@ -584,10 +584,10 @@ class SelectedPortionsTest(unittest.TestCase):
         """The released values of 制作上限, custom rounds included, as their pipeline overrides."""
         options = json.loads((ROOT / "tasks" / "Cooking.json").read_text(encoding="utf-8"))["option"]
         for case in options["AutoCook_MaxRounds"]["cases"]:
-            override = case.get("pipeline_override", {}).get("MaaPetit_AutoCook", {}).get("custom_action_param", {})
+            override = case.get("pipeline_override", {}).get("DeskHelper_AutoCook", {}).get("custom_action_param", {})
             expected = int(case["name"]) if case["name"].isdigit() else 0
             self.assertEqual(settings_from(override).max_rounds, expected, case["name"])
-        custom = options["AutoCook_CustomRounds"]["pipeline_override"]["MaaPetit_AutoCook"]["custom_action_param"]
+        custom = options["AutoCook_CustomRounds"]["pipeline_override"]["DeskHelper_AutoCook"]["custom_action_param"]
         self.assertEqual(custom, {"max_rounds": "{rounds}"})
         errors: list[str] = []
         self.assertEqual(settings_from({"max_rounds": -3}, errors).max_rounds, 0)
@@ -1160,10 +1160,10 @@ class TaskWiringTest(unittest.TestCase):
         options = tasks["option"]
         task = next(item for item in tasks["task"] if item["name"] == "auto_cook")
         self.assertNotIn("auto_cook_next", [item["name"] for item in tasks["task"]])  # merged into it
-        self.assertEqual(task["entry"], "MaaPetit_AutoCook")
+        self.assertEqual(task["entry"], "DeskHelper_AutoCook")
         self.assertEqual(task["group"], ["periodic"])
         pipeline = json.loads((ROOT / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8"))
-        self.assertEqual(pipeline["MaaPetit_AutoCook"]["custom_action"], "maapetit.next.auto_cook")
+        self.assertEqual(pipeline["DeskHelper_AutoCook"]["custom_action"], "maapetit.next.auto_cook")
 
         def walk(name):
             yield name
@@ -1176,12 +1176,12 @@ class TaskWiringTest(unittest.TestCase):
         for name in names:  # every override goes to the refactored node only
             option = options[name]
             for case in option.get("cases", []) + [option]:
-                self.assertTrue(set(case.get("pipeline_override", {})) <= {"MaaPetit_AutoCook"}, name)
+                self.assertTrue(set(case.get("pipeline_override", {})) <= {"DeskHelper_AutoCook"}, name)
         # The list's own settings, as on the workbench tab, show only with a recipe list.
         scope = {case["name"]: case.get("option", []) for case in options["AutoCook_Scope"]["cases"]}
         self.assertEqual(scope, {"selected": ["AutoCook_MaxRounds"],
                                  "plan": ["AutoCook_Plan", "AutoCook_MaxStars", "AutoCook_Reserve"]})
-        stars = {case["name"]: case["pipeline_override"]["MaaPetit_AutoCook"]["custom_action_param"]["max_stars"]
+        stars = {case["name"]: case["pipeline_override"]["DeskHelper_AutoCook"]["custom_action_param"]["max_stars"]
                  for case in options["AutoCook_MaxStars"]["cases"]}
         self.assertEqual((stars, options["AutoCook_MaxStars"]["default_case"]), ({"1": 1, "2": 2, "3": 3}, "3"))
         # The list and the reserve are edited like the workbench tab (pick, then enter numbers) and
@@ -1194,9 +1194,9 @@ class TaskWiringTest(unittest.TestCase):
                                   field_def["pipeline_type"]), (field, kind, empty, "string"))
                 self.assertNotIn("placeholder", field_def)
                 self.assertEqual(field_def["pattern_msg"], f"${'option.' + name}.error")
-                override = options[name]["pipeline_override"]["MaaPetit_AutoCook"]["custom_action_param"]
+                override = options[name]["pipeline_override"]["DeskHelper_AutoCook"]["custom_action_param"]
                 self.assertEqual(override, {field: "{" + field + "}"})
-        defaults = pipeline["MaaPetit_AutoCook"]["custom_action_param"]
+        defaults = pipeline["DeskHelper_AutoCook"]["custom_action_param"]
         self.assertEqual((defaults["max_stars"], defaults["reserve"], defaults["plan"]), (3, "", ""))
         # Every option and choice of the released task is still there under its own name, so what
         # users saved keeps its meaning.
@@ -1232,7 +1232,7 @@ class TaskWiringTest(unittest.TestCase):
         limits = {case["name"]: case for case in options["AutoCook_MaxRounds"]["cases"]}
         self.assertEqual([name for name, case in limits.items() if "AutoCook_SelectedPortions" in case.get("option", [])],
                          ["portions"])
-        self.assertEqual(limits["portions"]["pipeline_override"]["MaaPetit_AutoCook"]["custom_action_param"],
+        self.assertEqual(limits["portions"]["pipeline_override"]["DeskHelper_AutoCook"]["custom_action_param"],
                          {"max_rounds": 0})
         field, = option["inputs"]
         self.assertEqual((option["type"], field["name"], field["default"], field["pipeline_type"]),
@@ -1241,7 +1241,7 @@ class TaskWiringTest(unittest.TestCase):
             self.assertIsNotNone(re.fullmatch(field["verify"], value), value)
         for value in ("", "0", "01", "1000", "-1", "1.5", "x"):
             self.assertIsNone(re.fullmatch(field["verify"], value), value)
-        self.assertEqual(option["pipeline_override"], {"MaaPetit_AutoCook": {"custom_action_param": {
+        self.assertEqual(option["pipeline_override"], {"DeskHelper_AutoCook": {"custom_action_param": {
             "max_portions": "{portions}"}}})
         # Emptied, it must not go on with the default count.
         self.assertEqual((option["min_filled"], option["min_filled_msg"]), (1, field["pattern_msg"]))
@@ -3078,14 +3078,14 @@ class OptionValueTest(unittest.TestCase):
         pipeline = json.loads((ROOT / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8"))
         values = {"plan": json.dumps(plan, ensure_ascii=False),
                   "reserve": json.dumps({self.ids["鲑鱼"]: {"stars": [1], "keep": {"1": 4, "2": 0}}})}
-        params = dict(pipeline["MaaPetit_AutoCook"]["custom_action_param"])
+        params = dict(pipeline["DeskHelper_AutoCook"]["custom_action_param"])
         scope = next(case for case in tasks["option"]["AutoCook_Scope"]["cases"] if case["name"] == "plan")
-        params.update(scope["pipeline_override"]["MaaPetit_AutoCook"]["custom_action_param"])
+        params.update(scope["pipeline_override"]["DeskHelper_AutoCook"]["custom_action_param"])
         for name in scope["option"]:
             option = tasks["option"][name]
             override = (option.get("pipeline_override") or next(
                 case for case in option["cases"] if case["name"] == option["default_case"])["pipeline_override"])
-            for key, value in override["MaaPetit_AutoCook"]["custom_action_param"].items():
+            for key, value in override["DeskHelper_AutoCook"]["custom_action_param"].items():
                 params[key] = values[key] if value == "{" + key + "}" else value
         return params
 

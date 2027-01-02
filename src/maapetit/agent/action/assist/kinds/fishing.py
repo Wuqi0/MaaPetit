@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 class Fishing(Help):
     """The player casts, also with the game behind other windows. Reeling in takes until the fish is there, up to 45 seconds."""
 
-    name, switch, counts = "fishing", "MaaPetit_Assist_Fishing", ("reels",)
+    name, switch, counts = "fishing", "DeskHelper_Assist_Fishing", ("reels",)
     front, behind, cooldown = 0.10, 0.40, 0.80
     hush = 0.0  # a dialogue that has just closed may have been about the last catch
     leaves = Gap.ANEW  # a dialogue may follow that is about the catch

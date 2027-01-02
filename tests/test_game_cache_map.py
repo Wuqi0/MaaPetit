@@ -258,7 +258,7 @@ class TestGameCacheMap(unittest.TestCase):
             )
             self.assertEqual(resolve_active_cache_uid(root=root), uid_new)
             pipeline = json.loads((ROOT / "resource" / "pipeline" / "common.json").read_text(encoding="utf-8"))
-            self.assertTrue(bool(pipeline["MaaPetit_MinimapGoto"]["custom_action_param"].get("use_game_cache")))
+            self.assertTrue(bool(pipeline["DeskHelper_MinimapGoto"]["custom_action_param"].get("use_game_cache")))
 
     def test_multi_account_minimap_goto_and_coastal_isolation(self):
         import tempfile

@@ -161,7 +161,7 @@ def test_visit_focus_event_carries_kind_separately_from_display_text():
     with patch("maapetit.agent.daily.runtime.write_message", return_value=True):
         Runtime.log(rt, "arbitrary localized message", kind="failure")
     override = rt.context.run_task.call_args.args[1]
-    assert override["MaaPetit_Daily_Message"]["focus"]["Node.Action.Starting"] == {
+    assert override["DeskHelper_Daily_Message"]["focus"]["Node.Action.Starting"] == {
         "content": "arbitrary localized message", "kind": "failure",
     }
 

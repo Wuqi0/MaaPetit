@@ -95,7 +95,7 @@ describe('PlayerPositionCalibration global_option override compatibility', () =>
           {
             name: 'ImageRecognition',
             pipeline_override: {
-              MaaPetit_PlayerPositionCalibration: {
+              DeskHelper_PlayerPositionCalibration: {
                 custom_action_param: { mode: 'image_recognition' },
               },
             },
@@ -103,7 +103,7 @@ describe('PlayerPositionCalibration global_option override compatibility', () =>
           {
             name: 'AxisIntersection',
             pipeline_override: {
-              MaaPetit_PlayerPositionCalibration: {
+              DeskHelper_PlayerPositionCalibration: {
                 custom_action_param: { mode: 'axis_intersection' },
               },
             },
@@ -111,7 +111,7 @@ describe('PlayerPositionCalibration global_option override compatibility', () =>
         ],
       },
     },
-    task: [{ name: 'minimap_goto', entry: 'MaaPetit_MinimapGoto' }],
+    task: [{ name: 'minimap_goto', entry: 'DeskHelper_MinimapGoto' }],
   };
 
   const task: SelectedTask = {
@@ -133,7 +133,7 @@ describe('PlayerPositionCalibration global_option override compatibility', () =>
       generateTaskPipelineOverride(task, pi, 'Win32', 'Default', initialized),
     ) as Array<Record<string, unknown>>;
     expect(defaultOverride).toContainEqual({
-      MaaPetit_PlayerPositionCalibration: {
+      DeskHelper_PlayerPositionCalibration: {
         custom_action_param: { mode: 'image_recognition' },
       },
     });
@@ -144,7 +144,7 @@ describe('PlayerPositionCalibration global_option override compatibility', () =>
       }),
     ) as Array<Record<string, unknown>>;
     expect(axisOverride).toContainEqual({
-      MaaPetit_PlayerPositionCalibration: {
+      DeskHelper_PlayerPositionCalibration: {
         custom_action_param: { mode: 'axis_intersection' },
       },
     });

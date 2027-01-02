@@ -1,5 +1,5 @@
 {
-  "MaaPetit_SixFishing": {
+  "DeskHelper_SixFishing": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.pond_route",
@@ -27,7 +27,7 @@
     "pre_delay": 0,
     "post_delay": 0
   },
-  "MaaPetit_SixCalibration": {
+  "DeskHelper_SixCalibration": {
     "recognition": "DirectHit",
     "action": "Custom",
     "custom_action": "maapetit.pond_route",

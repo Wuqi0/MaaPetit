@@ -76,7 +76,7 @@ class _NetworkRuntime(Protocol):
     ) -> object: ...
 
 
-NETWORK_RECONNECT_NODE = "MaaPetit_NetworkReconnect"
+NETWORK_RECONNECT_NODE = "DeskHelper_NetworkReconnect"
 DEFAULT_RECONNECT_ENABLED = True
 DEFAULT_RECONNECT_MAX_RETRIES = 3
 DEFAULT_RECONNECT_MAX_WAIT_SECONDS = 90.0
@@ -268,7 +268,7 @@ def load_network_reconnect_config(
     context: _NodeDataContext | None = None,
     params: Mapping[str, object] | None = None,
 ) -> NetworkReconnectConfig:
-    """Load global network-reconnect policy from ``MaaPetit_NetworkReconnect`` with optional overrides."""
+    """Load global network-reconnect policy from ``DeskHelper_NetworkReconnect`` with optional overrides."""
     raw: dict[str, object] = {}
     if context is not None:
         try:
@@ -308,7 +308,7 @@ def load_network_reconnect_config(
 
 
 def network_reconnect_override_from_mxu_config(config: dict[str, object] | None) -> dict[str, object]:
-    """Resolve ``MaaPetit_NetworkReconnect`` custom_action_param from saved MXU ``globalOptionValues``."""
+    """Resolve ``DeskHelper_NetworkReconnect`` custom_action_param from saved MXU ``globalOptionValues``."""
     raw_global = (config or {}).get("globalOptionValues")
     global_vals = raw_global if isinstance(raw_global, dict) else {}
     switch_val = global_vals.get("NetworkReconnect")

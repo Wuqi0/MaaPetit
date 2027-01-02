@@ -7,7 +7,7 @@ export const useNeighborScan = create<RunProgress>(() => ({ busy: false, stoppin
 const scan = createScanRun({
   instanceId: 'maapetit-neighbor-scan',
   taskName: 'neighbor_scan',
-  entry: 'MaaPetit_NeighborScan',
+  entry: 'DeskHelper_NeighborScan',
   texts: 'neighborScan',
   store: useNeighborScan,
   report: 'neighbor-scan',

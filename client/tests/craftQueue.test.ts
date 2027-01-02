@@ -291,7 +291,7 @@ describe('a run', () => {
     ];
     mocks.apiGet.mockImplementation(async () => (reports.length > 1 ? reports.shift() : reports[0]));
     mocks.runWorkbenchTask.mockImplementation(async (run: Run) => {
-      expect(run).toMatchObject({ entry: 'MaaPetit_CraftQueue', params: { queue: [{ id: chair, name: '灿烂月亮椅', count: 3 }, { id: sofa, name: '灿烂星双人椅', count: 1 }] } });
+      expect(run).toMatchObject({ entry: 'DeskHelper_CraftQueue', params: { queue: [{ id: chair, name: '灿烂月亮椅', count: 3 }, { id: sofa, name: '灿烂星双人椅', count: 1 }] } });
       expect(run.params.session).toMatch(/^[a-f0-9]{32}$/);
       await run.onSubmit!('run-1');
       await run.poll!();

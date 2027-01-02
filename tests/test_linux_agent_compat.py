@@ -440,7 +440,7 @@ class InterfaceLinuxBindingTests(unittest.TestCase):
         data = json.loads((ROOT / "tasks" / "StartGame.json").read_text(encoding="utf-8"))
         self.assertNotIn("pretask", data)
         task = next(item for item in data["task"] if item["name"] == "start_game")
-        self.assertEqual(task["entry"], "MaaPetit_StartGame")
+        self.assertEqual(task["entry"], "DeskHelper_StartGame")
         self.assertEqual(task["group"], ["game_control"])
         self.assertEqual(task["controller"], ["petit_windows", "petit_macos"])
         self.assertTrue(task["default_check"])

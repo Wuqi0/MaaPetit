@@ -39,7 +39,7 @@ export async function startFlowerRun(
     const { unsubscribe, failureDetail } = trackFlowerProgress(sayFlowerRun);
     try {
       await perform({
-        taskName: 'flower_placement', entry: 'MaaPetit_FlowerPlacement', label, params, failureDetail,
+        taskName: 'flower_placement', entry: 'DeskHelper_FlowerPlacement', label, params, failureDetail,
         onSuccess: succeeded && (() => succeeded(signal)),
       });
     } catch (error) { // 任务自己出的错它自己说，到这里的是连开始都没开始

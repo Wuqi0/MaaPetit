@@ -18,7 +18,7 @@ from maapetit.agent.task_control import TaskStopped
 ROOT = Path(__file__).resolve().parents[1]
 UI = json.loads((ROOT / "tasks/PondRoute.json").read_bytes())
 DEFAULTS = json.loads((ROOT / "resource/pipeline/pond_route.json").read_bytes())[
-    "MaaPetit_SixFishing"
+    "DeskHelper_SixFishing"
 ]["custom_action_param"]
 
 
@@ -138,13 +138,13 @@ def test_visit_options_whitelist_only_when_enabled():
     assert "SixFishing_AutoAcceptVisit" in UI["task"][0]["option"]
     assert "SixFishing_VisitWhitelist" not in UI["task"][0]["option"]
     for case in switch["cases"]:
-        params = case["pipeline_override"]["MaaPetit_SixFishing"]["custom_action_param"]
+        params = case["pipeline_override"]["DeskHelper_SixFishing"]["custom_action_param"]
         enabled = case["name"] == "Yes"
         assert params["auto_accept_visit"] is enabled
         assert case.get("option", []) == (["SixFishing_VisitWhitelist"] if enabled else [])
     child = UI["option"]["SixFishing_VisitWhitelist"]
     assert child["inputs"][0]["default"] == ""
-    assert child["pipeline_override"]["MaaPetit_SixFishing"]["custom_action_param"] == {
+    assert child["pipeline_override"]["DeskHelper_SixFishing"]["custom_action_param"] == {
         "visit_whitelist": "{keywords}"
     }
     assert not {"auto_accept_visit", "visit_whitelist"}.intersection(DEFAULTS)
@@ -216,13 +216,13 @@ def test_knock_setting_defaults_to_visual_and_limits_wait_input():
     assert switch["default_case"] == "No"
     assert "SixFishing_KnockSound" in UI["task"][0]["option"]
     for case in switch["cases"]:
-        params = case["pipeline_override"]["MaaPetit_SixFishing"]["custom_action_param"]
+        params = case["pipeline_override"]["DeskHelper_SixFishing"]["custom_action_param"]
         enabled = case["name"] == "Yes"
         assert params["knock_sound_gate"] is enabled
         assert case.get("option", []) == (["SixFishing_KnockSoundWait"] if enabled else [])
     wait = UI["option"]["SixFishing_KnockSoundWait"]
     assert wait["inputs"][0]["default"] == "8"
-    assert wait["pipeline_override"]["MaaPetit_SixFishing"]["custom_action_param"] == {
+    assert wait["pipeline_override"]["DeskHelper_SixFishing"]["custom_action_param"] == {
         "knock_silence_seconds": "{seconds}"
     }
     pattern = wait["inputs"][0]["verify"]

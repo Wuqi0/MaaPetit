@@ -1733,7 +1733,7 @@ _HUMANIZE_ENV_VAR = "MAAPETIT_HUMANIZE_MOUSE"
 _DEFAULT_MOUSE_MOTION_SPEED = "instant"
 
 # Named motion presets driven by the `MouseMotionSpeed` global option
-# (options/Runtime.json -> MaaPetit_MouseMotion, read live via
+# (options/Runtime.json -> DeskHelper_MouseMotion, read live via
 # `ForegroundSession.mouse_motion_speed`). `None` means "no sub-stepping at
 # all" -- the exact single-shot behavior this project shipped with before
 # humanized motion existed, i.e. the speed a user picks "Instant" for.

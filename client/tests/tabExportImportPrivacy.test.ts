@@ -66,17 +66,17 @@ const testInterface: ProjectInterface = {
   task: [
     {
       name: 'start_game',
-      entry: 'MaaPetit_StartGame',
+      entry: 'DeskHelper_StartGame',
       option: ['StartGameProgram', 'StartGameTimeout'],
     },
     {
       name: 'shop_item_scan',
-      entry: 'MaaPetit_ShopItemScan',
+      entry: 'DeskHelper_ShopItemScan',
       option: ['ShopItemScan_PublishIdentity'],
     },
     {
       name: 'redeem_codes',
-      entry: 'MaaPetit_RedeemCodes',
+      entry: 'DeskHelper_RedeemCodes',
       option: ['Redeem_Codes'],
     },
   ],

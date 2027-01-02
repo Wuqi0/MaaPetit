@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 class HarvestStats(Help):
     """The ledgers themselves are the loop's: fishing, tongs and net write into them, whether this one is on or not."""
 
-    name, switch, by_default = "harvest_stats", "MaaPetit_Assist_HarvestStats", True
+    name, switch, by_default = "harvest_stats", "DeskHelper_Assist_HarvestStats", True
     front = cooldown = 0.25
     hush, sees_all = None, True
     said = "常驻收获统计（被动记录钓鱼 / 赶海 / 捕虫与焕彩）"
