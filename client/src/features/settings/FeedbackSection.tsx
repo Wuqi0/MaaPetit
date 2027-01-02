@@ -176,14 +176,16 @@ export function FeedbackSection({ failure }: { failure?: FailureFeedback }) {
                   <Archive size={15} />{t('debug.exportLogs')}
                 </button>
               )}
-              <a className="mp-btn" href={feedbackUrl} target="_blank" rel="noopener noreferrer"
-                onClick={(e) => {
-                  if (!desktop) return;
-                  e.preventDefault();
-                  void openUrl(feedbackUrl).catch(() => toast.error(t('feedback.openFailed')));
-                }}>
-                {t('feedback.github')}<ExternalLink size={14} />
-              </a>
+              {feedbackUrl && (
+                <a className="mp-btn" href={feedbackUrl} target="_blank" rel="noopener noreferrer"
+                  onClick={(e) => {
+                    if (!desktop) return;
+                    e.preventDefault();
+                    void openUrl(feedbackUrl).catch(() => toast.error(t('feedback.openFailed')));
+                  }}>
+                  {t('feedback.github')}<ExternalLink size={14} />
+                </a>
+              )}
             </div>
           </div>
         </div>

@@ -2912,7 +2912,7 @@ export default {
     freeNoticeBody:
       'DeskHelper hoàn toàn miễn phí và mã nguồn mở 100%. Tác giả không bao giờ bán phần mềm trên bất kỳ sàn nào hay qua mã kích hoạt trả phí. Nếu bạn đã trả tiền để có phần mềm này, hãy yêu cầu hoàn tiền và tố cáo người bán ngay!',
     freeNoticeChannels:
-      'Kho mã chính thức: https://github.com/architect9331/MaaPetit · Nhóm QQ chính thức: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      'Kho mã chính thức:  · Nhóm QQ chính thức: 1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
     freeNoticeMirrorNote:
       'Lưu ý: MirrorChyan chỉ là máy chủ tải tốc độ cao bên thứ ba tùy chọn. Bản thân DeskHelper hoàn toàn miễn phí và không liên quan đến bất kỳ người bán lại nào.',
     disclaimerBody:

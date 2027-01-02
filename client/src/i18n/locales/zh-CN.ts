@@ -2991,7 +2991,7 @@ export default {
     freeNoticeBody:
       'DeskHelper 完全免费开源，官方从未在闲鱼、淘宝、拼多多等任何平台售卖，也不存在付费卡密或激活码。如果你是通过付费购买获得的本软件，请立即申请退款并举报商家！',
     freeNoticeChannels:
-      '官方仓库：https://github.com/architect9331/MaaPetit · 官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
+      '官方仓库： · 官方 QQ 群：1131051992 / 1139251633 / 1129074063 / 1140330401 / 633120135',
     freeNoticeMirrorNote:
       '注：Mirror酱 仅为可选第三方高速下载通道，软件本体 100% 免费，与任何收费商家无关。',
     disclaimerBody:

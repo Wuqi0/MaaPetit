@@ -337,6 +337,7 @@ export function FirstRunSetup() {
   }, [ensureStarterInstances, finish, hdrBrightness, hdrCaptureMode, selectedWindow, t, win32Controller]);
 
   const openRepo = () => {
+    if (!REPO_URL) return;
     void import('@tauri-apps/plugin-opener')
       .then(({ openUrl }) => openUrl(REPO_URL))
       .catch(() => {
@@ -507,14 +508,16 @@ export function FirstRunSetup() {
                       </strong>
                     </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-0.5 text-xs">
-                      <button
-                        type="button"
-                        onClick={openRepo}
-                        className="inline-flex items-center gap-1 text-accent font-semibold hover:underline"
-                      >
-                        <span>{t('firstRun.githubRepo', 'GitHub 官方仓库')}</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </button>
+                      {REPO_URL && (
+                        <button
+                          type="button"
+                          onClick={openRepo}
+                          className="inline-flex items-center gap-1 text-accent font-semibold hover:underline"
+                        >
+                          <span>{t('firstRun.githubRepo', 'GitHub 官方仓库')}</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      )}
                       <span className="text-text-secondary font-medium tabular-nums">
                         {t(
                           'firstRun.qqGroup',
